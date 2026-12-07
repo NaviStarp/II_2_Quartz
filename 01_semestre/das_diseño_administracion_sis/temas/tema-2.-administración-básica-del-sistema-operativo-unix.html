@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr"><head><title>Tema 2. Administración Básica del sistema operativo UNIX | II_2</title><meta charset="utf-8"/><link rel="preload" href="../../../index-66b914d7.css" as="style"/><link rel="preload" href="../../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains Mono:wght@400;700&amp;family=Geist:ital,wght@0,400;0,600;1,400;1,600&amp;family=JetBrains Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Apuntes"/><meta property="og:title" content="Tema 2. Administración Básica del sistema operativo UNIX | II_2"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Tema 2. Administración Básica del sistema operativo UNIX | II_2"/><meta name="twitter:description" content="Tema 2."/><meta property="og:description" content="Tema 2."/><meta property="og:image:alt" content="Tema 2."/><meta property="twitter:domain" content="navistarp.github.io/II_2_Quartz"/><meta property="og:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-2.-administración-básica-del-sistema-operativo-unix"/><meta property="twitter:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-2.-administración-básica-del-sistema-operativo-unix"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="Tema 2."/><meta name="generator" content="Quartz"/><link href="../../../index-66b914d7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-02d2a92c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-9f9b2774.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-11d41004.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-26a99b87.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-0be4fa7f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-d2eefd3a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a71023bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-7e4370c3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-37634403.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../../static/", location.href).href</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains%20Mono%3Awght%40400%3B600%3B700&amp;family=Geist%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-2.-administración-básica-del-sistema-operativo-unix-og-image.webp"/><meta property="og:image:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-2.-administración-básica-del-sistema-operativo-unix-og-image.webp"/><meta name="twitter:image" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-2.-administración-básica-del-sistema-operativo-unix-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="01_semestre/das_diseño_administracion_sis/temas/tema-2.-administración-básica-del-sistema-operativo-unix" data-basepath="/II_2_Quartz"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../../..">Apuntes</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Buscar" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Buscar</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Buscar algo..." placeholder="Buscar algo..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Modo oscuro" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Modo oscuro"><title>Modo oscuro</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Modo claro"><title>Modo claro</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Modo lector" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Modo lector"><title>Modo lector</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-4" aria-label="Explorador"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorador</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-4" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/">01_Semestre</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/das_diseño_administracion_sis/">DAS_Diseño_Administracion_Sis</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/das_diseño_administracion_sis/temas/">Temas</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Tema 2. Administración Básica del sistema operativo UNIX</a></div></nav><h1 class="article-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Tema 2. Administración Básica del sistema operativo UNIX</h1><details class="note-properties metadata-container" open data-collapsed="false" data-quartz-plugin="note-properties" data-quartz-component="NotePropertiesComponent"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../../tags/uned" class="internal internal-link tag-link">uned</a><span class="note-properties-separator">, </span><a href="../../../tags/informatica" class="internal internal-link tag-link">informatica</a><span class="note-properties-separator">, </span><a href="../../../tags/daso" class="internal internal-link tag-link">daso</a><span class="note-properties-separator">, </span><a href="../../../tags/unix" class="internal internal-link tag-link">unix</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-07T17:26:28.000Z">07 dic 2026</time><span>Se lee en 23 min</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><h1 id="tema-2-administración-básica-del-sistema-operativo-unix">Tema 2. Administración Básica del sistema operativo UNIX<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#tema-2-administración-básica-del-sistema-operativo-unix" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Contexto y licencia de GNU/Linux</p></div></div><div class="callout-content">
+<p>Los ejemplos del libro están realizados sobre <strong>GNU/Linux</strong> (clon de UNIX conforme a POSIX con extensiones System V y BSD), distribuido bajo licencia <strong>GPL</strong> (<em>General Public License</em>, licencia pública del Proyecto <strong>GNU</strong>, acrónimo recursivo de <em>«GNU No es Unix»</em>).</p>
+</div></blockquote>
+<hr/>
+<h2 id="1-consideraciones-iniciales-acceso-consolas-e-intérpretes">1. Consideraciones iniciales: acceso, consolas e intérpretes<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#1-consideraciones-iniciales-acceso-consolas-e-intérpretes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="11-acceso-al-sistema">1.1 Acceso al sistema<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#11-acceso-al-sistema" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>UNIX es multiusuario y requiere identificación en dos pasos (distingue <strong>mayúsculas y minúsculas</strong>):</p>
+<ol>
+<li><strong>Nombre de usuario (<code>login</code>)</strong>: identifica al usuario ante el sistema (<code>hostname login: usuario</code>).</li>
+<li><strong>Contraseña (<code>password</code>)</strong>: clave personal secreta (no se muestra al teclearla por seguridad).</li>
+</ol>
+<h3 id="12-consolas-virtuales-y-terminales">1.2 Consolas virtuales y terminales<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#12-consolas-virtuales-y-terminales" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Consola del sistema</strong>: monitor y teclado conectados directamente al sistema.</li>
+<li><strong>Consolas virtuales</strong>: permiten varias sesiones activas simultáneas:
+<ul>
+<li>En modo texto: <code>Alt + F[n]</code> (<code>Alt + F1</code>, <code>Alt + F2</code>…).</li>
+<li>Desde un entorno gráfico: suele ser <code>Ctrl + Alt + F[n]</code>.</li>
+</ul>
+</li>
+<li><strong>Terminal</strong>: programa que muestra una consola dentro de una ventana de la interfaz gráfica (ej. X Windows).</li>
+</ul>
+<h3 id="13-intérpretes-de-comandos-shell">1.3 Intérpretes de comandos (<em>shell</em>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#13-intérpretes-de-comandos-shell" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Programa de utilidad que lee órdenes del usuario, busca sus ejecutables y los ejecuta (suspendiendo su propia ejecución hasta que terminan).</p>
+<p>Formato general de una orden:</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">nombre_orden</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> -opciones</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> parámetro1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> parámetro2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> ...</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> parámetroN</span></span></code></pre></figure>
+<ul>
+<li>Las <strong>opciones</strong> modifican el comportamiento por defecto (prefijo <code>-</code> en forma corta, <code>--</code> en forma larga; las cortas de una letra pueden agruparse sin importar el orden: <code>ls -a -l -s</code> = <code>ls -als</code> = <code>ls -l --inode</code>).</li>
+<li>El nombre de la orden cuenta como un parámetro más en el total de parámetros.</li>
+</ul>
+<p><strong>Atajos útiles en la línea de órdenes</strong>:</p>
+<ul>
+<li><code>clear</code> / <code>Ctrl + l</code>: limpia la pantalla (con <code>Ctrl+l</code> desaparece el contenido visible del terminal sin borrarlo).</li>
+<li><code>Ctrl + u</code>: borra la línea actual.</li>
+<li><code>Ctrl + w</code>: borra una palabra de la línea de órdenes.</li>
+<li><code>Ctrl + c</code>: <strong>interrumpe</strong> (mata) la orden en ejecución.</li>
+<li><code>Ctrl + z</code>: <strong>suspende</strong> la orden en ejecución.</li>
+</ul>
+<hr/>
+<h2 id="2-comandos-de-unix-más-comunes">2. Comandos de UNIX más comunes<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#2-comandos-de-unix-más-comunes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="21-manejo-de-directorios-y-ficheros">2.1 Manejo de directorios y ficheros<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#21-manejo-de-directorios-y-ficheros" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Comando</th><th>Función</th><th>Sintaxis / Opciones destacadas en el tema</th></tr></thead><tbody><tr><td><code>cd</code></td><td>Cambia el directorio de trabajo actual</td><td><code>cd ruta</code> (absoluta o relativa), <code>cd ..</code> (padre), <code>cd -</code> (directorio anterior), <code>cd</code> (directorio inicial, normalmente <code>/home/usuario</code>).</td></tr><tr><td><code>pwd</code></td><td>Muestra ruta absoluta del directorio actual</td><td><code>pwd</code></td></tr><tr><td><code>ls</code></td><td>Lista información de ficheros/directorios</td><td><code>ls [-opciones] [fichero(s)]</code><br/><code>-F</code>: tipo (<code>/</code> directorio, <code>*</code> ejecutable, nada ordinario)<br/><code>-l</code>: listado largo (permisos, enlaces, propietario, grupo, tamaño, fecha, nombre)<br/><code>-i</code> / <code>--inode</code>: nº de nodo-i en 1ª columna<br/><code>-r</code>: invierte orden<br/><code>-a</code>: muestra ficheros ocultos (empezados por <code>.</code>)</td></tr><tr><td><code>mkdir</code></td><td>Crea nuevos directorios</td><td><code>mkdir dir1 dir2 ... dirN</code></td></tr><tr><td><code>touch</code></td><td>Crea un fichero vacío</td><td><code>touch fich1</code></td></tr><tr><td><code>cp</code></td><td>Copia ficheros</td><td><code>cp fich1 ... fichN destino</code></td></tr><tr><td><code>mv</code></td><td>Mueve ficheros o cambia su nombre</td><td><code>mv fich1 ... fichN destino</code> / <code>mv origen nuevo_nombre</code></td></tr><tr><td><code>rm</code></td><td>Borra ficheros (no pide confirmación por defecto)</td><td><code>rm [-i] [-r] fich1 ... fichN</code><br/><code>-i</code>: pide confirmación<br/><code>-r</code>: borra recursivamente directorio y todo su contenido</td></tr><tr><td><code>rmdir</code></td><td>Borra un directorio <strong>solo si está vacío</strong></td><td><code>rmdir directorio</code></td></tr><tr><td><code>cat</code></td><td>Muestra todo el contenido del fichero de una vez</td><td><code>cat fich1 ... fichN</code> (sin argumentos lee <code>stdin</code>)</td></tr><tr><td><code>more</code></td><td>Muestra el contenido pantalla a pantalla</td><td><code>more fich1 ... fichN</code> (<code>Espacio</code>: avanzar; <code>b</code>: página anterior; <code>q</code>: salir)</td></tr></tbody></table></div>
+<h3 id="22-ayuda-edición-y-salida-del-sistema">2.2 Ayuda, edición y salida del sistema<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#22-ayuda-edición-y-salida-del-sistema" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Ayuda</strong>:
+<ul>
+<li><code>man nombre</code>: abre el manual de ayuda (si el nombre coincide entre orden y llamada al sistema, se indica la sección: <code>man 2 mount</code> muestra la sección 2, llamada al sistema <code>mount</code>).
+<ul>
+<li>Estructura de una página <code>man</code>: nombre y nº sección, breve descripción, descripción detallada y opciones, ficheros necesarios, referencias afines, errores/detalles sorprendentes y autor.</li>
+<li>Navegación: <code>Espacio</code> (siguiente parte), <code>b</code> (anterior), <code>Intro</code> (línea a línea), <code>q</code> (salir).</li>
+</ul>
+</li>
+<li><code>info [nombre]</code>: manuales/libros info (sin argumentos muestra el índice).</li>
+</ul>
+</li>
+<li><strong>Edición de ficheros</strong>:
+<ul>
+<li>En línea de comandos: <code>vi</code>, <code>nano</code>.</li>
+<li>En interfaz gráfica X: <code>gedit</code> (GNOME), <code>Kwrite</code> (KDE).</li>
+</ul>
+</li>
+<li><strong>Salir del sistema</strong>:
+<ul>
+<li><code>shutdown</code>: salida segura (permite especificar apagado o reinicio).</li>
+<li><code>halt</code> / <code>poweroff</code>: apagan rápidamente la computadora.</li>
+<li><code>reboot</code>: reinicia la computadora.</li>
+<li><code>exit</code> / <code>Ctrl + d</code>: cierra únicamente el intérprete de órdenes.</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="3-gestión-de-usuarios-y-grupos">3. Gestión de usuarios y grupos<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#3-gestión-de-usuarios-y-grupos" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="31-el-superusuario-root-y-sudo">3.1 El superusuario <code>root</code> y <code>sudo</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#31-el-superusuario-root-y-sudo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong><code>root</code></strong>: cuenta especial capaz de leer, modificar o borrar cualquier fichero, cambiar permisos y ejecutar programas especiales. Marcador del prompt: <strong><code>#</code></strong> para <code>root</code> frente a <strong><code>$</code></strong> para usuarios normales.</li>
+<li><strong><code>sudo</code></strong>: permite ejecutar un comando con privilegios de <code>root</code> (previa contraseña y configuración en <strong><code>/etc/sudoers</code></strong>) sin cambiar de cuenta.</li>
+</ul>
+<h3 id="32-ficheros-de-cuentas-etcpasswd-y-etcshadow">3.2 Ficheros de cuentas: <code>/etc/passwd</code> y <code>/etc/shadow</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#32-ficheros-de-cuentas-etcpasswd-y-etcshadow" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Cada línea de <strong><code>/etc/passwd</code></strong> almacena 7 campos separados por <code>:</code>:</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>sistemas:x:1000:1000:sistemas,,,:/home/sistemas:/bin/bash</span></span></code></pre></figure>
+<ol>
+<li><strong>Nombre de usuario (<code>login</code>)</strong>: único; admite letras, dígitos, <code>_</code> y <code>.</code> (longitud limitada normalmente a <strong>8 caracteres</strong>).</li>
+<li><strong>Contraseña (<code>password</code>)</strong>: normalmente <strong><code>x</code></strong>, indicando que la clave cifrada está en <strong><code>/etc/shadow</code></strong> (legible solo por <code>root</code>).</li>
+<li><strong>Identificador de usuario real (<code>uid</code>)</strong>: número único.</li>
+<li><strong>Identificador de grupo real (<code>gid</code>)</strong>: número único del grupo por defecto.</li>
+<li><strong>Nombre real o completo del usuario</strong>.</li>
+<li><strong>Directorio de trabajo inicial</strong> (normalmente <code>/home/usuario</code>).</li>
+<li><strong>Intérprete de comandos inicial</strong> (ej. <code>/bin/bash</code>).</li>
+</ol>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Cuentas «extrañas» y bloqueo temporal</p></div></div><div class="callout-content">
+<ul>
+<li>En <code>/etc/passwd</code> y <code>/etc/group</code> existen cuentas/grupos creados por programas instalados; <strong>no conviene manipularlos</strong>.</li>
+<li>Para <strong>deshabilitar temporalmente</strong> una cuenta sin borrarla: colocar <strong><code>*</code></strong> delante de la clave en <code>/etc/passwd</code> (ej. <code>sistemas:*x:...</code>).</li>
+</ul>
+</div></blockquote>
+<h3 id="33-comandos-de-gestión-de-usuarios-y-grupos">3.3 Comandos de gestión de usuarios y grupos<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#33-comandos-de-gestión-de-usuarios-y-grupos" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Operación</th><th>Comandos / Mecanismos en el texto</th></tr></thead><tbody><tr><td>Crear cuenta de usuario (solo <code>root</code>)</td><td><code>useradd</code> o <code>adduser</code></td></tr><tr><td>Eliminar cuenta de usuario (solo <code>root</code>)</td><td><code>userdel</code> o <code>deluser</code></td></tr><tr><td>Modificar cuenta de usuario (solo <code>root</code>)</td><td>Mejor usar <code>useradd</code>/<code>adduser</code> que editar <code>/etc/passwd</code> a mano</td></tr><tr><td>Cambiar contraseña propia (o de otro siendo <code>root</code>)</td><td><code>passwd</code> (pide clave antigua y la nueva dos veces)</td></tr><tr><td>Añadir grupo (solo <code>root</code>)</td><td><code>addgroup</code> o <code>groupadd</code> (mejor que editar <code>/etc/group</code> a mano)</td></tr></tbody></table></div>
+<h3 id="34-grupos-etcgroup-y-etcgshadow">3.4 Grupos: <code>/etc/group</code> y <code>/etc/gshadow</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#34-grupos-etcgroup-y-etcgshadow" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Cada línea de <strong><code>/etc/group</code></strong> contiene 4 campos:</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>adm:x:4:syslog,sistemas</span></span></code></pre></figure>
+<ol>
+<li><strong>Nombre del grupo</strong>.</li>
+<li><strong>Clave encriptada de acceso al grupo</strong>: suele ser <code>*</code> (sin clave) o <strong><code>x</code></strong> (redirige a <strong><code>/etc/gshadow</code></strong>).</li>
+<li><strong><code>gid</code></strong>: identificador numérico del grupo.</li>
+<li><strong>Lista de <code>login</code></strong> de otros usuarios miembros del grupo (además de quienes tienen ese <code>gid</code> como principal en <code>/etc/passwd</code>).</li>
+</ol>
+<p>En <code>/etc/gshadow</code>, <code>*</code> indica clave no establecida y <code>!</code> indica que no puede accederse al grupo mediante el comando <code>newgrp</code> (ej. <code>sistemas:!::</code>).</p>
+<hr/>
+<h2 id="4-configuración-de-permisos-de-acceso-a-un-fichero">4. Configuración de permisos de acceso a un fichero<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#4-configuración-de-permisos-de-acceso-a-un-fichero" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="41-máscara-de-modo-simbólica-ls--l">4.1 Máscara de modo simbólica (<code>ls -l</code>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#41-máscara-de-modo-simbólica-ls--l" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Tiene estructura <strong><code>s9 s8 s7 s6 s5 s4 s3 s2 s1 s0</code></strong> (10 caracteres):</p>
+<ul>
+<li><strong><code>s9</code> (tipo de fichero)</strong>:
+<ul>
+<li><code>-</code>: fichero ordinario (regular)</li>
+<li><code>d</code>: directorio</li>
+<li><code>c</code>: especial modo carácter</li>
+<li><code>b</code>: especial modo bloque</li>
+<li><code>p</code>: FIFO o tubería</li>
+<li><code>l</code>: enlace simbólico</li>
+<li><code>s</code>: conector (<em>socket</em>)</li>
+</ul>
+</li>
+<li><strong><code>s8, s7</code> / <code>s5, s4</code> / <code>s2, s1</code></strong>: permisos de lectura (<code>r</code> o <code>-</code>) y escritura (<code>w</code> o <code>-</code>) para propietario, grupo y otros.</li>
+<li><strong><code>s6</code>, <code>s3</code>, <code>s0</code></strong> (combinan permiso de ejecución con bits especiales <code>S_ISUID</code>, <code>S_ISGID</code>, <code>S_ISVTX</code>):</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Carácter</th><th>Bit especial</th><th>Con permiso <code>x</code> habilitado</th><th>Sin permiso <code>x</code> (<code>-</code>)</th></tr></thead><tbody><tr><td><code>s6</code> (propietario)</td><td><code>S_ISUID</code> (SETUID)</td><td><strong><code>s</code></strong> (activo) / <strong><code>x</code></strong> (inactivo)</td><td><strong><code>S</code></strong> (activo) / <strong><code>-</code></strong> (inactivo)</td></tr><tr><td><code>s3</code> (grupo)</td><td><code>S_ISGID</code> (SETGID)</td><td><strong><code>s</code></strong> (activo) / <strong><code>x</code></strong> (inactivo)</td><td><strong><code>S</code></strong> (activo) / <strong><code>-</code></strong> (inactivo)</td></tr><tr><td><code>s0</code> (otros)</td><td><code>S_ISVTX</code> (sticky)</td><td><strong><code>t</code></strong> (activo) / <strong><code>x</code></strong> (inactivo)</td><td><strong><code>T</code></strong> (activo) / <strong><code>-</code></strong> (inactivo)</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Conversión simbólica ↔ octal (<code>M3M2M1M0</code>)</p></div></div><div class="callout-content">
+<ul>
+<li><code>M3</code> se forma con los bits especiales de <code>s6</code>, <code>s3</code>, <code>s0</code> (<code>s</code>/<code>S</code> en <code>s6</code> = <code>4</code>, <code>s</code>/<code>S</code> en <code>s3</code> = <code>2</code>, <code>t</code>/<code>T</code> en <code>s0</code> = <code>1</code>).</li>
+<li><code>M2</code>, <code>M1</code>, <code>M0</code> ponen <code>1</code> si está habilitado (<code>r</code>, <code>w</code>, <code>s</code>, <code>x</code>, <code>t</code>) y <code>0</code> si está deshabilitado (<code>S</code>, <code>T</code>, <code>-</code>).</li>
+<li>Ejemplos: <code>-rwsrwsrwt</code> = <code>7777</code>; <code>-rwSrwSrwT</code> = <code>7666</code>; <code>-rws--S--T</code> = <code>7700</code>; <code>-rw-r--r--</code> = <code>0644</code>.</li>
+</ul>
+</div></blockquote>
+<h3 id="42-el-comando-chmod">4.2 El comando <code>chmod</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#42-el-comando-chmod" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">chmod</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> {u,g,o,a}{+,-}{r,w,x,s,t}</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">fichero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">s</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">></span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">chmod</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> [M3M2M1M0] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">ficheros</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">></span></span></code></pre></figure>
+<ul>
+<li><strong>A quién afecta</strong>: <code>u</code> (propietario), <code>g</code> (grupo), <code>o</code> (otros), <code>a</code> (todos; por defecto si se omite).</li>
+<li><strong>Operación</strong>: <code>+</code> (añadir), <code>-</code> (quitar).</li>
+<li><strong>Permisos</strong>: <code>r</code>, <code>w</code>, <code>x</code>, <code>s</code> (para <code>S_ISUID</code> con <code>u</code> y <code>S_ISGID</code> con <code>g</code>; ojo: <code>chmod o+s</code> <strong>no hace nada</strong>), <code>t</code> (para <code>S_ISVTX</code>).</li>
+</ul>
+<h3 id="43-significado-de-permisos-en-ficheros-vs-directorios-muy-preguntado">4.3 Significado de permisos en ficheros vs. directorios (¡muy preguntado!)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#43-significado-de-permisos-en-ficheros-vs-directorios-muy-preguntado" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Un directorio es un archivo cuyo contenido es la lista de nombres de ficheros que contiene.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Permiso</th><th>Sobre un archivo</th><th>Sobre un directorio</th></tr></thead><tbody><tr><td><code>r</code> (lectura)</td><td>Ver su contenido (<code>cat</code>)</td><td>Listar los nombres de los archivos que contiene (<code>ls</code>)</td></tr><tr><td><code>w</code> (escritura)</td><td>Modificar su contenido (o vaciarlo, no borrar el archivo en sí)</td><td>Modificar la lista de archivos: <strong>crear, eliminar o renombrar</strong> archivos contenidos (sin importar los permisos propios del archivo)</td></tr><tr><td><code>x</code> (ejecución)</td><td>Ejecutar su contenido (binario o script)</td><td><strong>Entrar</strong> en el directorio (<code>cd</code>) y operar sobre sus archivos/atributos (<code>ls -l</code>, <code>cat</code>)</td></tr></tbody></table></div>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Trampas de examen con permisos de directorios (Ejemplo 2.18 y 2.6.4)</p></div></div><div class="callout-content">
+<ul>
+<li><strong><code>drw-------</code> (sin <code>x</code>)</strong>: puede listar nombres (<code>ls dir</code>), pero <strong>falla</strong> <code>ls -l dir</code>, <code>cd dir</code> y leer/modificar los archivos internos.</li>
+<li><strong><code>d-wx------</code> (sin <code>r</code>, con <code>wx</code>)</strong>: <strong>no</strong> puede listar el directorio (<code>ls dir</code>), pero <strong>sí</strong> puede entrar (<code>cd dir</code>) y leer, escribir, renombrar o borrar archivos cuyo nombre conozca.</li>
+<li><strong><code>d--x------</code> (solo <code>x</code>)</strong>: no puede ver ni modificar la lista de archivos, pero <strong>sí</strong> puede leer/modificar el contenido de un archivo dentro si conoce su nombre (<code>cat carta.txt</code>).</li>
+<li>Aunque un fichero tenga <code>-rwxrwxrwx</code>, nadie puede acceder a él si no tiene permiso de lectura y ejecución en los directorios de su ruta (basta <code>drwx------</code> en el directorio de trabajo para impedir el acceso ajeno).</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="5-intérpretes-de-comandos-características-y-programación-en-bash">5. Intérpretes de comandos: características y programación en Bash<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#5-intérpretes-de-comandos-características-y-programación-en-bash" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="51-tipos-de-intérpretes-de-comandos">5.1 Tipos de intérpretes de comandos<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#51-tipos-de-intérpretes-de-comandos" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Bourne (<code>sh</code>, <code>/bin/sh</code>)</strong>: sintaxis clásica de UNIX (System III).</li>
+<li><strong>C (<code>csh</code>, <code>/bin/csh</code>)</strong>: sintaxis similar a C.</li>
+<li><strong>Bash (<code>Bourne Again Shell</code>, <code>/bin/bash</code>)</strong>: equivalente a Bourne en GNU/Linux, con muchas características de C.</li>
+<li><strong>Tcsh (<code>/bin/tcsh</code>)</strong>: versión extendida de C en GNU/Linux (la <code>t</code> viene de TENEX).</li>
+</ul>
+<p>Para órdenes usuales (<code>cp</code>, <code>ls</code>…) la sintaxis es idéntica; las diferencias aparecen en programación avanzada del shell.</p>
+<h3 id="52-comodines-expansión-de-comodines">5.2 Comodines (expansión de comodines)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#52-comodines-expansión-de-comodines" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>El intérprete sustituye los comodines por nombres de ficheros del directorio actual:</p>
+<ul>
+<li><strong><code>*</code></strong>: cualquier carácter o cadena de caracteres (<code>echo D*</code>).</li>
+<li><strong><code>?</code></strong>: un <strong>único</strong> carácter (<code>echo Descarga?</code> muestra <code>Descargas</code>, no <code>Descargados.txt</code>).</li>
+<li><strong><code>[]</code></strong>: cualquiera de los caracteres incluidos dentro de los corchetes (<code>echo *[sS]</code>).</li>
+</ul>
+<h3 id="53-redirecciones-y-encadenamiento">5.3 Redirecciones y encadenamiento<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#53-redirecciones-y-encadenamiento" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Mecanismo</th><th>Símbolo</th><th>Efecto</th></tr></thead><tbody><tr><td>Redirección salida (sobrescribe)</td><td><code>></code></td><td>Envía <code>stdout</code> al fichero (lo crea o <strong>elimina</strong> contenido previo). Ej. <code>yes > /dev/null</code></td></tr><tr><td>Redirección salida (añade)</td><td><code>>></code></td><td>Concatena <code>stdout</code> al final del fichero.</td></tr><tr><td>Redirección entrada</td><td><code>&lt;</code></td><td>Toma <code>stdin</code> desde el fichero (<code>sort &lt; borrador > definitivo</code>).</td></tr><tr><td>Redirección de errores</td><td><code>2></code></td><td>Redirige <code>stderr</code> (ej. <code>mv $i ./borrados/$i 2> /dev/null</code> en Ejemplo 2.41).</td></tr><tr><td>Secuencia de órdenes</td><td><code>;</code></td><td>Ejecuta una orden tras otra en la misma línea.</td></tr><tr><td>Tubería (<em>pipe</em>)</td><td><code>\|</code></td><td>La salida estándar de la primera orden se convierte en entrada estándar de la segunda (<code>ls \| sort -r</code>).</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Funcionamiento interno de una tubería (<code>|</code>)</p></div></div><div class="callout-content">
+<p>El shell llama a <code>pipe()</code>, crea dos procesos hijos <code>P1</code> y <code>P2</code> con <code>fork()</code>, redirige <code>stdout</code> de <code>P1</code> al extremo de escritura del pipe y <code>stdin</code> de <code>P2</code> al extremo de lectura (cerrando el descriptor estándar y usando <code>dup</code>/<code>dup2</code>), y ejecuta cada comando mediante <code>exec()</code>.</p>
+</div></blockquote>
+<h3 id="54-alias">5.4 Alias<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#54-alias" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>Crear: <code>alias nombre='definición'</code> (la definición entre comillas simples <code>' '</code>).</li>
+<li>Listar todos: <code>alias</code>.</li>
+<li>Eliminar: <code>unalias nombre_alias</code>.</li>
+<li>Solo duran mientras esté abierta la sesión; para hacerlos persistentes hay que añadirlos a los ficheros de arranque.</li>
+</ul>
+<h3 id="55-shell-scripts-y-funcionamiento-interno-del-intérprete">5.5 Shell scripts y funcionamiento interno del intérprete<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#55-shell-scripts-y-funcionamiento-interno-del-intérprete" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Shell scripts</strong>: ficheros de texto con órdenes y estructuras de programación del shell. Deben tener permisos de <strong>lectura y ejecución</strong> (<code>chmod u+x script</code>).
+<ul>
+<li><strong>Ventajas</strong>: <strong>portabilidad</strong> entre máquinas UNIX sin recompilar y <strong>facilidad de lectura/interpretación</strong>.</li>
+<li><strong>Inconvenientes</strong>: <strong>lentitud de ejecución</strong> frente a programas compilados y <strong>código visible</strong> a cualquier usuario que pueda ejecutarlo.</li>
+<li>Comentarios con <code>#</code>. La primera línea <code>#!ruta_intérprete</code> (ej. <code>#!/bin/bash</code>) indica el intérprete que se lanzará como <strong>subintérprete (<em>subshell</em>)</strong>.</li>
+</ul>
+</li>
+<li><strong>Órdenes internas vs. externas</strong>:
+<ul>
+<li><strong>Internas (<em>builtin</em>)</strong>: su código está dentro del propio intérprete; <strong>no crean un nuevo proceso</strong> (ej. <code>cd</code>, <code>pwd</code>, <code>print</code>, <code>printf</code>, <code>read</code>, <code>readline</code>). Ayuda con <code>help comando</code>.</li>
+<li><strong>Externas</strong>: requieren buscar un fichero ejecutable/script y crear al menos un nuevo proceso con <strong><code>fork</code></strong> + <strong><code>exec</code></strong> (ej. <code>ls</code>, <code>mkdir</code>).</li>
+<li>El intérprete comprueba primero si la orden es interna; si no, la busca como externa.</li>
+</ul>
+</li>
+</ul>
+<h3 id="56-variables-del-intérprete-variables-de-entorno-y-path">5.6 Variables del intérprete, variables de entorno y <code>PATH</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#56-variables-del-intérprete-variables-de-entorno-y-path" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Variables del intérprete (locales)</strong>: creadas al arrancar (ej. <code>SECONDS</code>) o definidas por el usuario (<code>PRUEBA=0</code>). Solo accesibles en el propio intérprete y sus órdenes internas.
+<ul>
+<li>Ver todas: <code>set</code>.</li>
+<li>Leer valor: <code>echo $variable</code>.</li>
+<li>Código de retorno de la última orden: <strong><code>$?</code></strong> (<code>0</code> si éxito, distinto de <code>0</code> si fallo).</li>
+</ul>
+</li>
+<li><strong>Variables de entorno</strong>: proceden del entorno del proceso del intérprete (ej. <code>UID</code>, de solo lectura).
+<ul>
+<li>Ver todas: <code>env</code>.</li>
+<li><strong>Exportar</strong>: al lanzar una orden externa o script, el proceso hijo recibe una <strong>copia del entorno</strong>, <strong>no</strong> las variables locales sin exportar. Para que las hereden los subprocesos: <code>export VAR</code> o <code>export VAR=valor</code> (o <code>set -a VAR</code>).</li>
+<li>Borrar variable: <code>unset</code>.</li>
+</ul>
+</li>
+<li><strong>Variable <code>PATH</code></strong>: lista de directorios separados por <code>:</code> donde el shell busca los ejecutables de <strong>órdenes externas</strong> (no se usa para ficheros ordinarios).
+<ul>
+<li>Añadir al principio: <code>PATH=ruta_nueva:$PATH</code></li>
+<li>Añadir al final: <code>PATH=$PATH:ruta_nueva</code> (ej. <code>PATH=$PATH:$PWD</code>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="57-depuración-en-bash-y-sintaxis-de-scripts">5.7 Depuración en Bash y sintaxis de scripts<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#57-depuración-en-bash-y-sintaxis-de-scripts" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>Espacios en asignaciones</strong>: <code>VAR=0</code> asigna; <code>VAR =0</code> falla buscando un comando llamado <code>VAR</code>.</li>
+<li><strong>Sustitución de variables y comandos</strong>:
+<ul>
+<li><code>`comando`</code> o <code>$(comando)</code> ejecutan el comando en un subshell y sustituyen su salida.</li>
+<li>Si una variable no existe o un comando falla sin salida, Bash sustituye silenciosamente por «nada».</li>
+</ul>
+</li>
+<li><strong>Trucos de depuración</strong>:
+<ul>
+<li>Anteponer <code>echo</code> (<code>echo ls -l E*</code>) para ver la expansión de comodines/variables antes de ejecutar.</li>
+<li>Ejecutar script con <code>bash -x nombre_script</code>, o activar/desactivar por tramos con <strong><code>set -x</code></strong> / <strong><code>set +x</code></strong> (también <code>set +xv</code>; imprime cada comando ejecutado precedido de <code>+</code>).</li>
+</ul>
+</li>
+<li><strong>Fin de línea Windows vs. UNIX</strong>: Windows usa CR+LF (<code>\r\n</code>, visible como <code>^M$</code> con <code>cat -e</code>) y UNIX solo LF (<code>\n</code>), provocando errores como <code>intérprete erróneo</code>. Solución del libro:
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">tr</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> &quot;\r&quot;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> &quot; &quot;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> &lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> FicheroWindows.sh</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> ></span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> FicheroWindowsReparado.sh</span></span></code></pre></figure>
+</li>
+</ol>
+<h4 id="estructuras-y-variables-especiales-vistas-en-los-ejemplos-210">Estructuras y variables especiales vistas en los ejemplos (2.10)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#estructuras-y-variables-especiales-vistas-en-los-ejemplos-210" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>Argumentos del script</strong>: <code>$0</code> (nombre del comando invocado), <code>$1</code>, <code>$2</code>…; <code>$#</code> (número de argumentos sin contar <code>$0</code>); <code>$*</code> (todos los argumentos).</li>
+<li><strong>Entrada y salida</strong>: <code>read VAR</code>, <code>echo -n &quot;...&quot;</code> (sin salto de línea).</li>
+<li><strong>Aritmética entera</strong>: <code>$(($Cont + 1))</code> o <code>`expr $Cont + 1`</code> (para coma flotante usar herramientas externas como <code>bc</code>).</li>
+<li><strong>Condicionales</strong>:
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation"> [ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value">$#</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> -eq</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation"> ]   </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># -le, -gt, -ne, ! -d dir, etc.</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">then</span></span>
+<span data-line><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="function">    ...</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">else</span></span>
+<span data-line><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="function">    ...</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">fi</span></span></code></pre></figure>
+</li>
+<li><strong>Selección múltiple (<code>case</code>)</strong>:
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="normal"> $AYER </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">in</span></span>
+<span data-line><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF;" data-token-type="regexp">    -1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">)</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="function"> echo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> &quot;Sabado&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">;;</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">    *)</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="function"> echo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> &quot;otro&quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">;;</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">esac</span></span></code></pre></figure>
+</li>
+<li><strong>Bucles</strong>: <code>while [ condición ]; do ... done</code>, <code>for i in $*; do ... done</code>, <code>for (( n=1; n&lt;=500000; n++ )); do ... done</code>, <code>break</code>.</li>
+<li><strong>Funciones y utilidades</strong>: <code>function puntos () { ... }</code>, <code>sleep segundos</code>, <code>date +%w</code> (0=domingo..6=sábado), <code>wc -c</code>, <code>cut -c</code>, <strong><code>$!</code></strong> (PID del último proceso en segundo plano).</li>
+</ul>
+<hr/>
+<h2 id="6-control-de-tareas">6. Control de tareas<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#6-control-de-tareas" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Estado / Acción</th><th>Detalles y comandos</th></tr></thead><tbody><tr><td><strong>Ver procesos</strong></td><td><code>ps</code> (columnas: <code>PID</code>, <code>TTY</code>, <code>TIME</code>, <code>CMD</code>); <code>ps aux</code> (todos los procesos con uso de CPU y memoria); <code>top</code> (tiempo real, refresco cada 5 s); <code>jobs</code> / <code>jobs -l</code> (tareas del shell y su PID).</td></tr><tr><td><strong>Primer plano vs. segundo plano</strong></td><td>Solo hay <strong>un</strong> proceso en primer plano (recibe teclado y envía a pantalla). Añadir <strong><code>&amp;</code></strong> al final lanza en segundo plano (<code>[1] 324</code> -> nº tarea y PID). El proceso en segundo plano <strong>no</strong> se desconecta de <code>stdout</code> si no se redirige (<code>yes > /dev/null &amp;</code>) y no le afecta <code>Ctrl+c</code>.</td></tr><tr><td><strong>Detenida vs. segundo plano</strong></td><td><strong>Detenida/suspendida (<code>Ctrl+z</code>, <code>Stopped</code>)</strong>: no usa CPU ni avanza (sigue en memoria, puede intercambiarse a disco). <strong>En segundo plano (<code>Running</code>)</strong>: sigue ejecutándose. <strong>Interrumpida (<code>Ctrl+c</code>)</strong>: muere y no puede reanudarse.</td></tr><tr><td><strong>Reanudar tareas</strong></td><td><code>fg</code> (pasa a primer plano), <code>bg</code> (relanza en segundo plano).</td></tr><tr><td><strong>Eliminar procesos</strong></td><td><code>kill PID</code> o <code>kill %n_tarea</code> (envía <strong><code>SIGTERM</code></strong> por defecto; <code>kill -9 $!</code> en Ejemplo 2.42); <code>pkill nombre_proceso</code>.</td></tr></tbody></table></div>
+<hr/>
+<h2 id="7-otros-comandos-útiles-de-unix">7. Otros comandos útiles de UNIX<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#7-otros-comandos-útiles-de-unix" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="71-información-del-sistema-y-búsqueda">7.1 Información del sistema y búsqueda<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#71-información-del-sistema-y-búsqueda" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Sistema</strong>: <code>date</code>, <code>cal</code>, <code>uptime</code>, <code>who</code> / <code>w</code> (usuarios conectados), <code>who am I</code> / <code>whoami</code>, <code>finger usuario</code>, <code>uname -a</code> (núcleo), <code>cat /proc/cpuinfo</code>, <code>cat /proc/meminfo</code>, <code>cat /proc/PID/status</code>, <code>df</code> (espacio libre en discos), <code>du</code> (espacio usado por directorios), <code>free</code> (memoria principal e intercambio), <code>whereis app</code> (ejecutable, fuente y manual), <code>which app</code> (localiza comando).</li>
+<li><strong>Búsqueda</strong>:
+<ul>
+<li><code>find archivo</code> (desde directorio actual si no se especifica; <code>-ls</code> muestra info; admite expresiones regulares).</li>
+<li><code>grep patrón fichero1 ... ficheroN</code> (muestra líneas coincidentes).</li>
+</ul>
+</li>
+</ul>
+<h3 id="72-empaquetado-y-compresión-tar-gzip-bzip2">7.2 Empaquetado y compresión (<code>tar</code>, <code>gzip</code>, <code>bzip2</code>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#72-empaquetado-y-compresión-tar-gzip-bzip2" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Orden</th><th>Acción</th></tr></thead><tbody><tr><td><code>tar cf fichero.tar f1 ... fN</code></td><td>Empaqueta (sin comprimir) en <code>.tar</code></td></tr><tr><td><code>tar xf fichero.tar</code></td><td>Extrae contenido de <code>.tar</code></td></tr><tr><td><code>tar czf file.tar.gz f1 ... fN</code></td><td>Empaqueta y comprime con <strong><code>gzip</code></strong></td></tr><tr><td><code>tar xzf file.tar.gz</code></td><td>Extrae y descomprime con <strong><code>gzip</code></strong></td></tr><tr><td><code>tar cjf file.tar.bz2 f1 ... fN</code></td><td>Empaqueta y comprime con <strong><code>bzip2</code></strong></td></tr><tr><td><code>tar xjf file.tar.bz2</code></td><td>Extrae y descomprime con <strong><code>bzip2</code></strong></td></tr><tr><td><code>gzip fichero</code> / <code>gzip -d fichero.gz</code></td><td>Comprime a <code>.gz</code> / descomprime</td></tr></tbody></table></div>
+<h3 id="73-instalación-de-software">7.3 Instalación de software<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#73-instalación-de-software" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Desde código fuente</strong> (<code>.tar.gz</code> bajo licencia libre): descomprimir -> <code>./configure</code> (comprueba compilador, librerías, recursos) -> <code>make</code> (compila) -> <code>make install</code> (instala).</li>
+<li><strong>Binarios precompilados</strong>: descomprimir y añadir al <code>PATH</code> (si instala <code>root</code> para todos los usuarios, se recomienda <code>/usr/local</code> o <code>/opt</code>).</li>
+<li><strong>Paquetes y repositorios</strong> (incluyen binarios, scripts de configuración y dependencias; los repositorios las resuelven automáticamente):
+<ul>
+<li>Red Hat y derivados (<code>.rpm</code>): <code>rpm -i paquete.rpm</code></li>
+<li>Debian (<code>.deb</code>): <code>apt</code>, <code>dpkg -i paquete.deb</code></li>
+<li>Slackware (<code>.tgz</code>): <code>pkgtool</code>, <code>installpkg</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="74-trabajo-en-red">7.4 Trabajo en red<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#74-trabajo-en-red" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>Redes <strong>LAN</strong> o <strong>WAN</strong>. Identificación por IP (<code>AAA.BBB.CCC.DDD</code>, valores 0–255) o nombre mediante <strong><code>/etc/hosts</code></strong> (solo modificable por <code>root</code>) o <strong>DNS</strong>.</li>
+<li>Diagnóstico: <code>ping</code>, <code>nslookup</code>.</li>
+<li>Conexión remota: <strong><code>ssh</code></strong> (cifrada y verifica servidor) frente a los inseguros <code>telnet</code>, <code>rlogin</code>, <code>remsh</code> (texto plano).</li>
+<li>Copia y transferencia: <strong><code>scp</code></strong> (frente a <code>rcp</code>) y <strong><code>sftp</code></strong> (frente a <code>ftp</code>). Se requiere permiso <code>r</code> en ficheros y <code>rx</code> en los directorios de la ruta, además de cuenta remota.</li>
+<li>Correo: <code>mail</code>, <code>mailx</code>, <code>elm</code> (<code>usuario@host</code>).</li>
+</ul>
+<hr/>
+<h2 id="8-ficheros-de-arranque-del-intérprete-de-comandos-bash">8. Ficheros de arranque del intérprete de comandos (<code>bash</code>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#8-ficheros-de-arranque-del-intérprete-de-comandos-bash" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Según cómo se invoque, se distinguen tres tipos de shell:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Tipo de shell</th><th>Cómo se identifica / arranca</th><th>Ficheros que lee y ejecuta (por orden)</th><th>Opciones que alteran el comportamiento</th></tr></thead><tbody><tr><td><strong>Intérprete de entrada (<em>login shell</em>)</strong></td><td>Arg 0 empieza por <code>-</code> o invocado con <code>--login</code></td><td>1. <code>/etc/profile</code> (si existe, propiedad de <code>root</code>)<br/>2. El <strong>primero</strong> que exista y sea legible entre: <code>~/.bash_profile</code>, <code>~/.bash_login</code>, <code>~/.profile</code><br/><em>(Al salir: <code>~/.bash_logout</code>)</em></td><td><code>--noprofile</code> inhibe la lectura de estos ficheros.</td></tr><tr><td><strong>Intérprete interactivo (<em>non-login</em>)</strong></td><td><code>stdin</code>/<code>stdout</code> conectados a terminal o invocado con <code>-i</code></td><td>1. <code>/etc/bashrc</code> (en algunas distros, propiedad de <code>root</code>)<br/>2. <code>~/.bashrc</code></td><td><code>--norc</code> lo evita; <code>--rcfile fichero</code> usa otro fichero en vez de <code>~/.bashrc</code>.</td></tr><tr><td><strong>Intérprete no interactivo</strong></td><td>No cumple las condiciones anteriores (ej. subintérprete de un script)</td><td>Evalúa variable de entorno <strong><code>BASH_ENV</code></strong> (<code>if [ -n &quot;$BASH_ENV&quot; ]; then . &quot;$BASH_ENV&quot;; fi</code>; no usa <code>PATH</code>)</td><td>—</td></tr></tbody></table></div>
+<p>Los ficheros cuyo nombre empieza por <code>.</code> son <strong>ocultos</strong> (visibles con <code>ls -a</code>); <code>~</code> abrevia el directorio inicial del usuario. Si cualquiera de estos ficheros existe pero no puede leerse, <code>bash</code> informa de un error.</p>
+<hr/>
+<h2 id="9-la-función-de-librería-system">9. La función de librería <code>system()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#9-la-función-de-librería-system" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Permite invocar órdenes del intérprete de comandos desde un programa en C:</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="punctuation">#include</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> &lt;stdlib.h></span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> system</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">const</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword"> char</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> *</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;" data-token-type="important">orden</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">);</span></span></code></pre></figure>
+<ul>
+<li>Ejecuta <code>orden</code> invocando a <strong><code>/bin/sh</code></strong> y espera a que termine.</li>
+<li><strong>Valores de retorno</strong>:
+<ul>
+<li><code>127</code>: falla la invocación a <code>/bin/sh</code>.</li>
+<li><code>-1</code>: se pudo invocar <code>/bin/sh</code>, pero hubo un error al ejecutar la orden.</li>
+<li>En caso contrario: devuelve el estado/salida de la orden (generalmente <code>0</code> si fue correcta).</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="10-resumen-de-puntos-clave-del-tema-2">10. Resumen de puntos clave del Tema 2<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#10-resumen-de-puntos-clave-del-tema-2" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>Acceso y consolas</strong>: <code>login</code> + <code>password</code> (case-sensitive), consolas virtuales (<code>Alt+F[n]</code> / <code>Ctrl+Alt+F[n]</code>) y terminales gráficos.</li>
+<li><strong>Comandos básicos</strong>: <code>cd</code>, <code>pwd</code>, <code>ls</code> (<code>-F</code>, <code>-l</code>, <code>-i</code>, <code>-a</code>), <code>mkdir</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> (<code>-i</code>, <code>-r</code>), <code>rmdir</code>, <code>more</code>, <code>cat</code>, <code>man [sección]</code>, <code>info</code>, editores (<code>vi</code>, <code>nano</code>, <code>gedit</code>, <code>Kwrite</code>), salida (<code>shutdown</code>, <code>halt</code>, <code>poweroff</code>, <code>reboot</code>, <code>exit</code>).</li>
+<li><strong>Usuarios y grupos</strong>: <code>root</code> (<code>#</code>), <code>sudo</code>, <code>/etc/passwd</code> + <code>/etc/shadow</code>, <code>/etc/group</code> + <code>/etc/gshadow</code>, <code>useradd</code>/<code>adduser</code>, <code>userdel</code>/<code>deluser</code>, <code>passwd</code>, <code>addgroup</code>/<code>groupadd</code>, deshabilitar con <code>*</code>.</li>
+<li><strong>Permisos</strong>: máscara simbólica <code>s9..s0</code> y octal <code>M3M2M1M0</code>, <code>chmod</code>, significado distinto de <code>rwx</code> en archivos y directorios.</li>
+<li><strong>Shell y scripts</strong>: <code>sh</code>, <code>csh</code>, <code>bash</code>, <code>tcsh</code>; comodines (<code>*</code>, <code>?</code>, <code>[]</code>); redirecciones (<code>></code>, <code>>></code>, <code>&lt;</code>, <code>2></code>); <code>;</code> y tuberías <code>|</code> (<code>pipe</code>, <code>fork</code>, <code>dup</code>/<code>dup2</code>, <code>exec</code>); <code>alias</code>/<code>unalias</code>; órdenes internas vs. externas; variables locales (<code>set</code>, <code>$?</code>) vs. entorno (<code>env</code>, <code>export</code>, <code>unset</code>, <code>PATH</code>); depuración (<code>set -x</code>/<code>+x</code>, <code>tr &quot;\r&quot; &quot; &quot;</code>); ficheros de arranque (<code>profile</code> vs <code>bashrc</code> vs <code>BASH_ENV</code>).</li>
+<li><strong>Control de tareas y red</strong>: <code>ps</code>, <code>ps aux</code>, <code>top</code>, <code>jobs</code>, <code>&amp;</code>, <code>Ctrl+z</code>, <code>Ctrl+c</code>, <code>fg</code>, <code>bg</code>, <code>kill</code>, <code>pkill</code>; <code>find</code>, <code>grep</code>, <code>tar</code>, <code>gzip</code>, <code>bzip2</code>; <code>configure</code>/<code>make</code>/<code>make install</code>, <code>.rpm</code>/<code>.deb</code>/<code>.tgz</code>; <code>ping</code>, <code>nslookup</code>, <code>ssh</code>, <code>scp</code>, <code>sftp</code>; <code>system()</code>.</li>
+</ol>
+<hr/>
+<h2 id="11-autoevaluación-oficial-y-respuestas-apéndice-a--102">11. Autoevaluación oficial y respuestas (Apéndice A — 10.2)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#11-autoevaluación-oficial-y-respuestas-apéndice-a--102" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>2A) ¿Qué es una consola del sistema?</strong></p>
+<blockquote>
+<p>Por consola del sistema se entiende el monitor y teclado conectado directamente al sistema. UNIX proporciona acceso a consolas virtuales, lo que permitirá tener más de una sesión de trabajo activa.</p>
+</blockquote>
+<p><strong>2B) ¿Qué es un intérprete de comandos?</strong></p>
+<blockquote>
+<p>Un intérprete de comandos (shell) es simplemente un programa de utilidad que permite al usuario comunicarse con el sistema. Básicamente lo que hace es leer las órdenes o comandos que teclea el usuario en la línea de órdenes, buscar los programas ejecutables asociados a las mismas y ejecutarlos.<br/>
+El formato general de una orden o comando de UNIX es el siguiente:<br/>
+<code>nombre_orden -opciones parámetro1 parámetro2 ... parámetroN</code></p>
+</blockquote>
+<p><strong>2C) ¿Qué orden se utiliza para crear un directorio?</strong></p>
+<blockquote>
+<p>Para crear un nuevo directorio se usa la orden <code>mkdir</code>. Su sintaxis es:<br/>
+<code>mkdir dir1 dir2 ...dirN</code><br/>
+donde <code>dir1, dir2, ..., dirN</code> son los nombres de los directorios que se desean crear.</p>
+</blockquote>
+<p><strong>2D) ¿Qué orden se utiliza para mover un fichero?</strong></p>
+<blockquote>
+<p>Para mover ficheros de un directorio a otro se puede usar la orden <code>mv</code> cuya sintaxis es:<br/>
+<code>mv fichero1 fichero2 ... ficheroN destino</code><br/>
+donde <code>fichero1, fichero2,..., ficheroN</code> son las rutas de acceso de los ficheros que se desean mover y <code>destino</code> es el directorio destino.</p>
+</blockquote>
+<p><strong>2E) ¿Qué comandos se pueden emplear para salir del sistema?</strong></p>
+<blockquote>
+<p>Para salir del sistema UNIX de forma segura se recomienda usar el comando <code>shutdown</code>. En la invocación de este comando se puede especificar que tras salir del sistema la computadora se apague o se reinicie.<br/>
+Si se desea salir del sistema UNIX más rápidamente y apagar la computadora se pueden teclear los comandos <code>halt</code> o <code>poweroff</code>. Si se desea reiniciar la computadora se puede usar el comando <code>reboot</code>.</p>
+</blockquote>
+<p><strong>2F) ¿Qué información almacena el sistema sobre las cuentas de usuarios?</strong></p>
+<blockquote>
+<p>El sistema almacena información sobre las cuentas de usuarios en el fichero <code>/etc/passwd</code>. Cada línea de este fichero contiene la siguiente información acerca de un único usuario:</p>
+<ul>
+<li>Nombre de usuario (login). Es un identificador único dado a cada usuario del sistema. Este identificador puede contener los siguientes caracteres: letras, dígitos, <code>'_'</code> y <code>'.'</code>. Además su longitud está limitada normalmente a 8 caracteres de longitud.</li>
+<li>Identificador de usuario real (<code>uid</code>). Es un número único dado a cada usuario del sistema.</li>
+<li>Identificador de grupo real (<code>gid</code>). Es un número único dado a cada grupo de usuarios del sistema.</li>
+<li>Contraseña (password). Es una clave personal secreta que posee cada usuario para poder entrar en el sistema. Como medida de seguridad el sistema almacena encriptada esta clave. Es usual encontrar en este campo simplemente el carácter <code>'x'</code>. Esto significa que la contraseña se encuentra almacenada dentro del archivo <code>/etc/shadow</code> que únicamente puede leer el superusuario. De esta forma obtener la contraseña de un usuario es mucho más difícil.</li>
+<li>Nombre real o completo del usuario.</li>
+<li>Directorio de trabajo inicial. Es el directorio desde donde inicialmente empezará a trabajar el usuario cuando acceda al sistema. Cada usuario debe tener su propio directorio inicial, normalmente como un subdirectorio del directorio <code>/home</code>.</li>
+<li>Intérprete de comandos inicial. Es el intérprete de comandos con el que comenzará a trabajar el usuario cuando acceda al sistema.</li>
+</ul>
+</blockquote>
+<p><strong>2G) ¿Cómo se obtiene la máscara de modo simbólica de un archivo?</strong></p>
+<blockquote>
+<p>El comando <code>ls -l</code> muestra información detallada sobre los ficheros contenidos en el directorio de trabajo actual. En concreto al principio de la línea asociada a cada fichero muestra una cadena de caracteres con información sobre la máscara de modo del fichero. A dicha cadena se le denominará máscara de modo simbólica.</p>
+</blockquote>
+<p><strong>2H) ¿Qué utilidad tiene el comodín ‘*’ y en qué se diferencia del carácter ‘?’?</strong></p>
+<blockquote>
+<p>El comodín <code>'*'</code> hace referencia a cualquier carácter o cadena de caracteres en el fichero. Por ejemplo, cuando se usa el carácter <code>'*'</code> en el nombre de un fichero, el intérprete de comandos lo sustituye por todas las combinaciones posibles provenientes de los ficheros en el directorio de trabajo.<br/>
+El proceso de la sustitución de <code>'*'</code> en nombres de ficheros es llamado expansión de comodines y es efectuado por el intérprete de comandos.<br/>
+La diferencia respecto al carácter <code>'?'</code> es que el comodín <code>'*'</code> se puede substituir en la expansión por varios caracteres mientras que el carácter <code>'?'</code> se sustituye por uno solo.</p>
+</blockquote>
+<p><strong>2I) ¿Se pueden asignar alias a los comandos?</strong></p>
+<blockquote>
+<p>Sí, en ciertas ocasiones se suelen utilizar comandos que son difíciles de recordar o que son demasiado extensos. En UNIX existe la posibilidad de dar un nombre alternativo o alias a un comando con el fin de que cada vez que se quiera ejecutar, solo se use el nombre alternativo. Obviamente se debe procurar que el alias que se utilice sea corto y fácil de recordar.<br/>
+Para definir un alias solo se necesita usar el comando <code>alias</code>, su sintaxis es:<br/>
+<code>alias nombre='definición'</code></p>
+</blockquote>
+<p><strong>2J) Explica qué es un shell script y sus principales ventajas e inconvenientes.</strong></p>
+<blockquote>
+<p>Los shell scripts son ficheros de texto que contienen programas escritos en el lenguaje del intérprete de comandos. Para poder ejecutar un shell script es necesario que su fichero de texto asociado tenga activados, al menos, los permisos de lectura y ejecución.<br/>
+La principal ventaja que presenta un shell script frente a un programa compilado es la portabilidad. Otra ventaja es la facilidad de lectura e interpretación.<br/>
+El principal inconveniente que presenta un shell script respecto a un programa compilado es la lentitud de ejecución. Otro inconveniente es que el código resulta visible a cualquier usuario que lo pueda ejecutar.</p>
+</blockquote>
+<p><strong>2K) Describe el funcionamiento de un intérprete de comandos.</strong></p>
+<blockquote>
+<p>Un intérprete de comandos es un fichero ejecutable. El proceso que se crea asociado a la ejecución de dicho fichero en primer lugar lee y ejecuta las órdenes establecidas en los diferentes ficheros de arranque del intérprete para configurar sus variables internas. A continuación muestra el marcador en pantalla y se queda a la espera de recibir órdenes del usuario. De forma general, las órdenes que se pueden ejecutar en un intérprete de comandos pueden ser de dos tipos: órdenes internas y externas. Las internas son las ordenes implementadas en el propio intérprete y las externas corresponden a la invocación de otros ficheros ejecutables.</p>
+</blockquote>
+<p><strong>2L) ¿Qué es una variable de intérprete de comandos?</strong></p>
+<blockquote>
+<p>Cuando se ejecuta un intérprete de comandos se crean, con los valores iniciales establecidos en diferentes ficheros de arranque, un conjunto de variables denominadas variables del intérprete de comandos. Estas variables son locales al intérprete y pueden ser utilizadas por todas sus órdenes internas.</p>
+</blockquote>
+<p><strong>2M) ¿Qué es una variable de entorno?</strong></p>
+<blockquote>
+<p>Se denominan variables de entorno a aquellas variables del intérprete de comandos que proceden del entorno del proceso asociado al intérprete. Por ejemplo la variable <code>PATH</code>.</p>
+</blockquote>
+<p><strong>2N) Describe el funcionamiento de la variable PATH.</strong></p>
+<blockquote>
+<p>La variable <code>PATH</code> es una variable de entorno que especifica las rutas de acceso a los directorios donde el intérprete debe buscar el fichero ejecutable asociado a una determinada orden externa. Esta variable no es usada, sin embargo, en la localización de los ficheros ordinarios.<br/>
+Al entrar en el sistema, la variable <code>PATH</code> al igual que el resto de las variables de entorno es inicializado con un valor por defecto que se encuentra definido en los ficheros de arranque del sistema o del intérprete.</p>
+</blockquote>
+<p><strong>2O) ¿Qué comando se emplea para la visualización de los procesos en ejecución?</strong></p>
+<blockquote>
+<p>El comando <code>ps</code> muestra por pantalla la lista de procesos que el usuario está ejecutando actualmente. Si se invoca con la opción <code>-aux</code>, es decir, <code>ps -aux</code>, se mostrará además la utilización del procesador y de la memoria.</p>
+</blockquote>
+<p><strong>2P) ¿Qué comando se emplea para eliminar un proceso?</strong></p>
+<blockquote>
+<p>Para eliminar un proceso, se utiliza el comando <code>kill</code>. Este comando toma como argumento el pid del proceso o el número de tarea que dicho proceso tiene asignado.</p>
+</blockquote></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vista Gráfica</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-4" aria-expanded="true"><h3>Tabla de Contenidos</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#tema-2-administración-básica-del-sistema-operativo-unix" data-for="tema-2-administración-básica-del-sistema-operativo-unix">Tema 2. Administración Básica del sistema operativo UNIX</a></li><li class="depth-1"><a href="#1-consideraciones-iniciales-acceso-consolas-e-intérpretes" data-for="1-consideraciones-iniciales-acceso-consolas-e-intérpretes">1. Consideraciones iniciales: acceso, consolas e intérpretes</a></li><li class="depth-2"><a href="#11-acceso-al-sistema" data-for="11-acceso-al-sistema">1.1 Acceso al sistema</a></li><li class="depth-2"><a href="#12-consolas-virtuales-y-terminales" data-for="12-consolas-virtuales-y-terminales">1.2 Consolas virtuales y terminales</a></li><li class="depth-2"><a href="#13-intérpretes-de-comandos-shell" data-for="13-intérpretes-de-comandos-shell">1.3 Intérpretes de comandos (shell)</a></li><li class="depth-1"><a href="#2-comandos-de-unix-más-comunes" data-for="2-comandos-de-unix-más-comunes">2. Comandos de UNIX más comunes</a></li><li class="depth-2"><a href="#21-manejo-de-directorios-y-ficheros" data-for="21-manejo-de-directorios-y-ficheros">2.1 Manejo de directorios y ficheros</a></li><li class="depth-2"><a href="#22-ayuda-edición-y-salida-del-sistema" data-for="22-ayuda-edición-y-salida-del-sistema">2.2 Ayuda, edición y salida del sistema</a></li><li class="depth-1"><a href="#3-gestión-de-usuarios-y-grupos" data-for="3-gestión-de-usuarios-y-grupos">3. Gestión de usuarios y grupos</a></li><li class="depth-2"><a href="#31-el-superusuario-root-y-sudo" data-for="31-el-superusuario-root-y-sudo">3.1 El superusuario root y sudo</a></li><li class="depth-2"><a href="#32-ficheros-de-cuentas-etcpasswd-y-etcshadow" data-for="32-ficheros-de-cuentas-etcpasswd-y-etcshadow">3.2 Ficheros de cuentas: /etc/passwd y /etc/shadow</a></li><li class="depth-2"><a href="#33-comandos-de-gestión-de-usuarios-y-grupos" data-for="33-comandos-de-gestión-de-usuarios-y-grupos">3.3 Comandos de gestión de usuarios y grupos</a></li><li class="depth-2"><a href="#34-grupos-etcgroup-y-etcgshadow" data-for="34-grupos-etcgroup-y-etcgshadow">3.4 Grupos: /etc/group y /etc/gshadow</a></li><li class="depth-1"><a href="#4-configuración-de-permisos-de-acceso-a-un-fichero" data-for="4-configuración-de-permisos-de-acceso-a-un-fichero">4. Configuración de permisos de acceso a un fichero</a></li><li class="depth-2"><a href="#41-máscara-de-modo-simbólica-ls--l" data-for="41-máscara-de-modo-simbólica-ls--l">4.1 Máscara de modo simbólica (ls -l)</a></li><li class="depth-2"><a href="#42-el-comando-chmod" data-for="42-el-comando-chmod">4.2 El comando chmod</a></li><li class="depth-2"><a href="#43-significado-de-permisos-en-ficheros-vs-directorios-muy-preguntado" data-for="43-significado-de-permisos-en-ficheros-vs-directorios-muy-preguntado">4.3 Significado de permisos en ficheros vs. directorios (¡muy preguntado!)</a></li><li class="depth-1"><a href="#5-intérpretes-de-comandos-características-y-programación-en-bash" data-for="5-intérpretes-de-comandos-características-y-programación-en-bash">5. Intérpretes de comandos: características y programación en Bash</a></li><li class="depth-2"><a href="#51-tipos-de-intérpretes-de-comandos" data-for="51-tipos-de-intérpretes-de-comandos">5.1 Tipos de intérpretes de comandos</a></li><li class="depth-2"><a href="#52-comodines-expansión-de-comodines" data-for="52-comodines-expansión-de-comodines">5.2 Comodines (expansión de comodines)</a></li><li class="depth-2"><a href="#53-redirecciones-y-encadenamiento" data-for="53-redirecciones-y-encadenamiento">5.3 Redirecciones y encadenamiento</a></li><li class="depth-2"><a href="#54-alias" data-for="54-alias">5.4 Alias</a></li><li class="depth-2"><a href="#55-shell-scripts-y-funcionamiento-interno-del-intérprete" data-for="55-shell-scripts-y-funcionamiento-interno-del-intérprete">5.5 Shell scripts y funcionamiento interno del intérprete</a></li><li class="depth-2"><a href="#56-variables-del-intérprete-variables-de-entorno-y-path" data-for="56-variables-del-intérprete-variables-de-entorno-y-path">5.6 Variables del intérprete, variables de entorno y PATH</a></li><li class="depth-2"><a href="#57-depuración-en-bash-y-sintaxis-de-scripts" data-for="57-depuración-en-bash-y-sintaxis-de-scripts">5.7 Depuración en Bash y sintaxis de scripts</a></li><li class="depth-1"><a href="#6-control-de-tareas" data-for="6-control-de-tareas">6. Control de tareas</a></li><li class="depth-1"><a href="#7-otros-comandos-útiles-de-unix" data-for="7-otros-comandos-útiles-de-unix">7. Otros comandos útiles de UNIX</a></li><li class="depth-2"><a href="#71-información-del-sistema-y-búsqueda" data-for="71-información-del-sistema-y-búsqueda">7.1 Información del sistema y búsqueda</a></li><li class="depth-2"><a href="#72-empaquetado-y-compresión-tar-gzip-bzip2" data-for="72-empaquetado-y-compresión-tar-gzip-bzip2">7.2 Empaquetado y compresión (tar, gzip, bzip2)</a></li><li class="depth-2"><a href="#73-instalación-de-software" data-for="73-instalación-de-software">7.3 Instalación de software</a></li><li class="depth-2"><a href="#74-trabajo-en-red" data-for="74-trabajo-en-red">7.4 Trabajo en red</a></li><li class="depth-1"><a href="#8-ficheros-de-arranque-del-intérprete-de-comandos-bash" data-for="8-ficheros-de-arranque-del-intérprete-de-comandos-bash">8. Ficheros de arranque del intérprete de comandos (bash)</a></li><li class="depth-1"><a href="#9-la-función-de-librería-system" data-for="9-la-función-de-librería-system">9. La función de librería system()</a></li><li class="depth-1"><a href="#10-resumen-de-puntos-clave-del-tema-2" data-for="10-resumen-de-puntos-clave-del-tema-2">10. Resumen de puntos clave del Tema 2</a></li><li class="depth-1"><a href="#11-autoevaluación-oficial-y-respuestas-apéndice-a--102" data-for="11-autoevaluación-oficial-y-respuestas-apéndice-a--102">11. Autoevaluación oficial y respuestas (Apéndice A — 10.2)</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Retroenlaces</h3><ul id="list-0" class="overflow"><li><a href="../../../01_semestre/das_diseño_administracion_sis/moc" class="internal">MOC</a></li><li class="overflow-end"></li></ul></div></div><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Creado con <a href="https://quartz.jzhao.xyz/">Quartz v5.1.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../../postscript-b6a2a2ea.js" type="module" data-persist="true"></script></html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr"><head><title>Tema 1. Diseño del sistema operativo UNIX | II_2</title><meta charset="utf-8"/><link rel="preload" href="../../../index-66b914d7.css" as="style"/><link rel="preload" href="../../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains Mono:wght@400;700&amp;family=Geist:ital,wght@0,400;0,600;1,400;1,600&amp;family=JetBrains Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Apuntes"/><meta property="og:title" content="Tema 1. Diseño del sistema operativo UNIX | II_2"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Tema 1. Diseño del sistema operativo UNIX | II_2"/><meta name="twitter:description" content="Tema 1. Diseño del sistema operativo UNIX Conceptos fundamentales iniciales Programa: fichero ejecutable almacenado en disco."/><meta property="og:description" content="Tema 1. Diseño del sistema operativo UNIX Conceptos fundamentales iniciales Programa: fichero ejecutable almacenado en disco."/><meta property="og:image:alt" content="Tema 1. Diseño del sistema operativo UNIX Conceptos fundamentales iniciales Programa: fichero ejecutable almacenado en disco."/><meta property="twitter:domain" content="navistarp.github.io/II_2_Quartz"/><meta property="og:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-1.-diseño-del-sistema-operativo-unix"/><meta property="twitter:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-1.-diseño-del-sistema-operativo-unix"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="Tema 1. Diseño del sistema operativo UNIX Conceptos fundamentales iniciales Programa: fichero ejecutable almacenado en disco."/><meta name="generator" content="Quartz"/><link href="../../../index-66b914d7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-02d2a92c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-9f9b2774.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-11d41004.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-26a99b87.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-0be4fa7f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-d2eefd3a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a71023bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-7e4370c3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-37634403.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../../static/", location.href).href</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains%20Mono%3Awght%40400%3B600%3B700&amp;family=Geist%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-1.-diseño-del-sistema-operativo-unix-og-image.webp"/><meta property="og:image:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-1.-diseño-del-sistema-operativo-unix-og-image.webp"/><meta name="twitter:image" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-1.-diseño-del-sistema-operativo-unix-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="01_semestre/das_diseño_administracion_sis/temas/tema-1.-diseño-del-sistema-operativo-unix" data-basepath="/II_2_Quartz"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../../..">Apuntes</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Buscar" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Buscar</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Buscar algo..." placeholder="Buscar algo..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Modo oscuro" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Modo oscuro"><title>Modo oscuro</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Modo claro"><title>Modo claro</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Modo lector" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Modo lector"><title>Modo lector</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-3" aria-label="Explorador"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorador</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-3" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/">01_Semestre</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/das_diseño_administracion_sis/">DAS_Diseño_Administracion_Sis</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/das_diseño_administracion_sis/temas/">Temas</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Tema 1. Diseño del sistema operativo UNIX</a></div></nav><h1 class="article-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Tema 1. Diseño del sistema operativo UNIX</h1><details class="note-properties metadata-container" open data-collapsed="false" data-quartz-plugin="note-properties" data-quartz-component="NotePropertiesComponent"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../../tags/uned" class="internal internal-link tag-link">uned</a><span class="note-properties-separator">, </span><a href="../../../tags/informatica" class="internal internal-link tag-link">informatica</a><span class="note-properties-separator">, </span><a href="../../../tags/daso" class="internal internal-link tag-link">daso</a><span class="note-properties-separator">, </span><a href="../../../tags/unix" class="internal internal-link tag-link">unix</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-07T17:26:28.000Z">07 dic 2026</time><span>Se lee en 27 min</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><h1 id="tema-1-diseño-del-sistema-operativo-unix">Tema 1. Diseño del sistema operativo UNIX<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#tema-1-diseño-del-sistema-operativo-unix" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Conceptos fundamentales iniciales</p></div></div><div class="callout-content">
+<ul>
+<li><strong>Programa</strong>: fichero ejecutable almacenado en disco.</li>
+<li><strong>Proceso</strong>: instancia de un programa en ejecución. Pueden ejecutarse muchos procesos simultáneamente en UNIX, e incluso varias instancias de un mismo programa a la vez.</li>
+<li><strong>Núcleo (<em>kernel</em>)</strong>: programa especial que controla el hardware, administra (crea, destruye y controla) los procesos y suministra servicios para ellos. Es el <strong>único programa indispensable</strong> sin el cual ningún otro podría ejecutarse, define la interfaz de programación del sistema y solo puede cargarse un único núcleo a la vez.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="1-introducción-y-filosofía-de-unix">1. Introducción y filosofía de UNIX<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#1-introducción-y-filosofía-de-unix" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>El núcleo reside en memoria secundaria en un archivo denominado típicamente <code>/vmmunix</code>, <code>/unix</code>, <code>/vmlinuz</code>, etc., según la distribución. Al arrancar la computadora:</p>
+<ol>
+<li>Un procedimiento especial de arranque carga el núcleo desde el disco a memoria principal.</li>
+<li>El núcleo inicializa el sistema, configura el entorno de ejecución de procesos y crea unos pocos procesos iniciales (que a su vez crean otros).</li>
+<li>Una vez cargado, el núcleo permanece en memoria principal hasta que el sistema se apaga.</li>
+</ol>
+<p>En sentido estricto, el libro usa «sistema UNIX», «núcleo» o «sistema» para referirse al núcleo, aunque de forma general el sistema operativo UNIX incluye también programas y utilidades (shells, editores, compiladores, etc.).</p>
+<h3 id="características-que-explican-el-éxito-de-unix-filosofía-de-simplicidad-y-consistencia">Características que explican el éxito de UNIX (filosofía de simplicidad y consistencia)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#características-que-explican-el-éxito-de-unix-filosofía-de-simplicidad-y-consistencia" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Escrito en lenguaje C</strong>: lenguaje de alto nivel que hace a UNIX fácil de leer, entender, modificar y portar a distintas computadoras.</li>
+<li><strong>Interfaz de usuario sencilla</strong>, pero con muchas funcionalidades.</li>
+<li><strong>Primitivas combinables</strong>: permiten escribir programas complejos a partir de otros más sencillos.</li>
+<li><strong>Sistema de ficheros jerarquizado</strong>: facilita su mantenimiento e implementación eficiente.</li>
+<li><strong>Formato consistente para los archivos</strong>: facilita la escritura de aplicaciones.</li>
+<li><strong>Interfaz simple y consistente para dispositivos periféricos</strong>.</li>
+<li><strong>Sistema multiusuario y multiproceso</strong>: cada usuario puede ejecutar varios procesos simultáneamente.</li>
+<li><strong>Ocultación de la arquitectura hardware al usuario</strong>: simplifica la escritura de programas portables entre distintas plataformas hardware.</li>
+</ul>
+<hr/>
+<h2 id="2-historia-del-sistema-operativo-unix">2. Historia del sistema operativo UNIX<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#2-historia-del-sistema-operativo-unix" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="21-orígenes-19691978">2.1 Orígenes (1969–1978)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#21-orígenes-19691978" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Hito / Año</th><th>Protagonistas / Entidades</th><th>Aportación clave</th></tr></thead><tbody><tr><td>Finales años 60</td><td>BTL (Bell Telephone Laboratories, AT&amp;T), General Electric, MIT</td><td>Proyecto multiusuario <strong>Multics</strong> (cancelado en marzo de 1969).</td></tr><tr><td>1969</td><td>Ken Thompson y Dennis Ritchie</td><td>Para programar el juego <em>Space Travel</em> en una <strong>DEC PDP-7</strong>, desarrollan un sistema de ficheros (origen del <strong>s5fs</strong> de System V), subsistema de procesos, intérprete simple (origen del <em>Bourne shell</em>) y utilidades. Bautizan el SO como <strong>UNIX</strong> (juego de palabras con Multics).</td></tr><tr><td>~1970</td><td>Thompson, Ritchie y Joseph Ossanna</td><td>Portan UNIX a <strong>PDP-11</strong> y añaden herramientas de texto (editor <code>ed</code>). Thompson crea el lenguaje <strong>B</strong> y Ritchie lo mejora creando <strong>C</strong>.</td></tr><tr><td><strong>1973</strong></td><td>Thompson y Ritchie</td><td><strong>UNIX es reescrito en lenguaje C</strong>, hecho fundamental para su portabilidad y éxito.</td></tr><tr><td>Años 70</td><td>AT&amp;T y universidades</td><td>Por las leyes antimonopolio de EE. UU., AT&amp;T concede licencias gratuitas a universidades (cooperación clave hasta su comercialización).</td></tr><tr><td>Primeros ports</td><td>Microsoft + Santa Cruz Operation (SCO) / DEC</td><td>Primeras máquinas: PDP-11 e Interdata 8/32. Microsoft y SCO portan UNIX a Intel 8086 (<strong>XENIX</strong>). En <strong>1978</strong>, DEC porta UNIX a VAX-11 de 32 bits (<strong>UNIX/32V</strong>).</td></tr></tbody></table></div>
+<h3 id="22-las-dos-grandes-ramas-bsd-y-system-v">2.2 Las dos grandes ramas: BSD y System V<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#22-las-dos-grandes-ramas-bsd-y-system-v" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Aspecto</th><th>BSD (Berkeley Software Distribution)</th><th>System V (AT&amp;T)</th></tr></thead><tbody><tr><td><strong>Origen y versiones</strong></td><td>Univ. de California en Berkeley (licencia dic. 1974). Primer paquete de utilidades en primavera de 1978 (<code>ex</code>, <code>vi</code>, compilador Pascal, <em>C shell</em> de Bill Joy). Primer SO completo: <strong>BSD 3.0</strong> (finales 1979, VAX-11/780); luego <strong>BSD 4.0</strong> (1980), <strong>4.1</strong> (1981), <strong>4.2</strong> (1983), <strong>4.3</strong> (1986), <strong>4.4</strong> (1993).</td><td>AT&amp;T lanza <strong>System III</strong> (1982) y <strong>System V</strong> (1983). Versiones: <strong>SVR2</strong> (1984), <strong>SVR3</strong> (1987), <strong>SVR4</strong> (1989).</td></tr><tr><td><strong>Memoria virtual</strong></td><td>Basada en <strong>páginas</strong> (diseñada por Ozalp Babaoglu para VAX con espacio virtual de 4 GB y física de 2 MB).</td><td><strong>Arquitectura de regiones</strong> (muy distinta a BSD).</td></tr><tr><td><strong>Aportaciones técnicas</strong></td><td>Incorporación de <strong>TCP/IP</strong>, sistema de ficheros rápido (<strong>FFS</strong>), señales más fiables, servicio de conectores (<strong>sockets</strong>).</td><td><strong>SVR3</strong>: IPC (semáforos, memoria compartida, colas de mensajes), ficheros remotos compartidos, librerías compartidas y <strong>streams</strong> (drivers y protocolos de red).</td></tr><tr><td><strong>Cuestiones legales / cierre</strong></td><td><strong>BSDI</strong> comercializa BSD 4.4 afirmando estar libre de licencias AT&amp;T; AT&amp;T demanda por copyright, incumplimiento de contrato y secretos comerciales.</td><td><strong>SVR4</strong> integra SVR3, BSD4, SunOS y XENIX (desarrollado junto a Sun).</td></tr></tbody></table></div>
+<h3 id="23-comercialización-estándares-y-organizaciones">2.3 Comercialización, estándares y organizaciones<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#23-comercialización-estándares-y-organizaciones" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Comercialización temprana</strong>:
+<ul>
+<li><strong>Interactive Systems (1977)</strong>: primer vendedor comercial (<code>IS/1</code> en PDP-11).</li>
+<li><strong>Sun Microsystems (1982)</strong>: fundada por Bill Joy; lanza <strong>SunOS</strong> (basado en BSD 4.2) y más tarde <strong>Solaris</strong> (basado en SVR4). Aporta <strong>NFS</strong> (<em>Network File System</em>), la interfaz <strong>nodo-v/sfv</strong> (para múltiples sistemas de ficheros) y una nueva arquitectura de memoria virtual adoptada por SVR4.</li>
+<li>Otras variantes comerciales: <strong>XENIX</strong> (Microsoft/SCO), <strong>SCO UNIX</strong> (SVR3 en 386), <strong>AIX</strong> (IBM), <strong>HP-UX</strong> (HP), <strong>ULTRIX</strong> (DEC, uno de los primeros para multiprocesador) y <strong>DEC OSF/1</strong> (luego <strong>Digital UNIX</strong>).</li>
+</ul>
+</li>
+<li><strong>Estándares de compatibilidad</strong> (necesarios por las diferencias entre System V, BSD y variantes propietarias a nivel de interfaz de programación):
+<ul>
+<li><strong>SVID</strong> (<em>System V Interface Definition</em>): especificación detallada de la interfaz de programación de System V (AT&amp;T).</li>
+<li><strong>POSIX</strong> (<em>Portable Operating System based on UNIX</em>): comité creado por el <strong>IEEE en 1986</strong>; amalgama de partes del núcleo de <strong>SVR3</strong> y <strong>BSD 4.3</strong>. Muy aceptado por ser neutral.</li>
+<li><strong>X/Open (XPG)</strong>: consorcio creado en <strong>1984</strong>; su guía <strong>XPG</strong> parte de POSIX y añade internacionalización, interfaces de ventanas y administración de datos.</li>
+<li>Los estándares especifican funciones y semántica entre programadores y SO (implementables en núcleo o librerías de usuario), no su implementación interna.</li>
+</ul>
+</li>
+<li><strong>OSF vs. UI (1987–1995)</strong>:
+<ul>
+<li>En 1987 AT&amp;T compra el 20 % de Sun y colaboran en SVR4.</li>
+<li>En 1988, DEC, IBM y HP fundan <strong>OSF</strong> (<em>Open Software Foundation</em>) para desarrollar un SO libre de licencias de AT&amp;T: lanzan el entorno gráfico <strong>Motif</strong> (1989) y <strong>OSF/1</strong> (multiprogramación, carga dinámica, volúmenes lógicos).</li>
+<li>En respuesta, AT&amp;T, Sun y socios crean <strong>UI</strong> (<em>UNIX International</em>) para comercializar SVR4 (<em>UNIX System V Road Map</em>, 1990).</li>
+<li>Ante la recesión de principios de los 90 y la amenaza de <strong>Windows</strong>, ambas convergieron: UI desapareció en 1993 y OSF abandonó sus planes (DEC OSF/1 pasó a llamarse Digital UNIX en 1995).</li>
+</ul>
+</li>
+<li><strong>Evolución posterior</strong>:
+<ul>
+<li><strong>SVR4</strong> (1989): clases de planificación en tiempo real, intérprete Korn, mejoras de streams.</li>
+<li><strong>USL</strong> (1990, AT&amp;T) -> compra parcial por <strong>Novell</strong> (1991, filial <strong>Univel</strong> -> <strong>UNIXWare</strong> en 1992) -> compra total por Novell (1993) -> venta de derechos del código SVR4 a <strong>Sun</strong> (1994, <strong>Solaris</strong>, hasta 11.2 en el texto).</li>
+<li><strong>Apple macOS (2001)</strong> (Mac OS X): basado en código <strong>BSD</strong> y el núcleo <strong>XNU</strong> basado en <strong>Mach</strong> (base también de <strong>iOS</strong>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="24-gnulinux">2.4 GNU/Linux<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#24-gnulinux" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>1983</strong>: <strong>Richard Stallman</strong> inicia el <strong>Proyecto GNU</strong> (crear un SO libre compatible con UNIX y POSIX).</li>
+<li><strong>1985</strong>: crea la <strong>FSF</strong> (<em>Free Software Foundation</em>) y la licencia <strong>GNU GPL</strong>. A principios de los 90 existía casi todo el software de usuario (compilador <code>gcc</code>, shell <code>bash</code>, etc.), pero faltaba el núcleo.</li>
+<li><strong>1991</strong>: <strong>Linus B. Torvalds</strong> (Universidad de Helsinki) parte de las limitaciones de <strong>Minix</strong> (de Andrew Tanenbaum) en un PC 386 y desarrolla <strong>Linux</strong> (contracción de <em>Linus</em> y <em>UNIX</em>). Versión oficial <strong>0.02</strong> en <strong>octubre de 1991</strong> (corría bajo Minix con algunos programas GNU).</li>
+<li><strong>1992</strong>: Linus licencia el núcleo bajo <strong>GNU GPL</strong>, disparando la colaboración en Internet (<strong>GNU/Linux</strong>).</li>
+<li><strong>Marzo de 1994</strong>: primera versión estable <strong>1.0</strong>. Su evolución alterna <strong>fases de desarrollo</strong> (nuevas funcionalidades, menos estable) y <strong>fases de estabilización</strong> (ajustes menores). Hoy es base de supercomputadores, servidores y <strong>Android</strong>.</li>
+</ul>
+<hr/>
+<h2 id="3-arquitectura-del-sistema-operativo-unix-4-niveles">3. Arquitectura del sistema operativo UNIX (4 niveles)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#3-arquitectura-del-sistema-operativo-unix-4-niveles" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>La arquitectura lógica de UNIX puede dividirse en <strong>4 niveles o capas</strong> (extensible a más capas según necesidades del usuario):</p>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TD\n    N4[\&quot;Nivel 4: Aplicaciones compuestas (ej. cc invoca cpp, comp, as, ld)\&quot;]\n    N3[\&quot;Nivel 3: Programas estándar (shells, editores...) y ejecutables de usuario\&quot;]\n    N2[\&quot;Nivel 2: Núcleo / Kernel (en C y ensamblador)\&quot;]\n    N1[\&quot;Nivel 1: Hardware de la computadora\&quot;]\n\n    N4 -->|\&quot;Invoca programas de nivel inferior\&quot;| N3\n    N3 -->|\&quot;Llamadas al sistema\&quot;| N2\n    N2 -->|\&quot;Control directo\&quot;| N1&quot;">flowchart TD
+    N4[&quot;Nivel 4: Aplicaciones compuestas (ej. cc invoca cpp, comp, as, ld)&quot;]
+    N3[&quot;Nivel 3: Programas estándar (shells, editores...) y ejecutables de usuario&quot;]
+    N2[&quot;Nivel 2: Núcleo / Kernel (en C y ensamblador)&quot;]
+    N1[&quot;Nivel 1: Hardware de la computadora&quot;]
+
+    N4 -->|&quot;Invoca programas de nivel inferior&quot;| N3
+    N3 -->|&quot;Llamadas al sistema&quot;| N2
+    N2 -->|&quot;Control directo&quot;| N1
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<ol>
+<li><strong>Nivel 1 (Hardware)</strong>: recursos físicos de la computadora.</li>
+<li><strong>Nivel 2 (Núcleo)</strong>: en contacto directo con el hardware; escrito mayoritariamente en <strong>C</strong> coexistiendo con <strong>ensamblador</strong>. Suministra los servicios a las aplicaciones y oculta el hardware permitiendo la portabilidad.</li>
+<li><strong>Nivel 3 (Programas estándar y ejecutables de usuario)</strong>: shells, editores, programas compilados por el usuario, etc. Interactúan con el núcleo mediante <strong>llamadas al sistema</strong> (mecanismo bien definido de funciones para pedir operaciones hardware e intercambiar datos con el núcleo).</li>
+<li><strong>Nivel 4 (Aplicaciones)</strong>: se apoyan en programas del nivel 3 sin comunicarse directamente con el núcleo (ejemplo: el compilador <code>cc</code> invoca secuencialmente a <code>cpp</code>, <code>comp</code>, <code>as</code> y <code>ld</code>).</li>
+</ol>
+<hr/>
+<h2 id="4-principales-servicios-realizados-por-el-núcleo">4. Principales servicios realizados por el núcleo<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#4-principales-servicios-realizados-por-el-núcleo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>Control de la ejecución de los procesos</strong>: creación, terminación, suspensión y comunicación.</li>
+<li><strong>Planificación de los procesos en la CPU</strong>: reparto justo del tiempo de CPU entre procesos.</li>
+<li><strong>Asignación de la memoria principal</strong>: cuando escasea la memoria principal libre, libera memoria escribiendo temporalmente en memoria secundaria (<strong>dispositivo de intercambio</strong>):
+<ul>
+<li><strong>Política de intercambio (<em>swapping</em>)</strong>: transfiere un <strong>proceso entero</strong> al dispositivo de intercambio.</li>
+<li><strong>Política de demanda de páginas</strong>: transfiere <strong>páginas de memoria</strong> asociadas al proceso.</li>
+</ul>
+</li>
+<li><strong>Protección del espacio de direcciones</strong> de cada proceso frente a intromisiones externas (permitiendo compartir porciones bajo ciertas condiciones).</li>
+<li><strong>Asignación de memoria secundaria</strong>: almacenamiento y recuperación eficiente de datos/ficheros, reclamación de espacio libre, estructuración del sistema de ficheros y protección frente a accesos ilegales.</li>
+<li><strong>Regulación del acceso a dispositivos periféricos</strong>: terminales, unidades de disco, red, etc.</li>
+<li><strong>Administración de archivos y dispositivos</strong>.</li>
+<li><strong>Tratamiento de interrupciones y excepciones</strong>.</li>
+</ol>
+<hr/>
+<h2 id="5-modos-de-ejecución-tipos-de-procesos-e-interrupciones">5. Modos de ejecución, tipos de procesos e interrupciones<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#5-modos-de-ejecución-tipos-de-procesos-e-interrupciones" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="51-modo-usuario-y-modo-núcleo">5.1 Modo usuario y modo núcleo<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#51-modo-usuario-y-modo-núcleo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>El compilador genera <strong>direcciones virtuales</strong> pensando en una máquina virtual aislada. En ejecución, el núcleo y el hardware traducen direcciones virtuales a <strong>direcciones físicas</strong> (parte dependiente de la máquina). Para proteger los espacios de direcciones existen <strong>dos modos de ejecución</strong>:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Característica</th><th>Modo usuario (menor privilegio)</th><th>Modo núcleo / supervisor (mayor privilegio)</th></tr></thead><tbody><tr><td><strong>Acceso a su propio espacio de direcciones</strong></td><td>Solo a ciertas partes (código, datos y pila). <strong>No</strong> a estructuras reservadas al núcleo.</td><td>Acceso <strong>al completo</strong> a su propio espacio de direcciones.</td></tr><tr><td><strong>Acceso al espacio de direcciones del núcleo</strong></td><td><strong>No</strong> permitido.</td><td><strong>Sí</strong> permitido.</td></tr><tr><td><strong>Acceso al espacio de direcciones de otros procesos</strong></td><td><strong>No</strong> permitido.</td><td><strong>No</strong> permitido.</td></tr><tr><td><strong>¿Quién ejecuta realmente?</strong></td><td>El código del proceso.</td><td>El núcleo, actuando <strong>en nombre del proceso</strong>.</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Transiciones de modo usuario a modo núcleo</p></div></div><div class="callout-content">
+<p>Los tres casos principales que provocan el paso de modo usuario a modo núcleo son:</p>
+<ol>
+<li><strong>Llamadas al sistema</strong>.</li>
+<li><strong>Interrupciones</strong> (hardware o software).</li>
+<li><strong>Excepciones</strong>.</li>
+</ol>
+</div></blockquote>
+<h3 id="52-tipos-de-procesos-en-unix">5.2 Tipos de procesos en UNIX<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#52-tipos-de-procesos-en-unix" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>UNIX mantiene una jerarquía de procesos donde cada proceso hereda «usuario» y «grupo» de su progenitor.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Tipo de proceso</th><th>Propietario / Asociación</th><th>Modos en los que se ejecuta</th><th>Características clave</th></tr></thead><tbody><tr><td><strong>Procesos de usuario</strong></td><td>Asociados a un usuario concreto</td><td><strong>Modo usuario</strong>, salvo al realizar llamadas al sistema (<strong>modo núcleo</strong>).</td><td>Ejecutan aplicaciones/órdenes de usuarios.</td></tr><tr><td><strong>Procesos demonio (<em>daemons</em>)</strong></td><td>Normalmente no asociados a ningún usuario (administrativamente pertenecen a <code>root</code>)</td><td><strong>Modo usuario</strong>, salvo al realizar llamadas al sistema (<strong>modo núcleo</strong>).</td><td>Hijos del proceso <code>init</code>, <strong>sin terminal asociado</strong>. Tareas periódicas de administración (redes, reloj, colas de impresión…).</td></tr><tr><td><strong>Procesos del núcleo (del sistema)</strong></td><td>No asociados a ningún usuario (<code>root</code>)</td><td><strong>Exclusivamente en modo núcleo</strong>.</td><td>Código dentro de la memoria del núcleo. Acceden directamente a algoritmos y estructuras del núcleo sin llamadas al sistema y tienen mayor control de prioridad (ej.: <em>proceso intercambiador</em>, <em>proceso ladrón de páginas</em>). Inconveniente: menos flexibles (modificarlos exige recompilar el núcleo).</td></tr></tbody></table></div>
+<h3 id="53-interrupciones-y-excepciones">5.3 Interrupciones y excepciones<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#53-interrupciones-y-excepciones" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Trampa de examen: ¿Quién atiende interrupciones y excepciones?</p></div></div><div class="callout-content">
+<p>Tanto las interrupciones (hardware o software) como las excepciones son atendidas en <strong>modo núcleo por determinadas rutinas del núcleo</strong>, <strong>NO</strong> por procesos del núcleo.</p>
+</div></blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Evento</th><th>Sincronía</th><th>Momento / Origen</th><th>Ejemplos</th></tr></thead><tbody><tr><td><strong>Interrupción hardware</strong></td><td><strong>Asíncrona</strong></td><td>Entre la ejecución de dos instrucciones; puede ser totalmente ajena al proceso actual.</td><td>Reloj del sistema, periféricos de E/S o terminales (fin de operación de E/S o cambio de estado).</td></tr><tr><td><strong>Interrupción software (<em>trap</em>)</strong></td><td><strong>Síncrona</strong></td><td>Al ejecutar ciertas instrucciones especiales.</td><td>Llamadas al sistema, cambios de contexto, tareas de baja prioridad asociadas al reloj del sistema.</td></tr><tr><td><strong>Excepción</strong></td><td><strong>Síncrona (inesperada)</strong></td><td><strong>Durante el transcurso</strong> de la ejecución de una instrucción (típicamente errores del proceso).</td><td>Acceso a dirección de memoria ilegal, rebose de pila de usuario, intento de instrucción privilegiada, división por cero.</td></tr></tbody></table></div>
+<h4 id="nivel-de-prioridad-de-interrupción-npi">Nivel de prioridad de interrupción (<code>npi</code>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#nivel-de-prioridad-de-interrupción-npi" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>También llamado <strong>nivel de ejecución del procesador</strong>; se almacena en un campo del <strong>registro de estado del procesador</strong>.</li>
+<li>Permite que interrupciones de mayor <code>npi</code> tengan preferencia sobre las de menor <code>npi</code> (ej.: el reloj tiene preferencia sobre un dispositivo de red que tarda varios tics en atenderse).</li>
+<li>El núcleo usa instrucciones privilegiadas (y rutinas/macros por eficiencia) para consultar/fijar el <code>npi</code>.</li>
+<li><strong>Enmascaramiento</strong>: al fijar un <code>npi</code>, quedan bloqueadas/enmascaradas las interrupciones de ese nivel y los inferiores; solo se atienden las de niveles superiores.</li>
+<li>Usualmente el menor <code>npi</code> es <code>0</code> (con <code>npi=0</code> todas están permitidas), aunque en algunas distribuciones el criterio es el opuesto (<code>0</code> = máximo <code>npi</code>).</li>
+<li>Jerarquía típica del Ejemplo 1.1 (de mayor a menor prioridad): <strong>Errores de la máquina > Reloj > Discos > Dispositivos de red > Terminales > Interrupciones software</strong>.</li>
+</ul>
+<hr/>
+<h2 id="6-estructura-del-sistema-operativo-unix-3-niveles">6. Estructura del sistema operativo UNIX (3 niveles)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#6-estructura-del-sistema-operativo-unix-3-niveles" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>En la estructura interna del SO se distinguen <strong>tres niveles</strong>:</p>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TD\n    U[\&quot;Nivel Usuario: Programas y Demonios + Librerías de llamadas al sistema\&quot;]\n    IF[\&quot;Interfaz de llamadas al sistema (frontera)\&quot;]\n    SF[\&quot;Subsistema de ficheros (Caché de buffers, Drivers carácter/bloque)\&quot;]\n    SP[\&quot;Subsistema de control de procesos (IPC, Planificador, Admin. memoria)\&quot;]\n    HW_CTRL[\&quot;Módulo de control del hardware\&quot;]\n    HW[\&quot;Nivel Hardware\&quot;]\n\n    U -->|\&quot;trap\&quot;| IF\n    IF --> SF\n    IF --> SP\n    SF --> HW_CTRL\n    SP --> HW_CTRL\n    HW_CTRL --> HW&quot;">flowchart TD
+    U[&quot;Nivel Usuario: Programas y Demonios + Librerías de llamadas al sistema&quot;]
+    IF[&quot;Interfaz de llamadas al sistema (frontera)&quot;]
+    SF[&quot;Subsistema de ficheros (Caché de buffers, Drivers carácter/bloque)&quot;]
+    SP[&quot;Subsistema de control de procesos (IPC, Planificador, Admin. memoria)&quot;]
+    HW_CTRL[&quot;Módulo de control del hardware&quot;]
+    HW[&quot;Nivel Hardware&quot;]
+
+    U -->|&quot;trap&quot;| IF
+    IF --> SF
+    IF --> SP
+    SF --> HW_CTRL
+    SP --> HW_CTRL
+    HW_CTRL --> HW
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<h3 id="61-nivel-de-usuario">6.1 Nivel de usuario<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#61-nivel-de-usuario" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Contiene programas de usuario y demonios. Pueden invocar llamadas al sistema de dos formas:</p>
+<ol>
+<li><strong>Mediante librerías de llamadas al sistema</strong>: invocación similar a cualquier función en C; las librerías las traducen a primitivas del núcleo y se enlazan por defecto en compilación formando parte del fichero objeto.</li>
+<li><strong>Forma directa</strong>: desde lenguaje ensamblador sin usar librerías.</li>
+</ol>
+<p>En ambos casos se ejecuta una instrucción especial <strong><code>trap</code></strong> (interrupción software) que provoca la conmutación hardware al modo supervisor.</p>
+<h3 id="62-nivel-del-núcleo">6.2 Nivel del núcleo<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#62-nivel-del-núcleo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>Subsistema de ficheros</strong>:
+<ul>
+<li>Gestiona copies en memoria principal, espacio libre, control de acceso e intercambio de datos.</li>
+<li>Incluye la interfaz <strong>nodo-v/sfv</strong> para soportar distintos sistemas de ficheros (UNIX: <code>s5fs</code>, <code>FFS</code>, <code>Ext4</code>, <code>ReiserFS</code>, <code>Btrfs</code>; Windows: <code>FAT</code>, <code>NTFS</code>).</li>
+<li>Llamadas principales: <code>open</code>, <code>close</code>, <code>read</code>, <code>write</code>, <code>stat</code>, <code>chown</code>, <code>chmod</code>.</li>
+<li><strong>Tipos de ficheros</strong>:
+<ul>
+<li><strong>Ordinarios (regulares o de datos)</strong>: bytes organizados como array lineal.</li>
+<li><strong>Directorios</strong>: proporcionan la estructura jerárquica.</li>
+<li><strong>Enlaces simbólicos</strong>: ficheros que contienen el nombre de otro fichero.</li>
+<li><strong>Tuberías</strong>: sin nombre y ficheros <strong>FIFO</strong> (<em>First In First Out</em>), flujo de datos no estructurados de tamaño fijo.</li>
+<li><strong>Ficheros de dispositivos (especiales)</strong>: permiten comunicarse con periféricos a través de <strong>manejadores (<em>drivers</em>)</strong>:
+<ul>
+<li><strong>Modo bloque</strong>: array de bloques de tamaño fijo (generalmente múltiplo de 512 bytes). Usa una <strong>caché de buffers de bloques</strong> (implementada por <em>software</em> en memoria principal, no confundir con caché hardware) que regula el flujo y aumenta la velocidad (ej.: discos, cintas).</li>
+<li><strong>Modo carácter</strong>: sin buffers intermedios en memoria principal -> menor velocidad; secuencia lineal de bytes sin estructura concreta (ej.: terminales serie, impresoras en línea). Un mismo dispositivo físico (ej. un disco) puede soportar ambos modos.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Subsistema de control de procesos</strong>:
+<ul>
+<li>Carga los ficheros ejecutables en memoria principal (interactuando con el subsistema de ficheros) y gestiona:
+<ul>
+<li><strong>Módulo de administración de memoria</strong>: asigna memoria principal; realiza <em>swapping</em> (intercambio) a memoria secundaria cuando falta memoria.</li>
+<li><strong>Módulo de planificación (<em>scheduler</em>)</strong>: asigna CPU; un proceso se ejecuta hasta ceder voluntariamente la CPU (espera de recurso) o ser expropiado al expirar su <strong>cuanto</strong>, eligiendo luego al proceso listo de mayor prioridad de planificación.</li>
+<li><strong>Módulo de comunicación entre procesos</strong>: desde señalización asíncrona (<strong>señales</strong>) hasta transmisión síncrona de mensajes.</li>
+</ul>
+</li>
+<li>Llamadas principales: <code>fork</code>, <code>exec</code>, <code>exit</code>, <code>wait</code>, <code>signal</code>.</li>
+</ul>
+</li>
+<li><strong>Módulo de control del hardware</strong>: manejo de interrupciones y comunicación con el hardware.</li>
+</ol>
+<hr/>
+<h2 id="7-interfaz-de-usuario-para-el-sistema-de-ficheros">7. Interfaz de usuario para el sistema de ficheros<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#7-interfaz-de-usuario-para-el-sistema-de-ficheros" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="71-ficheros-directorios-rutas-y-enlaces">7.1 Ficheros, directorios, rutas y enlaces<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#71-ficheros-directorios-rutas-y-enlaces" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>Un <strong>fichero</strong> es un contenedor permanente de datos (acceso secuencial y aleatorio); el núcleo no interpreta su contenido (colección/flujo de bytes).</li>
+<li>El árbol comienza en el <strong>directorio raíz <code>/</code></strong>:
+<ul>
+<li><code>/bin</code>: programas ejecutables esenciales del sistema.</li>
+<li><code>/etc</code>: ficheros de configuración del sistema.</li>
+<li><code>/dev</code>: ficheros de dispositivos en distintos subdirectorios.</li>
+<li><code>/usr</code>: diversos programas y ficheros de configuración.</li>
+</ul>
+</li>
+<li><strong>Nombres</strong>: cualquier carácter ASCII excepto <code>/</code> y <code>\0</code> (longitud máxima limitada por el sistema de ficheros); únicos dentro del mismo directorio.</li>
+<li><strong>Rutas</strong>:
+<ul>
+<li><strong>Absoluta</strong>: desde <code>/</code> (ej. <code>/usr/lib</code>). El carácter <code>/</code> sirve tanto para el directorio raíz como de separador.</li>
+<li><strong>Relativa</strong>: respecto al <strong>directorio de trabajo actual</strong> (ej. <code>../lib</code>), usando <code>.</code> (propio directorio) y <code>..</code> (directorio padre; en <code>/</code> el <code>..</code> apunta al propio <code>/</code>).</li>
+<li>Llamadas: <code>chdir</code> (cambia el directorio actual del proceso) y <code>chroot</code> (cambia el directorio raíz del proceso).</li>
+</ul>
+</li>
+<li><strong>Enlaces</strong>:
+<ul>
+<li><strong>Enlace duro</strong>: entrada de un fichero en un directorio. Un fichero puede tener uno o más enlaces duros (en el mismo o distinto directorio); todos son equivalentes e indistinguibles del original.</li>
+<li><strong>Enlace simbólico</strong>: fichero especial cuyo contenido es el nombre de otro fichero.</li>
+</ul>
+</li>
+</ul>
+<h3 id="72-atributos-de-un-fichero-y-nodos-i">7.2 Atributos de un fichero y nodos-i<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#72-atributos-de-un-fichero-y-nodos-i" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Los atributos <strong>no</strong> se guardan en la entrada del directorio (que solo almacena el <strong>número de nodo-i</strong> y el <strong>nombre</strong>), sino en el <strong>nodo índice (nodo-i)</strong> en disco. Existe un <strong>único nodo-i</strong> por fichero o directorio, independientemente de cuántos enlaces duros tenga. Un fichero queda unívocamente identificado por su <strong>(identificador de dispositivo, número de nodo-i)</strong>.</p>
+<p>Atributos almacenados en el nodo-i:</p>
+<ol>
+<li>Tipo de fichero.</li>
+<li>Permisos e indicadores de modo.</li>
+<li>Número de enlaces duros al fichero.</li>
+<li>Tamaño del fichero en bytes.</li>
+<li>Identificador de dispositivo (propiedad del sistema de ficheros; común a todos los ficheros en él).</li>
+<li>Número de nodo-i.</li>
+<li>Identificadores de usuario real (<code>uid</code>) y grupo real (<code>gid</code>) del propietario.</li>
+<li>Marcas de tiempo: fecha/hora de último acceso, última modificación y último cambio de atributos.</li>
+</ol>
+<p><strong>Llamadas al sistema para atributos y enlaces</strong>:</p>
+<ul>
+<li><code>stat</code> y <code>fstat</code>: devuelven los atributos de un fichero.</li>
+<li><code>link</code> y <code>unlink</code>: crean o borran enlaces duros (el núcleo solo borra el fichero cuando <strong>todos</strong> sus enlaces duros han sido eliminados).</li>
+<li><code>utimes</code>: modifica fecha/hora de último acceso o modificación.</li>
+<li><code>chown</code>: cambia el <code>uid</code> y <code>gid</code> del propietario.</li>
+<li><code>chmod</code>: cambia los permisos e indicadores de modo.</li>
+</ul>
+<h3 id="73-máscara-de-modo-de-un-fichero-dac">7.3 Máscara de modo de un fichero (DAC)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#73-máscara-de-modo-de-un-fichero-dac" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>UNIX implementa control de acceso discrecional (<strong>DAC</strong>, <em>Discretionary Access Control</em>) mediante una <strong>máscara de modo de 16 bits</strong> (bits 15 a 0):</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Bits</th><th>Significado / Constante</th><th>Quién puede modificarlos</th></tr></thead><tbody><tr><td><strong>15–12</strong></td><td>Tipo de fichero</td><td><strong>Solo el núcleo</strong> al crear el fichero</td></tr><tr><td><strong>11</strong></td><td><code>S_ISUID</code> (<strong>SETUID</strong>)</td><td>Propietario o superusuario (<code>M3</code>)</td></tr><tr><td><strong>10</strong></td><td><code>S_ISGID</code> (<strong>SETGID</strong>)</td><td>Propietario o superusuario (<code>M3</code>)</td></tr><tr><td><strong>9</strong></td><td><code>S_ISVTX</code> (<strong>sticky bit</strong>)</td><td>Propietario o superusuario (<code>M3</code>)</td></tr><tr><td><strong>8–6</strong></td><td>Permisos propietario (<code>r</code>, <code>w</code>, <code>x</code>)</td><td>Propietario o superusuario (<code>M2</code>)</td></tr><tr><td><strong>5–3</strong></td><td>Permisos grupo (<code>r</code>, <code>w</code>, <code>x</code>)</td><td>Propietario o superusuario (<code>M1</code>)</td></tr><tr><td><strong>2–0</strong></td><td>Permisos otros usuarios (<code>r</code>, <code>w</code>, <code>x</code>)</td><td>Propietario o superusuario (<code>M0</code>)</td></tr></tbody></table></div>
+<ul>
+<li><strong><code>S_ISUID</code> (SETUID)</strong>: al ejecutar el fichero, el núcleo asigna al <code>euid</code> (identificador de usuario efectivo) del proceso el <code>uid</code> del propietario del fichero (fichero «setuidado»).</li>
+<li><strong><code>S_ISGID</code> (SETGID)</strong>: análogo para el identificador de grupo efectivo al ejecutar.</li>
+<li><strong><code>S_ISVTX</code> (sticky bit)</strong>: históricamente mantenía en memoria el segmento de código compartido aunque dejase de ejecutarse o pasase a intercambio (en desuso). <strong>Actualmente en directorios</strong>: evita que los archivos contenidos puedan ser renombrados por usuarios distintos del propietario y administrador (aun teniendo permiso de escritura).</li>
+</ul>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Permisos <code>r</code>, <code>w</code>, <code>x</code> en ficheros vs. directorios</p></div></div><div class="callout-content">
+<ul>
+<li><strong>Lectura (<code>r</code>)</strong>: en fichero, leer contenido; en directorio, listar contenido.</li>
+<li><strong>Escritura (<code>w</code>)</strong>: en fichero, escribir/modificar contenido; en directorio, crear o borrar ficheros existentes en él.</li>
+<li><strong>Ejecución (<code>x</code>)</strong>: en fichero, ejecutarlo (programa o shell script); en directorio, cambiar/entrar a dicho directorio.</li>
+</ul>
+</div></blockquote>
+<p>Los 12 bits modificables se agrupan en <strong>cuatro cifras octales <code>M3M2M1M0</code></strong>:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Octal <code>Mj</code></th><th>Binario (bits <code>3j+2</code>, <code>3j+1</code>, <code>3j</code>)</th><th>Significado en permisos (<code>rwx</code>) o bits especiales</th></tr></thead><tbody><tr><td><code>0</code></td><td><code>000</code></td><td><code>---</code></td></tr><tr><td><code>1</code></td><td><code>001</code></td><td><code>--x</code> (o solo <code>S_ISVTX</code>)</td></tr><tr><td><code>2</code></td><td><code>010</code></td><td><code>-w-</code> (o solo <code>S_ISGID</code>)</td></tr><tr><td><code>3</code></td><td><code>011</code></td><td><code>-wx</code></td></tr><tr><td><code>4</code></td><td><code>100</code></td><td><code>r--</code> (o solo <code>S_ISUID</code>)</td></tr><tr><td><code>5</code></td><td><code>101</code></td><td><code>r-x</code></td></tr><tr><td><code>6</code></td><td><code>110</code></td><td><code>rw-</code></td></tr><tr><td><code>7</code></td><td><code>111</code></td><td><code>rwx</code></td></tr></tbody></table></div>
+<p><strong>Ejemplos del libro</strong>: <code>0755</code> (<code>000 111 101 101</code>), <code>0600</code> (<code>000 110 000 000</code>), <code>0777</code> (<code>000 111 111 111</code>), <code>7777</code> (<code>111 111 111 111</code>), <code>7666</code> (<code>111 110 110 110</code>), <code>7700</code> (<code>111 111 000 000</code>).</p>
+<h3 id="74-descriptores-de-ficheros-tabla-de-ficheros-y-tabla-de-descriptores">7.4 Descriptores de ficheros, tabla de ficheros y tabla de descriptores<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#74-descriptores-de-ficheros-tabla-de-ficheros-y-tabla-de-descriptores" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    subgraph P[\&quot;Tabla de descriptores del proceso (local)\&quot;]\n        FD0[\&quot;0: stdin\&quot;]\n        FD1[\&quot;1: stdout\&quot;]\n        FD2[\&quot;2: stderr\&quot;]\n        FD3[\&quot;fd1\&quot;]\n        FD4[\&quot;fd2\&quot;]\n    end\n    subgraph K[\&quot;Tabla de ficheros del núcleo (global)\&quot;]\n        OFA[\&quot;Objeto de fichero abierto (modo apertura, puntero R/W)\&quot;]\n    end\n    subgraph D[\&quot;Disco\&quot;]\n        FILE[\&quot;Fichero / nodo-i\&quot;]\n    end\n    FD3 --> OFA\n    FD4 --> OFA\n    OFA --> FILE&quot;">flowchart LR
+    subgraph P[&quot;Tabla de descriptores del proceso (local)&quot;]
+        FD0[&quot;0: stdin&quot;]
+        FD1[&quot;1: stdout&quot;]
+        FD2[&quot;2: stderr&quot;]
+        FD3[&quot;fd1&quot;]
+        FD4[&quot;fd2&quot;]
+    end
+    subgraph K[&quot;Tabla de ficheros del núcleo (global)&quot;]
+        OFA[&quot;Objeto de fichero abierto (modo apertura, puntero R/W)&quot;]
+    end
+    subgraph D[&quot;Disco&quot;]
+        FILE[&quot;Fichero / nodo-i&quot;]
+    end
+    FD3 --> OFA
+    FD4 --> OFA
+    OFA --> FILE
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<ul>
+<li><strong>Objeto de fichero abierto</strong>: estructura en memoria principal creada por el núcleo en <code>open</code>. Almacena el <strong>modo de apertura</strong> y el <strong>puntero de lectura/escritura</strong> (desplazamiento en bytes desde el inicio, inicializado a <code>0</code> al abrir y que avanza con cada <code>read</code>/<code>write</code>).</li>
+<li><strong>Tabla de ficheros</strong>: estructura global del núcleo (en SVR3 y anteriores) donde se almacenan los objetos de fichero abierto.</li>
+<li><strong>Descriptor de fichero</strong>: entero positivo <strong>local a cada proceso</strong> (el mismo número en dos procesos distintos suele referirse a ficheros distintos) guardado en la <strong>tabla de descriptores de ficheros</strong> propia del proceso.</li>
+<li>Permite que la resolución de ruta y el control de acceso se hagan <strong>una sola vez en <code>open</code></strong> (mejora de rendimiento).</li>
+<li><strong>Descriptores estándar abiertos por defecto al arrancar un proceso</strong>:
+<ul>
+<li><code>0</code>: <strong><code>stdin</code></strong> (entrada estándar, normalmente teclado).</li>
+<li><code>1</code>: <strong><code>stdout</code></strong> (en el texto figura como <code>stout</code>, salida estándar, normalmente pantalla).</li>
+<li><code>2</code>: <strong><code>stderr</code></strong> (salida estándar de errores, normalmente pantalla).</li>
+</ul>
+</li>
+<li><strong>Sesiones independientes vs. compartidas</strong>:
+<ul>
+<li>Dos invocaciones a <code>open</code> (por el mismo o distinto proceso) crean <strong>dos objetos de fichero abierto distintos</strong> y dos punteros independientes.</li>
+<li>Las llamadas <strong><code>dup</code></strong>, <strong><code>dup2</code></strong> y <strong><code>fork</code></strong> duplican el descriptor apuntando al <strong>mismo objeto de fichero abierto</strong> -> comparten el <strong>mismo puntero de lectura/escritura</strong>. (SVR4 y BSD 4.3 permiten también pasar descriptores a procesos no emparentados).</li>
+</ul>
+</li>
+</ul>
+<h3 id="75-operaciones-de-es-sobre-un-fichero">7.5 Operaciones de E/S sobre un fichero<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#75-operaciones-de-es-sobre-un-fichero" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="a-apertura-creación-cierre-y-umask">a) Apertura, creación, cierre y <code>umask</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#a-apertura-creación-cierre-y-umask" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong><code>creat</code></strong>:
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">fd </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> creat</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(ruta, modo);</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"> // modo = máscara octal M3M2M1M0</span></span></code></pre></figure>
+Si el fichero ya existe, trunca su longitud a 0 bytes. Devuelve descriptor o <code>-1</code> si falla.</li>
+<li><strong><code>open</code></strong> (constantes definidas en <code>&lt;fcntl.h></code>, combinables con <code>|</code>):
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">fd </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> open</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(path, flags);</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">fd </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> open</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(path, flags, modo);</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"> // necesario modo si flags incluye O_CREAT</span></span></code></pre></figure>
+Devuelve descriptor o <code>-1</code> si error.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Constante (<code>&lt;fcntl.h></code>)</th><th>Significado</th></tr></thead><tbody><tr><td><code>O_RDONLY</code></td><td>Abrir en modo solo lectura</td></tr><tr><td><code>O_WRONLY</code></td><td>Abrir en modo solo escritura</td></tr><tr><td><code>O_RDWR</code></td><td>Abrir para leer y escribir</td></tr><tr><td><code>O_CREAT</code></td><td>Crear el fichero si no existe</td></tr><tr><td><code>O_APPEND</code></td><td>Situar puntero R/W al final para añadir datos</td></tr><tr><td><code>O_TRUNC</code></td><td>Si existe, trunca longitud a 0 bytes (incluso si se abre para leer)</td></tr></tbody></table></div>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Regla sobre modos de apertura</p></div></div><div class="callout-content">
+<p>Entre <code>O_RDONLY</code>, <code>O_WRONLY</code> y <code>O_RDWR</code> <strong>solo una</strong> debe estar presente en <code>flags</code>; de lo contrario, el modo de apertura queda indefinido.</p>
+</div></blockquote>
+<ul>
+<li><strong><code>close</code></strong>:
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">resultado </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> close</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(fd);</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"> // 0 si éxito, -1 si error (al terminar el proceso se cierran automáticamente)</span></span></code></pre></figure>
+</li>
+<li><strong>Máscara de usuario <code>umask</code></strong>:
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">mode_t</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> umask</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">mode_t</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;" data-token-type="important"> mascara_nueva</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">);</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"> // devuelve la máscara antigua</span></span></code></pre></figure>
+Al crear un fichero con un <code>modo</code>, los permisos efectivos quedan limitados por <code>umask</code>:<br/>
+<span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">modo_efectivo</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">umask</span></span><span class="mspace"> </span><span class="mord">&amp;</span><span class="mspace"> </span><span class="mord text"><span class="mord">modo</span></span></span></span></span></span>
+<ul>
+<li>Bit a <code>1</code> en <code>umask</code> -> fuerza a <code>0</code> ese bit en <code>modo_efectivo</code>.</li>
+<li>Bit a <code>0</code> en <code>umask</code> -> mantiene el valor de <code>modo</code>.</li>
+<li>Ejemplo: usuario normal (<code>umask = 0002</code>) creando con <code>0777</code> -> <code>0775</code> (<code>-rwxrwxr-x</code>); <code>root</code> (<code>umask = 0022</code>) con <code>0777</code> -> <code>0755</code> (<code>-rwxr-xr-x</code>).</li>
+</ul>
+</li>
+</ul>
+<h4 id="b-lectura-escritura-y-acceso-aleatorio">b) Lectura, escritura y acceso aleatorio<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#b-lectura-escritura-y-acceso-aleatorio" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong><code>read</code></strong>:
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">nread </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> read</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(fd, buffer, nbytes);</span></span></code></pre></figure>
+Devuelve bytes leídos (<code>0</code> si se intenta leer más allá del final de fichero, <code>-1</code> si error). Nunca lee más de <code>nbytes</code> (puede leer menos al llegar a EOF, en FIFO o dispositivos sin datos suficientes) y avanza el puntero en <code>nread</code> bytes.</li>
+<li><strong><code>write</code></strong>:
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">nwrite </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> write</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(fd, buffer, nbytes);</span></span></code></pre></figure>
+Devuelve bytes escritos o <code>-1</code> si error.</li>
+<li><strong><code>lseek</code></strong> (acceso aleatorio):
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">resultado </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> lseek</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(fd, offset, origen);</span></span></code></pre></figure>
+Devuelve la nueva posición en bytes desde el inicio del fichero, o <code>-1</code> si error. Permite <code>offset</code> negativo para retroceder. Constantes de <code>origen</code> definidas en <code>&lt;stdio.h></code>:
+<ul>
+<li><code>SEEK_SET</code> (<code>0</code>): desde el inicio del fichero.</li>
+<li><code>SEEK_CUR</code> (<code>1</code>): desde la posición actual.</li>
+<li><code>SEEK_END</code> (<code>2</code>): desde el final del fichero.</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="8-librería-estándar-de-funciones-de-es-stdioh">8. Librería estándar de funciones de E/S (<code>&lt;stdio.h></code>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#8-librería-estándar-de-funciones-de-es-stdioh" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Considera un fichero como un <strong>flujo de bytes (<em>stream</em>)</strong> controlado mediante una estructura predefinida de tipo <code>FILE</code>. Maneja memorias intermedias (buffers) para optimizar accesos al disco (pueden vaciarse de inmediato con <strong><code>fflush</code></strong>). Define <code>SEEK_SET</code>, <code>SEEK_CUR</code>, <code>SEEK_END</code> y <strong><code>EOF</code></strong> (valor <strong><code>-1</code></strong>, indica final de fichero).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Función</th><th>Sintaxis / Declaración</th><th>Comportamiento y detalles clave</th></tr></thead><tbody><tr><td><code>getchar</code></td><td><code>variable = getchar();</code></td><td>Lee un carácter de <code>stdin</code> (por defecto teclado).</td></tr><tr><td><code>putchar</code></td><td><code>putchar(variable);</code></td><td>Escribe un carácter en <code>stdout</code> (por defecto monitor).</td></tr><tr><td><code>scanf</code></td><td><code>scanf(cadena_control, arg1, ..., argN);</code></td><td>Lee datos formateados de <code>stdin</code>. Devuelve nº de datos leídos correctamente. Los argumentos son <strong>punteros</strong> (usar <code>&amp;</code> salvo en arrays).</td></tr><tr><td><code>printf</code></td><td><code>printf(cadena_control, arg1, ..., argN);</code></td><td>Escribe datos formateados en <code>stdout</code>.</td></tr><tr><td><code>gets</code></td><td><code>char *gets(char *s);</code></td><td>Lee línea terminada en <code>'\n'</code> de <code>stdin</code> y reemplaza <code>'\n'</code> por <code>'\0'</code>. <strong>Peligrosa</strong>: desconoce la longitud de <code>s</code> (riesgo de desbordamiento en memoria vecina; usar <code>fgets</code>).</td></tr><tr><td><code>puts</code></td><td><code>puts(s);</code></td><td>Escribe cadena <code>s</code> en <code>stdout</code> añadiendo <code>'\n'</code> al final.</td></tr><tr><td><code>fopen</code></td><td><code>FILE *fopen(const char *nombre_fichero, const char *modo);</code></td><td>Abre fichero y devuelve <code>FILE *</code> (o puntero nulo si falla). Modos: <code>&quot;r&quot;</code>, <code>&quot;w&quot;</code>, <code>&quot;a&quot;</code>, <code>&quot;r+&quot;</code>, <code>&quot;w+&quot;</code>.</td></tr><tr><td><code>fread</code></td><td><code>size_t fread(char *p, size_t longitud, size_t nelem, FILE *flujo);</code></td><td>Lee <code>nelem</code> bloques de <code>longitud</code> bytes. Devuelve bloques leídos (<code>0</code> si final de fichero).</td></tr><tr><td><code>fwrite</code></td><td><code>size_t fwrite(const char *p, size_t longitud, size_t nelem, FILE *flujo);</code></td><td>Escribe <code>nelem</code> bloques de <code>longitud</code> bytes. Devuelve bloques escritos (si distinto de <code>nelem</code>, hubo error).</td></tr><tr><td><code>fclose</code></td><td><code>int fclose(FILE *flujo);</code></td><td>Vacía el buffer intermedio al disco, lo libera y cierra el flujo. Devuelve <code>0</code> si éxito y <code>EOF</code> en caso contrario.</td></tr><tr><td><code>feof</code></td><td><code>int feof(FILE *flujo);</code></td><td>Devuelve distinto de <code>0</code> si el indicador de fin de fichero está a <code>1</code>.</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Versiones con <code>f</code> sobre objetos <code>FILE</code></p></div></div><div class="callout-content">
+<p>El libro menciona también <code>fgets</code>, <code>fgetc</code>, <code>fputs</code>, <code>fputc</code>, <code>fscanf</code> y <code>fprintf</code>, que añaden como argumento el objeto <code>FILE *</code> sobre el que operar (en lugar de <code>stdin</code>/<code>stdout</code>).</p>
+</div></blockquote>
+<h3 id="caracteres-de-conversión-en-scanf-y-printf">Caracteres de conversión en <code>scanf</code> y <code>printf</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#caracteres-de-conversión-en-scanf-y-printf" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Carácter</th><th>En <code>scanf</code></th><th>En <code>printf</code></th></tr></thead><tbody><tr><td><code>c</code></td><td>Carácter</td><td>Carácter</td></tr><tr><td><code>d</code></td><td>Entero decimal</td><td>Entero decimal con signo</td></tr><tr><td><code>i</code></td><td>—</td><td>Entero con signo</td></tr><tr><td><code>e</code>, <code>E</code></td><td>Coma flotante exponencial</td><td>Coma flotante con exponente</td></tr><tr><td><code>f</code></td><td>Coma flotante punto fijo</td><td>Coma flotante sin exponente</td></tr><tr><td><code>g</code>, <code>G</code></td><td>Coma flotante normal o exponencial</td><td>Con o sin exponente (sin ceros finales ni punto innecesario)</td></tr><tr><td><code>h</code></td><td>Entero corto</td><td>—</td></tr><tr><td><code>o</code></td><td>Entero octal</td><td>Entero octal sin cero inicial</td></tr><tr><td><code>s</code></td><td>Cadena seguida de carácter de espaciado</td><td>Cadena de caracteres</td></tr><tr><td><code>u</code></td><td>Entero decimal sin signo</td><td>Entero decimal sin signo</td></tr><tr><td><code>x</code>, <code>X</code></td><td>Entero hexadecimal</td><td>Entero hexadecimal sin prefijo <code>0x</code></td></tr><tr><td><code>[...]</code></td><td>Cadena que puede incluir espaciado</td><td>—</td></tr></tbody></table></div>
+<h3 id="modos-de-fopen">Modos de <code>fopen</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#modos-de-fopen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><code>&quot;r&quot;</code>: abrir existente para lectura.</li>
+<li><code>&quot;w&quot;</code>: abrir existente para escritura.</li>
+<li><code>&quot;a&quot;</code>: abrir para escribir al final, o crear si no existe.</li>
+<li><code>&quot;r+&quot;</code>: abrir existente para lectura y escritura.</li>
+<li><code>&quot;w+&quot;</code>: abrir existente para lectura y escritura truncando a 0 bytes, o crear si no existe.</li>
+</ul>
+<hr/>
+<h2 id="9-origen-del-término-proceso-demonio-daemon">9. Origen del término proceso demonio (<em>daemon</em>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#9-origen-del-término-proceso-demonio-daemon" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Acuñado por los programadores del <strong>proyecto MAC</strong> (<em>Multiple Access Computer</em>) del MIT en alusión al <strong>demonio de Maxwell</strong> (experimento mental de J. C. Maxwell, inspirado a su vez en demonios de la mitología griega que hacían tareas que los dioses no querían realizar).</p>
+<p>En UNIX designa a un proceso que:</p>
+<ul>
+<li>Se ejecuta continuamente en <strong>segundo plano</strong> sin control directo del usuario (<strong>no asociado a terminal/consola</strong>).</li>
+<li>Se ejecuta en <strong>modo usuario</strong> salvo cuando hace llamadas al sistema (<strong>modo núcleo</strong>).</li>
+<li>Realiza tareas periódicas de administración (redes, actividades dependientes del tiempo, impresoras en línea…).</li>
+<li><strong>No</strong> usa <code>stdin</code>/<code>stdout</code>/<code>stderr</code> para registrar errores o actividad, sino <strong>archivos del sistema</strong> en zonas especiales u <strong>otros demonios</strong> especializados en dicho registro.</li>
+</ul>
+<hr/>
+<h2 id="10-resumen-de-puntos-clave-del-tema-1">10. Resumen de puntos clave del Tema 1<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#10-resumen-de-puntos-clave-del-tema-1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>Proceso</strong> = instancia de un programa en ejecución; <strong>núcleo</strong> = único programa indispensable, controla el hardware, administra procesos y define la interfaz de programación.</li>
+<li><strong>Arquitectura en 4 niveles</strong>: Hardware (1) -> Núcleo (2) -> Programas estándar/usuario mediante llamadas al sistema (3) -> Aplicaciones que usan programas del nivel 3 (4).</li>
+<li><strong>Dos modos de ejecución</strong>: modo usuario y modo núcleo; el paso al modo núcleo ocurre por <strong>llamadas al sistema</strong>, <strong>interrupciones (hw/sw)</strong> y <strong>excepciones</strong>.</li>
+<li><strong>Tres tipos de procesos</strong>: usuario, demonio (hijos de <code>init</code>, sin terminal) y núcleo (solo modo núcleo, dentro de la memoria del núcleo). Interrupciones y excepciones las atienden <strong>rutinas del núcleo</strong>, no procesos del núcleo.</li>
+<li><strong>Estructura en 3 niveles</strong>: usuario (llamada vía librería o directa -> <code>trap</code>), núcleo (subsistema de ficheros + subsistema de control de procesos + control de hardware) y hardware.</li>
+<li><strong>Atributos</strong> en el <strong>nodo-i</strong> (en disco); permisos DAC en máscara de 16 bits (<code>M3M2M1M0</code> manipulable por usuario/root); descriptores locales (<code>0</code>, <code>1</code>, <code>2</code> por defecto) apuntando a objetos de fichero abierto en la tabla global de ficheros.</li>
+<li><strong>Operaciones E/S de bajo nivel</strong> (<code>creat</code>, <code>open</code>, <code>close</code>, <code>read</code>, <code>write</code>, <code>lseek</code>, <code>umask</code>) frente a <strong>librería estándar C</strong> (<code>&lt;stdio.h></code>, <code>FILE *</code>, con buffer).</li>
+</ol>
+<hr/>
+<h2 id="11-autoevaluación-oficial-y-respuestas-apéndice-a--101">11. Autoevaluación oficial y respuestas (Apéndice A — 10.1)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#11-autoevaluación-oficial-y-respuestas-apéndice-a--101" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>1A) Define proceso y núcleo.</strong></p>
+<blockquote>
+<p>Un proceso es una instancia de un programa en ejecución. El núcleo administra a los procesos y suministra varios servicios para ellos, y define la interfaz de programación del sistema. El sistema operativo UNIX incluye tanto el núcleo como otros programas y utilidades.</p>
+</blockquote>
+<p><strong>1B) Principales características del sistema UNIX.</strong></p>
+<blockquote>
+<p>Están escritas en C, interfaz de usuario sencilla, sistema de ficheros jerarquizado, formato consistente para los archivos, contiene un interfaz simple y consistente para los periféricos, es un sistema multiusuario y multiproceso, y oculta la arquitectura de la máquina al usuario.</p>
+</blockquote>
+<p><strong>1C) Niveles en los que se divide la arquitectura del sistema operativo UNIX.</strong></p>
+<blockquote>
+<p>La arquitectura del sistema operativo UNIX se puede dividir en cuatro niveles o etapas: hardware, núcleo, programas estándar y ejecutables, que interactúan con el núcleo mediante las llamadas al sistema, y aplicaciones.</p>
+</blockquote>
+<p><strong>1D) Principales servicios realizados por el núcleo.</strong></p>
+<blockquote>
+<p>Los principales servicios realizados por el núcleo son: control de la ejecución de los procesos, planificación de los procesos para su ejecución en la CPU, asignación de la memoria principal, protección del espacio de direcciones de un proceso en ejecución, asignación de memoria secundaria para almacenamiento y recuperación de los datos de usuario, regulación del acceso de los procesos a los dispositivos periféricos, administración de archivos y dispositivos, tratamiento de interrupciones y excepciones.</p>
+</blockquote>
+<p><strong>1E) ¿Cuáles son los modos de ejecución de los procesos de un sistema UNIX?</strong></p>
+<blockquote>
+<p>La ejecución de los procesos en un sistema UNIX está dividida en dos modos de ejecución: modo núcleo o supervisor, y modo usuario.</p>
+</blockquote>
+<p><strong>1F) Tipos de procesos en el sistema UNIX.</strong></p>
+<blockquote>
+<p>Los procesos en el sistema UNIX puede ser de tres tipos: procesos de usuario, procesos demonio, y procesos del núcleo.</p>
+</blockquote>
+<p><strong>1G) En qué consiste una interrupción, y tipos.</strong></p>
+<blockquote>
+<p>Mientras se ejecuta un proceso, los periféricos de E/S, el reloj del sistema, y los terminales pueden interrumpir a la CPU. El mecanismo de interrupciones notifica al núcleo una operación completada o un cambio de estado. Existe tres tipos de interrupciones: hardware, software o traps, y excepciones.</p>
+</blockquote>
+<p><strong>1H) Señala los niveles en la estructura del sistema UNIX.</strong></p>
+<blockquote>
+<p>En la estructura del sistema operativo UNIX se distinguen tres niveles: nivel de usuario, nivel de núcleo, y nivel de hardware. El nivel de usuario interacciona con el nivel de núcleo a través de las llamadas al sistema, y su invocación se puede realizar mediante el uso de librerías y de forma directa. En el núcleo se encuentra el subsistema de ficheros y el subsistema de control de procesos. El nivel de núcleo se comunica con el nivel de hardware a través de su módulo de control del hardware.</p>
+</blockquote>
+<p><strong>1I) Describe la interfaz de usuario para el sistema de ficheros.</strong></p>
+<blockquote>
+<p>Un fichero es un contenedor permanente de datos, y el núcleo suministra al usuario varias operaciones de control sobre estos ficheros. UNIX organiza los ficheros en un árbol de directorios. La entrada de un fichero en un directorio constituye un enlace duro para el fichero.</p>
+</blockquote>
+<p><strong>1J) Señala los tipos de atributos de ficheros, y dónde se almacenan.</strong></p>
+<blockquote>
+<p>El sistema de ficheros mantiene un conjunto de atributos (tipo de fichero, permisos e indicadores de modo, número de enlaces duros, tamaño del fichero, identificador del dispositivo, número de nodo-i, identificador de usuario real (uid) y del grupo real (gid), e información asociada al tiempo para cada fichero). Los atributos se almacenan en una estructura de la disco conocida como nodo índice (nodo-i).</p>
+</blockquote>
+<p><strong>1K) ¿Qué es la máscara de modo de fichero? ¿Qué indica cada bit o conjunto de bits?</strong></p>
+<blockquote>
+<p>Cada fichero en UNIX tiene asociada una máscara de 16 bits conocida como máscara de modo del fichero.<br/>
+Los bits 15-12 indican el tipo de fichero. El bit 11 es el bit <code>_ISUID</code>. Bit 10: <code>_ISGID</code>. Bit 9: <code>_ISVTX</code>, y los bits 8-0 son los bits de acceso al fichero, que indican el tipo de permiso de acceso (lectura, escritura, y ejecución). De estos 16, el propietario del fichero puede modificar únicamente los valores de los bits 11 a 0, que se agrupa en cuatro dígitos octales <code>M3M2M1M0</code>.</p>
+</blockquote>
+<p><strong>1L) Define objeto de fichero abierto, tabla de ficheros, y descriptores de ficheros.</strong></p>
+<blockquote>
+<p>El núcleo, cuando un usuario invoca a la llamada al sistema <code>open</code> para abrir un fichero, crea en memoria principal una estructura de datos asociada al fichero abierto que se llama objeto de fichero abierto. Cada objeto de fichero abierto se almacena en una entrada en una estructura global de núcleo denominada tabla de ficheros. También, el núcleo asigna un descriptor de fichero, un número entero positivo que sirve de identificador del objeto de fichero abierto.</p>
+</blockquote>
+<p><strong>1M) Señala las operaciones de E/S sobre un fichero.</strong></p>
+<blockquote>
+<p>Las operaciones de E/S sobre un fichero son: apertura y cierre de un fichero (<code>creat</code>, <code>open</code>, <code>close</code>), lectura y escritura (<code>read</code>, <code>write</code>), y acceso aleatorio (<code>lseek</code>). En el último apartado se estudia pormenorizadamente estas funciones.</p>
+</blockquote></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vista Gráfica</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-3" aria-expanded="true"><h3>Tabla de Contenidos</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#tema-1-diseño-del-sistema-operativo-unix" data-for="tema-1-diseño-del-sistema-operativo-unix">Tema 1. Diseño del sistema operativo UNIX</a></li><li class="depth-1"><a href="#1-introducción-y-filosofía-de-unix" data-for="1-introducción-y-filosofía-de-unix">1. Introducción y filosofía de UNIX</a></li><li class="depth-2"><a href="#características-que-explican-el-éxito-de-unix-filosofía-de-simplicidad-y-consistencia" data-for="características-que-explican-el-éxito-de-unix-filosofía-de-simplicidad-y-consistencia">Características que explican el éxito de UNIX (filosofía de simplicidad y consistencia)</a></li><li class="depth-1"><a href="#2-historia-del-sistema-operativo-unix" data-for="2-historia-del-sistema-operativo-unix">2. Historia del sistema operativo UNIX</a></li><li class="depth-2"><a href="#21-orígenes-19691978" data-for="21-orígenes-19691978">2.1 Orígenes (1969–1978)</a></li><li class="depth-2"><a href="#22-las-dos-grandes-ramas-bsd-y-system-v" data-for="22-las-dos-grandes-ramas-bsd-y-system-v">2.2 Las dos grandes ramas: BSD y System V</a></li><li class="depth-2"><a href="#23-comercialización-estándares-y-organizaciones" data-for="23-comercialización-estándares-y-organizaciones">2.3 Comercialización, estándares y organizaciones</a></li><li class="depth-2"><a href="#24-gnulinux" data-for="24-gnulinux">2.4 GNU/Linux</a></li><li class="depth-1"><a href="#3-arquitectura-del-sistema-operativo-unix-4-niveles" data-for="3-arquitectura-del-sistema-operativo-unix-4-niveles">3. Arquitectura del sistema operativo UNIX (4 niveles)</a></li><li class="depth-1"><a href="#4-principales-servicios-realizados-por-el-núcleo" data-for="4-principales-servicios-realizados-por-el-núcleo">4. Principales servicios realizados por el núcleo</a></li><li class="depth-1"><a href="#5-modos-de-ejecución-tipos-de-procesos-e-interrupciones" data-for="5-modos-de-ejecución-tipos-de-procesos-e-interrupciones">5. Modos de ejecución, tipos de procesos e interrupciones</a></li><li class="depth-2"><a href="#51-modo-usuario-y-modo-núcleo" data-for="51-modo-usuario-y-modo-núcleo">5.1 Modo usuario y modo núcleo</a></li><li class="depth-2"><a href="#52-tipos-de-procesos-en-unix" data-for="52-tipos-de-procesos-en-unix">5.2 Tipos de procesos en UNIX</a></li><li class="depth-2"><a href="#53-interrupciones-y-excepciones" data-for="53-interrupciones-y-excepciones">5.3 Interrupciones y excepciones</a></li><li class="depth-1"><a href="#6-estructura-del-sistema-operativo-unix-3-niveles" data-for="6-estructura-del-sistema-operativo-unix-3-niveles">6. Estructura del sistema operativo UNIX (3 niveles)</a></li><li class="depth-2"><a href="#61-nivel-de-usuario" data-for="61-nivel-de-usuario">6.1 Nivel de usuario</a></li><li class="depth-2"><a href="#62-nivel-del-núcleo" data-for="62-nivel-del-núcleo">6.2 Nivel del núcleo</a></li><li class="depth-1"><a href="#7-interfaz-de-usuario-para-el-sistema-de-ficheros" data-for="7-interfaz-de-usuario-para-el-sistema-de-ficheros">7. Interfaz de usuario para el sistema de ficheros</a></li><li class="depth-2"><a href="#71-ficheros-directorios-rutas-y-enlaces" data-for="71-ficheros-directorios-rutas-y-enlaces">7.1 Ficheros, directorios, rutas y enlaces</a></li><li class="depth-2"><a href="#72-atributos-de-un-fichero-y-nodos-i" data-for="72-atributos-de-un-fichero-y-nodos-i">7.2 Atributos de un fichero y nodos-i</a></li><li class="depth-2"><a href="#73-máscara-de-modo-de-un-fichero-dac" data-for="73-máscara-de-modo-de-un-fichero-dac">7.3 Máscara de modo de un fichero (DAC)</a></li><li class="depth-2"><a href="#74-descriptores-de-ficheros-tabla-de-ficheros-y-tabla-de-descriptores" data-for="74-descriptores-de-ficheros-tabla-de-ficheros-y-tabla-de-descriptores">7.4 Descriptores de ficheros, tabla de ficheros y tabla de descriptores</a></li><li class="depth-2"><a href="#75-operaciones-de-es-sobre-un-fichero" data-for="75-operaciones-de-es-sobre-un-fichero">7.5 Operaciones de E/S sobre un fichero</a></li><li class="depth-1"><a href="#8-librería-estándar-de-funciones-de-es-stdioh" data-for="8-librería-estándar-de-funciones-de-es-stdioh">8. Librería estándar de funciones de E/S (&lt;stdio.h>)</a></li><li class="depth-2"><a href="#caracteres-de-conversión-en-scanf-y-printf" data-for="caracteres-de-conversión-en-scanf-y-printf">Caracteres de conversión en scanf y printf</a></li><li class="depth-2"><a href="#modos-de-fopen" data-for="modos-de-fopen">Modos de fopen</a></li><li class="depth-1"><a href="#9-origen-del-término-proceso-demonio-daemon" data-for="9-origen-del-término-proceso-demonio-daemon">9. Origen del término proceso demonio (daemon)</a></li><li class="depth-1"><a href="#10-resumen-de-puntos-clave-del-tema-1" data-for="10-resumen-de-puntos-clave-del-tema-1">10. Resumen de puntos clave del Tema 1</a></li><li class="depth-1"><a href="#11-autoevaluación-oficial-y-respuestas-apéndice-a--101" data-for="11-autoevaluación-oficial-y-respuestas-apéndice-a--101">11. Autoevaluación oficial y respuestas (Apéndice A — 10.1)</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Retroenlaces</h3><ul id="list-0" class="overflow"><li><a href="../../../01_semestre/das_diseño_administracion_sis/moc" class="internal">MOC</a></li><li class="overflow-end"></li></ul></div></div><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Creado con <a href="https://quartz.jzhao.xyz/">Quartz v5.1.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../../postscript-b6a2a2ea.js" type="module" data-persist="true"></script></html>

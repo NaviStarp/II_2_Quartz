@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr"><head><title>Tema 4. Algoritmos de control de procesos en UNIX | II_2</title><meta charset="utf-8"/><link rel="preload" href="../../../index-66b914d7.css" as="style"/><link rel="preload" href="../../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains Mono:wght@400;700&amp;family=Geist:ital,wght@0,400;0,600;1,400;1,600&amp;family=JetBrains Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Apuntes"/><meta property="og:title" content="Tema 4. Algoritmos de control de procesos en UNIX | II_2"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Tema 4. Algoritmos de control de procesos en UNIX | II_2"/><meta name="twitter:description" content="Tema 4."/><meta property="og:description" content="Tema 4."/><meta property="og:image:alt" content="Tema 4."/><meta property="twitter:domain" content="navistarp.github.io/II_2_Quartz"/><meta property="og:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-4.-algoritmos-de-control-de-procesos-en-unix"/><meta property="twitter:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-4.-algoritmos-de-control-de-procesos-en-unix"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="Tema 4."/><meta name="generator" content="Quartz"/><link href="../../../index-66b914d7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-02d2a92c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-9f9b2774.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-11d41004.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-26a99b87.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-0be4fa7f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-d2eefd3a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a71023bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-7e4370c3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-37634403.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../../static/", location.href).href</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains%20Mono%3Awght%40400%3B600%3B700&amp;family=Geist%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-4.-algoritmos-de-control-de-procesos-en-unix-og-image.webp"/><meta property="og:image:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-4.-algoritmos-de-control-de-procesos-en-unix-og-image.webp"/><meta name="twitter:image" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-4.-algoritmos-de-control-de-procesos-en-unix-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="01_semestre/das_diseño_administracion_sis/temas/tema-4.-algoritmos-de-control-de-procesos-en-unix" data-basepath="/II_2_Quartz"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../../..">Apuntes</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Buscar" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Buscar</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Buscar algo..." placeholder="Buscar algo..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Modo oscuro" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Modo oscuro"><title>Modo oscuro</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Modo claro"><title>Modo claro</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Modo lector" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Modo lector"><title>Modo lector</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-6" aria-label="Explorador"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorador</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-6" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/">01_Semestre</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/das_diseño_administracion_sis/">DAS_Diseño_Administracion_Sis</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/das_diseño_administracion_sis/temas/">Temas</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Tema 4. Algoritmos de control de procesos en UNIX</a></div></nav><h1 class="article-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Tema 4. Algoritmos de control de procesos en UNIX</h1><details class="note-properties metadata-container" open data-collapsed="false" data-quartz-plugin="note-properties" data-quartz-component="NotePropertiesComponent"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../../tags/uned" class="internal internal-link tag-link">uned</a><span class="note-properties-separator">, </span><a href="../../../tags/informatica" class="internal internal-link tag-link">informatica</a><span class="note-properties-separator">, </span><a href="../../../tags/daso" class="internal internal-link tag-link">daso</a><span class="note-properties-separator">, </span><a href="../../../tags/unix" class="internal internal-link tag-link">unix</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-07T17:26:28.000Z">07 dic 2026</time><span>Se lee en 32 min</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><h1 id="tema-4-algoritmos-de-control-de-procesos-en-unix">Tema 4. Algoritmos de control de procesos en UNIX<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#tema-4-algoritmos-de-control-de-procesos-en-unix" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Modelo de referencia</p></div></div><div class="callout-content">
+<p>Al igual que en el Tema 3, la explicación de las llamadas al sistema y algoritmos del núcleo toma como referencia principal una distribución clásica como <strong>SVR3</strong> (señalando las ampliaciones de <strong>BSD4.2/4.3/4.4</strong>, <strong>SVR4</strong> y <strong>Solaris</strong> cuando corresponde).</p>
+</div></blockquote>
+<h2 id="41-objetivos-docentes">4.1 Objetivos docentes<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#41-objetivos-docentes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Cómo se produce la creación de procesos mediante la función <code>fork</code>.</li>
+<li>Qué son las señales.</li>
+<li>Descripción de los algoritmos dormir (<code>sleep()</code>) y despertar (<code>wakeup()</code>) a un proceso.</li>
+<li>Descripción de la terminación de procesos mediante la función <code>exit</code>.</li>
+<li>Descripción del algoritmo esperar la terminación de un proceso (<code>wait</code>), para sincronizar la ejecución con la terminación de algún proceso hijo.</li>
+<li>Invocación de otros programas (<code>exec</code>), funciones de librería y funcionamiento del algoritmo <code>exec()</code>.</li>
+<li>Qué es una hebra y para qué sirve.</li>
+</ul>
+<hr/>
+<h2 id="42-creación-de-procesos-fork">4.2 Creación de procesos: <code>fork()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#42-creación-de-procesos-fork" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>En UNIX, la <strong>única forma que tiene un usuario de crear un nuevo proceso</strong> es invocando la llamada al sistema <strong><code>fork</code></strong>. El único proceso no creado mediante <code>fork</code> es el <strong>proceso 0 (<code>pid = 0</code>)</strong>, creado internamente por el núcleo al arrancar. Todo proceso tiene un padre (salvo el proceso 0) y puede tener uno o más hijos.</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">par </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> fork</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">();</span></span></code></pre></figure>
+<ul>
+<li><strong>Parámetros de entrada</strong>: ninguno.</li>
+<li><strong>Valor de retorno (<code>par</code>)</strong>:
+<ul>
+<li>En el <strong>proceso padre</strong>: el <code>pid</code> asignado al proceso hijo.</li>
+<li>En el <strong>proceso hijo</strong>: <strong><code>0</code></strong>.</li>
+<li>En caso de <strong>error</strong>: <strong><code>-1</code></strong>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="algoritmo-paso-a-paso-de-fork-gestión-de-memoria-por-intercambio">Algoritmo paso a paso de <code>fork()</code> (gestión de memoria por intercambio)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#algoritmo-paso-a-paso-de-fork-gestión-de-memoria-por-intercambio" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><em>(La implementación varía ligeramente según la política de memoria: intercambio o paginación por demanda, estudiada en el tema 7).</em> Suponiendo memoria principal suficiente bajo política de intercambio:</p>
+<ol>
+<li><strong>Comprobación de recursos y límite de procesos</strong>:
+<ul>
+<li>Verifica que hay recursos suficientes (bajo intercambio: espacio en memoria principal o secundaria; bajo demanda de páginas: memoria para nuevas tablas de páginas).</li>
+<li>Comprueba que el usuario no supera el límite configurable de procesos simultáneos (para no agotar la tabla de procesos; solo el <strong>superusuario</strong> puede ejecutar tantos procesos como permita el tamaño de la tabla). Si falla alguna comprobación, retorna error (<code>-1</code>).</li>
+</ul>
+</li>
+<li><strong>Entrada en tabla de procesos y <code>pid</code></strong>:
+<ul>
+<li>Asigna al hijo una entrada libre en la <strong>tabla de procesos</strong> y un <code>pid</code>.</li>
+<li>Copia el contenido de la entrada del padre en la del hijo (el hijo hereda <code>uid</code>, <code>euid</code>, <code>gid</code>, <code>egid</code>, etc.).</li>
+<li>En la entrada del hijo: guarda el <code>pid</code> del padre en información genealógica, fija el estado a <strong>creado</strong> e inicializa temporizadores y prioridades.</li>
+<li>En la entrada del padre: registra el <code>pid</code> del hijo en información genealógica.</li>
+</ul>
+</li>
+<li><strong>Nodos-i y ficheros abiertos</strong>:
+<ul>
+<li>Incrementa el contador de referencias del nodo-i del <strong>directorio de trabajo actual</strong> del padre (y del directorio raíz si el padre o un ancestro ejecutó <code>chroot</code>).</li>
+<li>Busca en la <strong>tabla de archivos</strong> los ficheros abiertos por el padre e incrementa en <code>1</code> su contador de referencias (padre e hijo <strong>comparten el acceso</strong> y el puntero de lectura/escritura de estos ficheros).</li>
+</ul>
+</li>
+<li><strong>Creación de la parte estática del contexto del hijo</strong>:
+<ul>
+<li>Copia en memoria la parte estática del contexto del padre mediante <strong><code>dupreg()</code></strong> y la asocia al hijo mediante <strong><code>attachreg()</code></strong>.</li>
+<li>Modifica el campo del <strong>área U</strong> del hijo que apunta a la tabla de procesos para que apunte a la entrada del hijo.</li>
+</ul>
+</li>
+<li><strong>Creación de la parte dinámica del contexto del hijo</strong>:
+<ul>
+<li>Asigna memoria para la <strong>pila de capas de contexto (PCC)</strong> del hijo y copia en ella la <strong>capa 0</strong> de la PCC del padre.</li>
+<li>Si la pila del núcleo es independiente, le asigna espacio (si va dentro del área U, se crea con ella); en ambos casos, su contenido es idéntico al del padre.</li>
+<li>Añade una <strong>capa 1</strong> en la PCC del hijo y configura el contexto de registros salvado en ella: guarda un valor específico en el <strong>registro 0</strong> (para distinguir padre/hijo) y fija en el <strong>contador del programa (<code>PC</code>)</strong> la dirección de la instrucción <strong><code>InstrC</code></strong> dentro de la rutina <code>fork()</code> (típicamente una instrucción condicional que comprueba el registro 0).</li>
+</ul>
+</li>
+<li><strong>Paso a preparado y retorno dual</strong>:
+<ul>
+<li>Cambia el estado del hijo a <strong>preparado para ejecutarse en memoria principal</strong>.</li>
+<li><strong>En el contexto del padre</strong>: la rutina <code>fork()</code> termina devolviendo a <code>syscall()</code> el <strong><code>pid</code> del hijo</strong>.</li>
+<li><strong>En el contexto del hijo</strong>: cuando es planificado, restaura la <strong>capa 1</strong> de su PCC y comienza en <code>InstrC</code>, terminando la rutina <code>fork()</code> y devolviendo a <code>syscall()</code> el valor <strong><code>0</code></strong>.</li>
+</ul>
+</li>
+</ol>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TB\n    P1[\&quot;Padre invoca fork() -> syscall()\&quot;]\n    P2{\&quot;¿Recursos suficientes y&lt;br/>no excede límite de procesos?\&quot;}\n    ERR[\&quot;Error: devuelve -1\&quot;]\n    P3[\&quot;Asigna entrada en tabla de procesos y pid al hijo&lt;br/>Copia entrada del padre, estado = Creado, actualiza genealogía\&quot;]\n    P4[\&quot;Incrementa ref. nodos-i (dir. actual / raíz)&lt;br/>Incrementa ref. en tabla de archivos abiertos\&quot;]\n    P5[\&quot;Crea parte estática del hijo: dupreg() + attachreg()&lt;br/>Actualiza puntero de área U -> entrada del hijo\&quot;]\n    P6[\&quot;Crea parte dinámica del hijo: PCC con copia de Capa 0,&lt;br/>pila del núcleo idéntica y Capa 1 (PC = InstrC, R0)\&quot;]\n    P7[\&quot;Pasa hijo a estado Preparado en memoria principal\&quot;]\n\n    subgraph PADRE[\&quot;Contexto del proceso padre\&quot;]\n        PA[\&quot;Finaliza rutina fork()&lt;br/>Devuelve a syscall() el pid del hijo\&quot;]\n    end\n\n    subgraph HIJO[\&quot;Contexto del proceso hijo (cuando es planificado)\&quot;]\n        H1[\&quot;Restaura Capa 1 de su PCC\&quot;]\n        H2[\&quot;Comienza en InstrC (comprueba R0)&lt;br/>Finaliza rutina fork() y devuelve 0 a syscall()\&quot;]\n        H1 --> H2\n    end\n\n    P1 --> P2\n    P2 -- \&quot;No\&quot; --> ERR\n    P2 -- \&quot;Sí\&quot; --> P3 --> P4 --> P5 --> P6 --> P7\n    P7 --> PADRE\n    P7 --> HIJO&quot;">flowchart TB
+    P1[&quot;Padre invoca fork() -> syscall()&quot;]
+    P2{&quot;¿Recursos suficientes y&lt;br/>no excede límite de procesos?&quot;}
+    ERR[&quot;Error: devuelve -1&quot;]
+    P3[&quot;Asigna entrada en tabla de procesos y pid al hijo&lt;br/>Copia entrada del padre, estado = Creado, actualiza genealogía&quot;]
+    P4[&quot;Incrementa ref. nodos-i (dir. actual / raíz)&lt;br/>Incrementa ref. en tabla de archivos abiertos&quot;]
+    P5[&quot;Crea parte estática del hijo: dupreg() + attachreg()&lt;br/>Actualiza puntero de área U -> entrada del hijo&quot;]
+    P6[&quot;Crea parte dinámica del hijo: PCC con copia de Capa 0,&lt;br/>pila del núcleo idéntica y Capa 1 (PC = InstrC, R0)&quot;]
+    P7[&quot;Pasa hijo a estado Preparado en memoria principal&quot;]
+
+    subgraph PADRE[&quot;Contexto del proceso padre&quot;]
+        PA[&quot;Finaliza rutina fork()&lt;br/>Devuelve a syscall() el pid del hijo&quot;]
+    end
+
+    subgraph HIJO[&quot;Contexto del proceso hijo (cuando es planificado)&quot;]
+        H1[&quot;Restaura Capa 1 de su PCC&quot;]
+        H2[&quot;Comienza en InstrC (comprueba R0)&lt;br/>Finaliza rutina fork() y devuelve 0 a syscall()&quot;]
+        H1 --> H2
+    end
+
+    P1 --> P2
+    P2 -- &quot;No&quot; --> ERR
+    P2 -- &quot;Sí&quot; --> P3 --> P4 --> P5 --> P6 --> P7
+    P7 --> PADRE
+    P7 --> HIJO
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Herencia vs compartición (Ejemplos 4.1 y 4.2)</p></div></div><div class="callout-content">
+<ul>
+<li><strong>Variables en memoria</strong>: la región de datos del hijo es una <strong>copia</strong> de la del padre; las modificaciones en variables propias (como <code>x = x + 2</code> en el Ejemplo 4.1) <strong>no afectan</strong> al otro proceso (salvo que usen memoria compartida).</li>
+<li><strong>Ficheros abiertos antes de <code>fork()</code></strong>: comparten la entrada de la tabla de archivos y el <strong>puntero de lectura/escritura</strong>. En el Ejemplo 4.2 (<code>ejfork</code>), si padre e hijo leen y escriben alternándose sin sincronización sobre los mismos descriptores, se producen <strong>condiciones de carrera</strong> (p. ej., leer <code>'a'</code> y <code>'b'</code> y escribir <code>&quot;ba&quot;</code> en lugar de <code>&quot;ab&quot;</code>).</li>
+<li><strong>Proceso huérfano</strong>: si el padre termina antes que el hijo, el hijo es adoptado por <strong><code>init</code></strong> (<code>pid = 1</code>), y si además se desconecta del terminal se convierte en un proceso <strong>demonio</strong>.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="43-señales">4.3 Señales<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#43-señales" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Las señales son un mecanismo para notificar a los procesos eventos que ocurren en el sistema (notificaciones asíncronas como <code>[control+c]</code>, o errores síncronos/excepciones como acceso ilegal a memoria) y también sirven para comunicación y sincronización entre procesos.</p>
+<ul>
+<li><strong>Fases del mecanismo de señalización</strong>:
+<ol>
+<li><strong>Generación</strong>: ocurre un evento que debe notificarse a un proceso.</li>
+<li><strong>Recepción o tratamiento</strong>: el proceso destinatario reconoce la llegada de la señal y toma las acciones apropiadas.</li>
+</ol>
+<ul>
+<li>Una señal está <strong>pendiente</strong> si ha sido generada pero todavía no ha sido tratada.</li>
+</ul>
+</li>
+<li><strong>Evolución</strong>: UNIX System V original tenía <strong>15</strong> señales; BSD4 y SVR4 aumentaron a <strong>32</strong>; Solaris a <strong>45</strong>.</li>
+<li>Cada señal tiene un entero entre <code>1</code> y el máximo de la distribución (el valor <code>0</code> tiene significados especiales en algunas llamadas). El número exacto varía entre distribuciones (p. ej., <code>SIGSTOP</code> es <code>17</code> en BSD4.3 y <code>23</code> en SVR4/Solaris), por lo que se usan <strong>constantes simbólicas</strong>.</li>
+</ul>
+<h3 id="tabla-4-1-recopilación-de-las-34-señales">Tabla 4-1: Recopilación de las 34 señales<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#tabla-4-1-recopilación-de-las-34-señales" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Señal</th><th style="text-align:left;">Descripción</th><th style="text-align:left;">Acción por defecto</th><th style="text-align:left;">Disponible en</th><th style="text-align:left;">Notas</th></tr></thead><tbody><tr><td style="text-align:left;"><code>SIGABRT</code></td><td style="text-align:left;">Proceso abortado</td><td style="text-align:left;">abortar</td><td style="text-align:left;">APSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGALRM</code></td><td style="text-align:left;">Alarma de tiempo real</td><td style="text-align:left;">terminar</td><td style="text-align:left;">OPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGBUS</code></td><td style="text-align:left;">Error en el bus</td><td style="text-align:left;">abortar</td><td style="text-align:left;">OSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGCHLD</code></td><td style="text-align:left;">Terminación o suspensión de un proceso hijo</td><td style="text-align:left;">ignorar</td><td style="text-align:left;">OJSB</td><td style="text-align:left;">6</td></tr><tr><td style="text-align:left;"><code>SIGCONT</code></td><td style="text-align:left;">Continuar un proceso suspendido</td><td style="text-align:left;">continuar/ignorar</td><td style="text-align:left;">JSB</td><td style="text-align:left;">4</td></tr><tr><td style="text-align:left;"><code>SIGEMT</code></td><td style="text-align:left;">Fallo hardware</td><td style="text-align:left;">abortar</td><td style="text-align:left;">OSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGFPE</code></td><td style="text-align:left;">Fallo aritmético</td><td style="text-align:left;">abortar</td><td style="text-align:left;">OAPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGHUP</code></td><td style="text-align:left;">Desconexión</td><td style="text-align:left;">terminar</td><td style="text-align:left;">OPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGILL</code></td><td style="text-align:left;">Instrucción ilegal</td><td style="text-align:left;">abortar</td><td style="text-align:left;">OAPSB</td><td style="text-align:left;">2</td></tr><tr><td style="text-align:left;"><code>SIGINFO</code></td><td style="text-align:left;">Petición del estado <code>[control + t]</code></td><td style="text-align:left;">ignorar</td><td style="text-align:left;">B</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGINT</code></td><td style="text-align:left;">Interrupción desde el terminal <code>[control + c]</code></td><td style="text-align:left;">terminar</td><td style="text-align:left;">OAPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGIO</code></td><td style="text-align:left;">Evento de E/S asíncrono</td><td style="text-align:left;">terminar/ignorar</td><td style="text-align:left;">SB</td><td style="text-align:left;">3</td></tr><tr><td style="text-align:left;"><code>SIGIOT</code></td><td style="text-align:left;">Fallo hardware</td><td style="text-align:left;">abortar</td><td style="text-align:left;">OSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGKILL</code></td><td style="text-align:left;">Finalizar un proceso</td><td style="text-align:left;">terminar</td><td style="text-align:left;">OPSB</td><td style="text-align:left;">1</td></tr><tr><td style="text-align:left;"><code>SIGPIPE</code></td><td style="text-align:left;">Escritura en una tubería sin lectores</td><td style="text-align:left;">terminar</td><td style="text-align:left;">OPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGPOLL</code></td><td style="text-align:left;">Evento de E/S asíncrono</td><td style="text-align:left;">terminar</td><td style="text-align:left;">S</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGPROF</code></td><td style="text-align:left;">Alarma de perfil</td><td style="text-align:left;">terminar</td><td style="text-align:left;">SB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGPWR</code></td><td style="text-align:left;">Fallo en la alimentación</td><td style="text-align:left;">ignorar</td><td style="text-align:left;">OS</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGQUIT</code></td><td style="text-align:left;">Terminación de sesión en terminal <code>[control + \]</code></td><td style="text-align:left;">abortar</td><td style="text-align:left;">OPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGSEGV</code></td><td style="text-align:left;">Violación de segmento</td><td style="text-align:left;">abortar</td><td style="text-align:left;">OAPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGSTOP</code></td><td style="text-align:left;">Parar o suspender un proceso</td><td style="text-align:left;">parar</td><td style="text-align:left;">JSB</td><td style="text-align:left;">1</td></tr><tr><td style="text-align:left;"><code>SIGSYS</code></td><td style="text-align:left;">Llamada al sistema no válida</td><td style="text-align:left;">terminar</td><td style="text-align:left;">OAPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGTERM</code></td><td style="text-align:left;">Finalizar un proceso</td><td style="text-align:left;">terminar</td><td style="text-align:left;">OASPB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGTRAP</code></td><td style="text-align:left;">Fallo hardware</td><td style="text-align:left;">abortar</td><td style="text-align:left;">OSB</td><td style="text-align:left;">2</td></tr><tr><td style="text-align:left;"><code>SIGTSTP</code></td><td style="text-align:left;">Señal de parar desde el terminal <code>[control + z]</code></td><td style="text-align:left;">parar</td><td style="text-align:left;">JSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGTTIN</code></td><td style="text-align:left;">Lectura del terminal desde proceso en segundo plano</td><td style="text-align:left;">parar</td><td style="text-align:left;">JSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGTTOU</code></td><td style="text-align:left;">Escritura del terminal desde proceso en segundo plano</td><td style="text-align:left;">parar</td><td style="text-align:left;">JSB</td><td style="text-align:left;">5</td></tr><tr><td style="text-align:left;"><code>SIGURG</code></td><td style="text-align:left;">Evento urgente en canal de E/S</td><td style="text-align:left;">ignorar</td><td style="text-align:left;">SB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGUSR1</code></td><td style="text-align:left;">Señal definida por el usuario</td><td style="text-align:left;">terminar</td><td style="text-align:left;">OPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGUSR2</code></td><td style="text-align:left;">Señal definida por el usuario</td><td style="text-align:left;">terminar</td><td style="text-align:left;">OPSB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGVTALRM</code></td><td style="text-align:left;">Alarma de tiempo virtual</td><td style="text-align:left;">terminar</td><td style="text-align:left;">SB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGWINCH</code></td><td style="text-align:left;">Cambio en el tamaño de la ventana</td><td style="text-align:left;">ignorar</td><td style="text-align:left;">SB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGXCPU</code></td><td style="text-align:left;">Excedido el tiempo de uso de CPU</td><td style="text-align:left;">abortar</td><td style="text-align:left;">SB</td><td style="text-align:left;"></td></tr><tr><td style="text-align:left;"><code>SIGXFSZ</code></td><td style="text-align:left;">Excedido el tamaño máximo del fichero</td><td style="text-align:left;">abortar</td><td style="text-align:left;">SB</td><td style="text-align:left;"></td></tr></tbody></table></div>
+<p><strong>Disponibilidad</strong>: <code>O</code> original SVR2, <code>A</code> ANSI C, <code>B</code> BSD4.3, <code>S</code> SVR4, <code>P</code> POSIX.1, <code>J</code> POSIX.1 con control de tareas.<br/>
+<strong>Notas</strong>: (1) No puede ser capturada, bloqueada o ignorada. (2) No puede ser reiniciada a su valor por defecto, incluso en System V. (3) Acción por defecto: terminar en SVR4, ignorar en 4.3BSD. (4) Continúa si está suspendido; si no, se ignora; no puede ser bloqueada. (5) El proceso no puede escribir en segundo plano sin generar esta señal. (6) Denominada <code>SIGCLD</code> en SVR3 y anteriores.</p>
+<h3 id="431-generación-y-tratamiento-de-señales">4.3.1 Generación y tratamiento de señales<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#431-generación-y-tratamiento-de-señales" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Siete fuentes principales de generación de señales:</strong></p>
+<ol>
+<li><strong>Excepciones</strong>: errores síncronos durante la ejecución (instrucción ilegal, división por cero, acceso ilegal).</li>
+<li><strong>Otros procesos</strong>: envío mediante <code>kill</code> o <code>sigsend</code> (y a sí mismo mediante <code>raise</code>).</li>
+<li><strong>Interrupciones del terminal</strong>: <code>[control+c]</code> o <code>[control+\]</code> hacia procesos en primer plano.</li>
+<li><strong>Control de tareas</strong>: gestión de primer/segundo plano y notificación al padre cuando un hijo termina o se suspende.</li>
+<li><strong>Cuotas</strong>: exceso de tiempo de CPU o tamaño máximo de fichero.</li>
+<li><strong>Notificaciones</strong>: p. ej., dispositivo listo para E/S.</li>
+<li><strong>Alarmas</strong>: expiración de temporizadores configurados.</li>
+</ol>
+<p><strong>Cinco acciones por defecto posibles:</strong></p>
+<ol>
+<li><strong>Abortar el proceso</strong>: termina generando el fichero <strong><code>core</code></strong> en el directorio de trabajo actual (en <strong>BSD4.4</strong> se llama <code>core.prog</code>, primeros 16 caracteres del ejecutable) con el contenido del contexto a nivel de usuario y contexto de registros para depuración.</li>
+<li><strong>Finalizar el proceso</strong>.</li>
+<li><strong>Ignorar la señal</strong>.</li>
+<li><strong>Parar o suspender el proceso</strong> <em>(no en SVR2/SVR3)</em>: con <code>SIGSTOP</code>, <code>SIGTSTP</code>, <code>SIGTTIN</code>, <code>SIGTTOU</code>. Si estaba dormido, pasa a <strong>dormido y parado</strong>.</li>
+<li><strong>Continuar el proceso</strong> <em>(no en SVR2/SVR3)</em>: con <code>SIGCONT</code>, pasa a <strong>preparado para ejecutar</strong> (o a <strong>dormido</strong> si estaba parado y dormido).</li>
+</ol>
+<p>Cuando se especifica un manejador definido por el usuario se dice que la señal ha sido <strong>capturada</strong>. Si hay varias señales pendientes simultáneamente se procesan de una en una (y puede producirse <strong>anidamiento de manejadores</strong>). Las señales <strong><code>SIGKILL</code></strong> y <strong><code>SIGSTOP</code></strong> <strong>no pueden ignorarse, bloquearse ni capturarse</strong> (el bloqueo no existía en SVR2 ni anteriores).</p>
+<h4 id="algoritmos-del-núcleo-issig-psig-y-sendsig">Algoritmos del núcleo: <code>issig()</code>, <code>psig()</code> y <code>sendsig()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#algoritmos-del-núcleo-issig-psig-y-sendsig" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Cualquier acción sobre una señal solo puede realizarla el <strong>proceso receptor</strong> cuando es planificado. El núcleo invoca a <strong><code>issig()</code></strong> para comprobar señales pendientes <strong>únicamente en tres casos</strong>:</p>
+<ol>
+<li>Antes de volver a ejecución en <strong>modo usuario</strong> desde <strong>modo supervisor</strong> tras atender una llamada al sistema o una interrupción.</li>
+<li>Justo antes de entrar en el <strong>estado dormido interrumpible</strong>.</li>
+<li>Inmediatamente después de despertar del <strong>estado dormido interrumpible</strong>.</li>
+</ol>
+<ul>
+<li><code>issig()</code> consulta el mapa de bits <strong><code>p_sig</code></strong> en la entrada de la tabla de procesos (al tener 1 bit por señal, el núcleo <strong>no cuenta el número de apariciones</strong> de una misma señal). Si hay señal pendiente (no bloqueada), desactiva el bit y devuelve <code>VERDADERO</code>.</li>
+<li>Entonces el núcleo llama a <strong><code>psig()</code></strong>: si no hay manejador definido realiza la acción por defecto; si hay manejador, llama a <strong><code>sendsig()</code></strong>.</li>
+<li><strong><code>sendsig()</code></strong> consulta la dirección en el array <strong><code>u_signal</code></strong> del área U (<code>SIG_DFL</code>, <code>SIG_IGN</code> o dirección del manejador) y manipula la PCC y la pila de usuario:
+<ol>
+<li>Recupera <code>PC</code> y <code>SP</code> salvados en la <strong>capa 0</strong> de la PCC.</li>
+<li>Crea un <strong>nuevo marco de pila en la pila de usuario</strong> con esos valores como dirección de retorno (simulando una llamada al manejador).</li>
+<li>Escribe en la <strong>capa 0</strong> de la PCC: <code>PC = dirección del manejador</code> y actualiza <code>SP</code> por el crecimiento de la pila de usuario.</li>
+</ol>
+<ul>
+<li>Así, al volver a modo usuario se ejecuta primero el manejador y, al retornar este, continúa en el <code>PC</code> original (Ejemplo 4.3 / Fig. 4-2).</li>
+</ul>
+</li>
+<li>Si la señal llega ejecutando una llamada al sistema, el núcleo suele abortar la llamada con <strong><code>longjmp()</code></strong>, vuelve a modo usuario, ejecuta el manejador y la llamada devuelve <strong><code>-1</code></strong> con <strong><code>errno = EINTR</code></strong> (en <strong>BSD</strong> algunas llamadas pueden reiniciarse automáticamente).</li>
+</ul>
+<h3 id="432-problemas-de-consistencia-en-svr2-y-soluciones-bsd42--svr3--svr4">4.3.2 Problemas de consistencia en SVR2 y soluciones (BSD4.2 / SVR3 / SVR4)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#432-problemas-de-consistencia-en-svr2-y-soluciones-bsd42--svr3--svr4" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Tres problemas de la implementación SVR2 (y anteriores):</strong></p>
+<ol>
+<li><strong>Manejadores no persistentes</strong>: al tratar una señal, el núcleo restauraba la acción por defecto antes de invocar al manejador; entre la invocación y la reinstalación existía una ventana donde otra señal igual (p. ej. segundo <code>[control+c]</code>) terminaba el proceso.</li>
+<li><strong>Despertar inútil de procesos dormidos</strong>: toda la info de señales estaba en <code>u_signal</code> (área U), inaccesible si el proceso no se ejecutaba; si llegaba una señal ignorada a un proceso en dormido interrumpible, el núcleo lo despertaba inútilmente.</li>
+<li><strong>Imposibilidad de bloquear o enmascarar señales</strong>.</li>
+</ol>
+<p><strong>Soluciones en BSD4.2, SVR3 y SVR4:</strong></p>
+<ol>
+<li><strong>Manejadores persistentes</strong>: permanecen instalados tras tratar la señal.</li>
+<li><strong>Información repartida entre tabla de procesos y área U</strong>: el núcleo puede comprobar sin despertar al proceso si la señal es ignorada o bloqueada.</li>
+<li><strong>Enmascaramiento (bloqueo)</strong> temporal de señales para proteger secciones críticas.</li>
+</ol>
+<h4 id="campos-en-svr4-y-flujo-consistente">Campos en SVR4 y flujo consistente<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#campos-en-svr4-y-flujo-consistente" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>En el <strong>área U</strong>: <code>u_signal</code> (vector con la dirección del manejador o <code>SIG_DFL</code>/<code>SIG_IGN</code> de cada señal).</li>
+<li>En la <strong>tabla de procesos</strong>:
+<ul>
+<li><code>p_cursig</code>: número de la señal actualmente tratada.</li>
+<li><code>p_sig</code>: máscara de señales pendientes.</li>
+<li><code>p_hold</code>: máscara de señales bloqueadas.</li>
+<li><code>p_ignore</code>: máscara de señales ignoradas.</li>
+</ul>
+</li>
+</ul>
+<p>Al generarse una señal, el núcleo revisa <code>p_ignore</code> (si se ignora, no hace nada); si no, activa el bit en <code>p_sig</code>. Si el receptor está en dormido interrumpible y no la tiene bloqueada en <code>p_hold</code>, lo despierta (señales como <code>SIGSTOP</code> o <code>SIGCONT</code> suspenden o reanudan directamente). Al ejecutar <code>issig()</code>, busca bits en <code>p_sig</code> que no estén bloqueados en <code>p_hold</code>, guarda la señal en <code>p_cursig</code> y devuelve <code>VERDADERO</code> para que <code>psig()</code> ejecute la acción o <code>sendsig()</code>.</p>
+<h3 id="433-llamadas-al-sistema-para-el-manejo-de-señales">4.3.3 Llamadas al sistema para el manejo de señales<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#433-llamadas-al-sistema-para-el-manejo-de-señales" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Llamada / Sintaxis</th><th style="text-align:left;">Parámetros y funcionamiento</th><th style="text-align:left;">Retorno</th></tr></thead><tbody><tr><td style="text-align:left;"><code>kill(par, señal)</code></td><td style="text-align:left;">Envía <code>señal</code> a:<br/>• <code>par > 0</code>: proceso con <code>pid == par</code>.<br/>• <code>par == 0</code>: todos los procesos del mismo grupo que el emisor.<br/>• <code>par == -1</code>: todos los procesos con <code>uid == euid</code> del emisor (si es superusuario, todos salvo <code>pid=0</code> y <code>pid=1</code>).<br/>• <code>par &lt; -1</code>: todos los procesos con `gid ==</td><td style="text-align:left;">par</td></tr><tr><td style="text-align:left;"><code>raise(señal)</code></td><td style="text-align:left;">Envía <code>señal</code> al propio proceso invocador.</td><td style="text-align:left;"><code>0</code> si éxito; <code>-1</code> si error.</td></tr><tr><td style="text-align:left;"><code>signal(señal, acción)</code></td><td style="text-align:left;">Configura <code>acción</code> para <code>señal</code>: <code>SIG_DFL</code>, <code>SIG_IGN</code> o dirección del manejador.<br/><em>(Comando shell: <code>trap</code>; alternativas más versátiles: <code>sigaction</code> en SVR4, <code>sigvec</code> en BSD)</em>.</td><td style="text-align:left;">Acción previa asignada; <code>SIG_ERR</code> (<code>-1</code>) si error.</td></tr><tr><td style="text-align:left;"><code>pause()</code></td><td style="text-align:left;">Suspende al proceso hasta recibir una señal que no ignore y no tenga bloqueada. Ejecuta la acción de la señal y luego retorna.<br/><em>(Alternativas: <code>sigpause</code> en BSD4.3, <code>sigsuspend</code> en SVR4)</em>.</td><td style="text-align:left;">Siempre <code>-1</code> con <code>errno = EINTR</code> (es su funcionamiento normal).</td></tr><tr><td style="text-align:left;"><code>sigsetmask(máscara)</code></td><td style="text-align:left;">Fija de forma <strong>absoluta</strong> la máscara de señales bloqueadas (bit <code>j</code> a <code>1</code>, usando macro <code>sigmask(j)</code>). <em>(Obsoleta frente a POSIX)</em>.</td><td style="text-align:left;">Máscara anterior; <code>-1</code> si error.</td></tr><tr><td style="text-align:left;"><code>sigblock(máscara2)</code></td><td style="text-align:left;">Añade señales bloqueadas de forma <strong>relativa</strong>: <code>máscara = máscara \| máscara2</code>. <em>(Obsoleta frente a POSIX)</em>.</td><td style="text-align:left;">Máscara anterior; <code>-1</code> si error.</td></tr><tr><td style="text-align:left;"><code>sigprocmask(modo, &amp;nueva, &amp;vieja)</code></td><td style="text-align:left;">Equivalente <strong>SVR4 / POSIX</strong> con conjunto <code>sigset_t</code>, <code>sigemptyset()</code>, <code>sigaddset()</code> y modos <code>SIG_BLOCK</code>, <code>SIG_SETMASK</code>, etc. (Ejemplo 4.7).</td><td style="text-align:left;"><code>0</code> si éxito; <code>-1</code> si error.</td></tr></tbody></table></div>
+<hr/>
+<h2 id="44-dormir-y-despertar-a-un-proceso-sleep-y-wakeup">4.4 Dormir y despertar a un proceso: <code>sleep()</code> y <code>wakeup()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#44-dormir-y-despertar-a-un-proceso-sleep-y-wakeup" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="441-algoritmo-sleep">4.4.1 Algoritmo <code>sleep()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#441-algoritmo-sleep" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>El núcleo usa <code>sleep()</code> para pasar un proceso <code>A</code> al estado dormido. Recibe como entradas la <strong>prioridad para dormir</strong> y la <strong>dirección de dormir (canal)</strong>.</p>
+<ol>
+<li>Salva el <code>npi</code> actual (en el registro de estado) y <strong>eleva el <code>npi</code></strong> para bloquear todas las interrupciones.</li>
+<li>En la entrada de la <strong>tabla de procesos</strong> de <code>A</code>: marca estado <strong>dormido en memoria principal</strong>, guarda la <strong>prioridad para dormir</strong> y la <strong>dirección de dormir (canal)</strong>, e inserta a <code>A</code> en la <strong>lista de procesos dormidos</strong>.</li>
+<li>Compara la prioridad para dormir con el <strong>valor umbral</strong>:
+<ul>
+<li><strong>Caso 1 — No interrumpible por señales</strong> <em>(prioridad para dormir mayor que el umbral)</em>:
+<ul>
+<li>Realiza un <strong>cambio de contexto</strong> (otro proceso <code>B</code> pasa a ejecutarse; <code>sleep()</code> queda suspendido).</li>
+<li>Cuando <code>A</code> es despertado y replanificado, continúa en la siguiente instrucción de <code>sleep()</code>, <strong>restaura el <code>npi</code></strong> original y finaliza.</li>
+</ul>
+</li>
+<li><strong>Caso 2 — Interrumpible por señales</strong> <em>(prioridad para dormir menor que el umbral)</em>:
+<ul>
+<li>Invoca a <strong><code>issig()</code></strong> para comprobar señales pendientes:
+<ul>
+<li><strong>Caso 2.1 (existen señales pendientes)</strong>: <strong>borra a <code>A</code> de la lista de procesos dormidos</strong>, restaura el <code>npi</code> e invoca a <strong><code>psig()</code></strong> para tratar la señal. <em>(El proceso <strong>no llega a entrar formalmente en estado dormido</strong>, pues no hubo cambio de contexto).</em></li>
+<li><strong>Caso 2.2 (no existen señales pendientes)</strong>: realiza un <strong>cambio de contexto</strong> (pasa a ejecutarse <code>D</code>). Cuando <code>A</code> despierta (por el evento o por una señal) y es replanificado, vuelve a llamar a <strong><code>issig()</code></strong>:
+<ul>
+<li>Si no hay señales pendientes → restaura el <code>npi</code> y finaliza.</li>
+<li>Si hay señales pendientes → restaura el <code>npi</code> e invoca a <strong><code>psig()</code></strong>.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TB\n    S1[\&quot;Inicio sleep(prioridad, canal)\&quot;]\n    S2[\&quot;Salvar npi actual y elevar npi para bloquear interrupciones\&quot;]\n    S3[\&quot;Marcar estado dormido, guardar prioridad y canal en tabla procesos&lt;br/>Insertar proceso A en lista de procesos dormidos\&quot;]\n    S4{\&quot;¿Puede ser interrumpido&lt;br/>por señales?\&quot;}\n    C1[\&quot;Caso 1: Cambio de contexto\&quot;]\n    C1W[\&quot;Cuando A despierta y es planificado:&lt;br/>Restaurar npi y Fin\&quot;]\n    C2{\&quot;Caso 2: issig()&lt;br/>¿Señales pendientes?\&quot;}\n    C21[\&quot;Caso 2.1: Quitar A de lista dormidos&lt;br/>Restaurar npi e invocar psig()\&quot;]\n    C22[\&quot;Caso 2.2: Cambio de contexto&lt;br/>(entra formalmente en dormido)\&quot;]\n    C22W{\&quot;Al despertar y ser planificado:&lt;br/>issig() ¿Señales pendientes?\&quot;}\n    R1[\&quot;Restaurar npi y Fin\&quot;]\n    R2[\&quot;Restaurar npi e invocar psig()\&quot;]\n\n    S1 --> S2 --> S3 --> S4\n    S4 -- \&quot;No (Caso 1)\&quot; --> C1 --> C1W\n    S4 -- \&quot;Sí (Caso 2)\&quot; --> C2\n    C2 -- \&quot;Sí (Caso 2.1)\&quot; --> C21\n    C2 -- \&quot;No (Caso 2.2)\&quot; --> C22 --> C22W\n    C22W -- \&quot;No\&quot; --> R1\n    C22W -- \&quot;Sí\&quot; --> R2&quot;">flowchart TB
+    S1[&quot;Inicio sleep(prioridad, canal)&quot;]
+    S2[&quot;Salvar npi actual y elevar npi para bloquear interrupciones&quot;]
+    S3[&quot;Marcar estado dormido, guardar prioridad y canal en tabla procesos&lt;br/>Insertar proceso A en lista de procesos dormidos&quot;]
+    S4{&quot;¿Puede ser interrumpido&lt;br/>por señales?&quot;}
+    C1[&quot;Caso 1: Cambio de contexto&quot;]
+    C1W[&quot;Cuando A despierta y es planificado:&lt;br/>Restaurar npi y Fin&quot;]
+    C2{&quot;Caso 2: issig()&lt;br/>¿Señales pendientes?&quot;}
+    C21[&quot;Caso 2.1: Quitar A de lista dormidos&lt;br/>Restaurar npi e invocar psig()&quot;]
+    C22[&quot;Caso 2.2: Cambio de contexto&lt;br/>(entra formalmente en dormido)&quot;]
+    C22W{&quot;Al despertar y ser planificado:&lt;br/>issig() ¿Señales pendientes?&quot;}
+    R1[&quot;Restaurar npi y Fin&quot;]
+    R2[&quot;Restaurar npi e invocar psig()&quot;]
+
+    S1 --> S2 --> S3 --> S4
+    S4 -- &quot;No (Caso 1)&quot; --> C1 --> C1W
+    S4 -- &quot;Sí (Caso 2)&quot; --> C2
+    C2 -- &quot;Sí (Caso 2.1)&quot; --> C21
+    C2 -- &quot;No (Caso 2.2)&quot; --> C22 --> C22W
+    C22W -- &quot;No&quot; --> R1
+    C22W -- &quot;Sí&quot; --> R2
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Conclusiones clave sobre <code>sleep()</code></p></div></div><div class="callout-content">
+<ul>
+<li>Un proceso <strong>entra formalmente en estado dormido</strong> solo cuando ejecuta el <strong>cambio de contexto</strong> dentro de <code>sleep()</code>.</li>
+<li>La PCC de un proceso dormido contiene <strong>2 capas</strong>: <strong>Capa 1</strong> (para continuar en <code>sleep()</code>) y <strong>Capa 0</strong> (para volver a modo usuario).</li>
+<li>Si llega una señal a <code>A</code> mientras está en dormido <strong>no interrumpible</strong>, se marca pendiente pero no se trata hasta que vuelva a modo usuario o entre en dormido interrumpible.</li>
+</ul>
+</div></blockquote>
+<h3 id="442-algoritmo-wakeup">4.4.2 Algoritmo <code>wakeup()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#442-algoritmo-wakeup" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>El núcleo invoca a <code>wakeup(canal)</code> dentro de otros algoritmos (p. ej., <code>iput()</code> al liberar un nodo-i, rutinas de interrupción de disco al terminar una E/S, o al generar una señal para un proceso en dormido interrumpible que no la ignora ni bloquea — en cuyo caso solo despierta a ese receptor).</p>
+<ol>
+<li>Salva el <code>npi</code> actual y <strong>eleva el <code>npi</code></strong> para bloquear todas las interrupciones.</li>
+<li>Recorre la <strong>lista de procesos dormidos</strong> buscando los procesos asociados a <code>canal</code>. Para cada uno:
+<ul>
+<li>Lo elimina de la lista de procesos dormidos.</li>
+<li>Cambia su estado en la tabla de procesos a <strong>preparado para ejecución</strong> (en MP o MS), lo pasa a la lista de elegibles y borra su campo <code>canal</code>.</li>
+<li><strong>Si no estaba en memoria principal</strong>: despierta al <strong>proceso intercambiador</strong> para traerlo desde memoria secundaria.</li>
+<li><strong>Si estaba en memoria principal</strong> y el proceso despertado es más elegible que el actual: activa el indicador <strong><code>runrun</code></strong> en la tabla de procesos para que el planificador lo tenga en cuenta al volver a modo usuario.</li>
+</ul>
+</li>
+<li>Cuando no quedan más procesos en ese canal, <strong>restaura el <code>npi</code></strong> inicial y finaliza.</li>
+</ol>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p><code>wakeup()</code> no planifica de inmediato</p></div></div><div class="callout-content">
+<p><code>wakeup()</code> <strong>no</strong> provoca la ejecución inmediata del proceso despertado; únicamente lo hace <strong>elegible para ser planificado</strong>.</p>
+</div></blockquote>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TB\n    W1[\&quot;Inicio wakeup(canal)\&quot;]\n    W2[\&quot;Salvar npi inicial y elevar npi para bloquear interrupciones\&quot;]\n    W3{\&quot;¿Existe algún proceso en&lt;br/>lista de dormidos con ese canal?\&quot;}\n    W4[\&quot;Eliminar proceso de lista de dormidos&lt;br/>Estado = preparado para ejecución; borrar canal\&quot;]\n    W5{\&quot;¿Está en memoria principal?\&quot;}\n    W6[\&quot;Si es más elegible que el actual:&lt;br/>activar indicador runrun\&quot;]\n    W7[\&quot;Despertar al proceso intercambiador\&quot;]\n    W8[\&quot;Restaurar npi inicial y Fin\&quot;]\n\n    W1 --> W2 --> W3\n    W3 -- \&quot;Sí\&quot; --> W4 --> W5\n    W5 -- \&quot;Sí\&quot; --> W6 --> W3\n    W5 -- \&quot;No\&quot; --> W7 --> W3\n    W3 -- \&quot;No\&quot; --> W8&quot;">flowchart TB
+    W1[&quot;Inicio wakeup(canal)&quot;]
+    W2[&quot;Salvar npi inicial y elevar npi para bloquear interrupciones&quot;]
+    W3{&quot;¿Existe algún proceso en&lt;br/>lista de dormidos con ese canal?&quot;}
+    W4[&quot;Eliminar proceso de lista de dormidos&lt;br/>Estado = preparado para ejecución; borrar canal&quot;]
+    W5{&quot;¿Está en memoria principal?&quot;}
+    W6[&quot;Si es más elegible que el actual:&lt;br/>activar indicador runrun&quot;]
+    W7[&quot;Despertar al proceso intercambiador&quot;]
+    W8[&quot;Restaurar npi inicial y Fin&quot;]
+
+    W1 --> W2 --> W3
+    W3 -- &quot;Sí&quot; --> W4 --> W5
+    W5 -- &quot;Sí&quot; --> W6 --> W3
+    W5 -- &quot;No&quot; --> W7 --> W3
+    W3 -- &quot;No&quot; --> W8
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<hr/>
+<h2 id="45-terminación-de-procesos-exit">4.5 Terminación de procesos: <code>exit()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#45-terminación-de-procesos-exit" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Un proceso termina al ejecutar la llamada al sistema <code>exit(condición);</code> de forma <strong>explícita</strong>, <strong>implícita</strong> (al finalizar <code>main()</code> en C), o <strong>interna</strong> por el núcleo (al terminar un proceso por señal no capturada, siendo <code>condición</code> el número de dicha señal). No tiene valor de retorno porque el proceso invocador deja de existir.</p>
+<h3 id="algoritmo-paso-a-paso-de-exitcondición">Algoritmo paso a paso de <code>exit(condición)</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#algoritmo-paso-a-paso-de-exitcondición" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>Deshabilita el tratamiento de señales</strong> para el proceso.</li>
+<li>Recorre la tabla de descriptores de ficheros y <strong>cierra todos los ficheros abiertos</strong>; libera los nodos-i del <strong>directorio de trabajo actual</strong> y del <strong>directorio raíz</strong> (si se cambió).</li>
+<li><strong>Libera la memoria</strong> del proceso usando <code>detachreg()</code> y <code>freereg()</code> sobre sus regiones.</li>
+<li>En su entrada de la <strong>tabla de procesos</strong>: marca estado <strong><code>zombi</code></strong> y guarda el <strong>código de retorno (<code>condición</code>)</strong> y estadísticas (tiempos en modo usuario y núcleo). Además escribe la contabilidad global (uid, CPU, memoria, E/S) en un fichero de monitorización.</li>
+<li><strong>Adopción de hijos por <code>init</code> (<code>pid = 1</code>)</strong>: desconecta al proceso del árbol y asigna como padre de todos sus hijos vivos al <strong>proceso inicial (<code>pid = 1</code>)</strong> (que pasan a ser procesos <em>demonio</em>).</li>
+<li><strong>Si tiene hijos en estado zombi</strong>: envía una señal <strong><code>SIGCHLD</code> al proceso inicial</strong> para que borre sus entradas de la tabla de procesos.</li>
+<li>Envía una señal <strong><code>SIGCHLD</code> al proceso padre</strong> del proceso que termina (ignorada por defecto; útil si el padre la captura o está en <code>wait()</code>).</li>
+<li>Realiza un <strong>cambio de contexto</strong> para ejecutar otro proceso planificado.</li>
+</ol>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TB\n    E1[\&quot;Inicio exit(condición)\&quot;]\n    E2[\&quot;Deshabilitar tratamiento de señales\&quot;]\n    E3[\&quot;Cerrar ficheros abiertos y liberar nodos-i (dir. actual / raíz)\&quot;]\n    E4[\&quot;Liberar regiones: detachreg() y freereg()\&quot;]\n    E5[\&quot;Tabla de procesos: estado = zombi&lt;br/>Guardar código retorno y estadísticas (+ fichero contabilidad)\&quot;]\n    E6[\&quot;Hacer que el proceso inicial (pid=1) adopte a los hijos vivos\&quot;]\n    E7{\&quot;¿Tiene hijos en estado zombi?\&quot;}\n    E8[\&quot;Enviar SIGCHLD a init (pid=1)&lt;br/>para borrar sus entradas\&quot;]\n    E9[\&quot;Enviar SIGCHLD al proceso padre\&quot;]\n    E10[\&quot;Cambio de contexto\&quot;]\n\n    E1 --> E2 --> E3 --> E4 --> E5 --> E6 --> E7\n    E7 -- \&quot;Sí\&quot; --> E8 --> E9\n    E7 -- \&quot;No\&quot; --> E9\n    E9 --> E10&quot;">flowchart TB
+    E1[&quot;Inicio exit(condición)&quot;]
+    E2[&quot;Deshabilitar tratamiento de señales&quot;]
+    E3[&quot;Cerrar ficheros abiertos y liberar nodos-i (dir. actual / raíz)&quot;]
+    E4[&quot;Liberar regiones: detachreg() y freereg()&quot;]
+    E5[&quot;Tabla de procesos: estado = zombi&lt;br/>Guardar código retorno y estadísticas (+ fichero contabilidad)&quot;]
+    E6[&quot;Hacer que el proceso inicial (pid=1) adopte a los hijos vivos&quot;]
+    E7{&quot;¿Tiene hijos en estado zombi?&quot;}
+    E8[&quot;Enviar SIGCHLD a init (pid=1)&lt;br/>para borrar sus entradas&quot;]
+    E9[&quot;Enviar SIGCHLD al proceso padre&quot;]
+    E10[&quot;Cambio de contexto&quot;]
+
+    E1 --> E2 --> E3 --> E4 --> E5 --> E6 --> E7
+    E7 -- &quot;Sí&quot; --> E8 --> E9
+    E7 -- &quot;No&quot; --> E9
+    E9 --> E10
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<hr/>
+<h2 id="46-esperar-la-terminación-de-un-proceso-wait">4.6 Esperar la terminación de un proceso: <code>wait()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#46-esperar-la-terminación-de-un-proceso-wait" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Permite a un proceso padre <code>A</code> sincronizarse con la terminación de un proceso hijo:</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">resultado </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> wait</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(direc);</span></span></code></pre></figure>
+<ul>
+<li><code>direc</code>: dirección de un entero donde se guardará el código de terminación compuesto del hijo (en el Ejemplo 4.8 se extrae el valor pasado a <code>exit()</code> mediante la macro <strong><code>WEXITSTATUS(estado)</code></strong>).</li>
+<li><code>resultado</code>: <strong><code>pid</code></strong> del hijo terminado si éxito, o <strong><code>-1</code></strong> si error.</li>
+</ul>
+<h3 id="algoritmo-paso-a-paso-de-waitdirec-y-sincronización-con-exit">Algoritmo paso a paso de <code>wait(direc)</code> y sincronización con <code>exit()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#algoritmo-paso-a-paso-de-waitdirec-y-sincronización-con-exit" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li>Comprueba si el proceso <code>A</code> tiene <strong>algún proceso hijo</strong>. Si no tiene ninguno, finaliza devolviendo error (<code>-1</code>).</li>
+<li>Entra en un <strong>bucle</strong> buscando hijos de <code>A</code> en <strong>estado zombi</strong>:
+<ul>
+<li><strong>Si existe alguno</strong> (p. ej. hijo <code>B</code>):
+<ul>
+<li>Extrae de la entrada de <code>B</code> en la tabla de procesos su <code>pid</code> y su código de retorno.</li>
+<li>Suma los <strong>tiempos en modo usuario y modo núcleo</strong> de <code>B</code> en el campo apropiado del <strong>área U</strong> de <code>A</code>.</li>
+<li><strong>Borra la entrada de <code>B</code></strong> en la tabla de procesos (queda libre para nuevos procesos).</li>
+<li>Finaliza devolviendo el <code>pid</code> de <code>B</code> y el código de retorno en <code>*direc</code>.</li>
+</ul>
+</li>
+<li><strong>Si no existe ningún hijo zombi</strong>:
+<ul>
+<li>Invoca a <strong><code>sleep()</code></strong> en estado <strong>dormido interrumpible</strong> esperando señales.</li>
+<li>Cuando un hijo <code>B</code> ejecuta <code>exit()</code>, envía <strong><code>SIGCHLD</code></strong> a <code>A</code> y llama a <strong><code>wakeup()</code></strong>.</li>
+<li>Al ser replanificado <code>A</code>, <code>sleep()</code> llama a <code>issig()</code> → detecta <code>SIGCHLD</code> → <code>psig()</code> (acción por defecto: ignorar) → continúa el bucle de <code>wait()</code>, encuentra ahora al hijo zombi <code>B</code>, lo limpia y retorna.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;sequenceDiagram\n    participant Padre as Proceso Padre A\n    participant Kernel as Núcleo\n    participant Hijo as Proceso Hijo B\n\n    Padre->>Kernel: wait(&amp;estado)\n    Kernel->>Kernel: ¿Tiene hijos? Sí. ¿Alguno zombi? No.\n    Kernel->>Kernel: sleep() (dormido interrumpible)\n    Hijo->>Kernel: exit(3)\n    Kernel->>Kernel: Hijo B -> estado Zombi, guarda código retorno\n    Kernel->>Kernel: Envía SIGCHLD a Padre A + wakeup()\n    Kernel->>Padre: Planifica a Padre A -> issig() -> psig() (ignora SIGCHLD)\n    Kernel->>Kernel: Vuelve al bucle de wait(): encuentra a B en Zombi\n    Kernel->>Kernel: Suma tiempos de B al área U de A y borra entrada de B\n    Kernel-->>Padre: Retorna pid de B y código en *direc&quot;">sequenceDiagram
+    participant Padre as Proceso Padre A
+    participant Kernel as Núcleo
+    participant Hijo as Proceso Hijo B
+
+    Padre->>Kernel: wait(&amp;estado)
+    Kernel->>Kernel: ¿Tiene hijos? Sí. ¿Alguno zombi? No.
+    Kernel->>Kernel: sleep() (dormido interrumpible)
+    Hijo->>Kernel: exit(3)
+    Kernel->>Kernel: Hijo B -> estado Zombi, guarda código retorno
+    Kernel->>Kernel: Envía SIGCHLD a Padre A + wakeup()
+    Kernel->>Padre: Planifica a Padre A -> issig() -> psig() (ignora SIGCHLD)
+    Kernel->>Kernel: Vuelve al bucle de wait(): encuentra a B en Zombi
+    Kernel->>Kernel: Suma tiempos de B al área U de A y borra entrada de B
+    Kernel-->>Padre: Retorna pid de B y código en *direc
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Comportamiento del intérprete de comandos (<code>bash</code>)</p></div></div><div class="callout-content">
+<p>Cuando se ejecuta un comando <code>A</code> en <code>bash</code>, el intérprete espera la terminación de su hijo <code>A</code> (y guarda el código de retorno en <code>$?</code>). Si <code>A</code> crea un hijo <code>B</code> (nieto de <code>bash</code>) y <code>A</code> termina antes que <code>B</code>, <code>B</code> es adoptado por <code>init</code> (proceso demonio) y <code>bash</code> muestra inmediatamente el prompt sin esperar a <code>B</code>.</p>
+</div></blockquote>
+<hr/>
+<h2 id="47-invocación-de-otros-programas-exec">4.7 Invocación de otros programas: <code>exec</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#47-invocación-de-otros-programas-exec" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>La llamada al sistema <code>exec</code> carga las regiones de código, datos y pila de otro programa ejecutable (compilado o <em>shell script</em>) en el contexto de usuario del proceso invocador, <strong>sustituyendo</strong> las anteriores. Si tiene éxito, <strong>no retorna</strong> al código anterior (sigue siendo el <strong>mismo proceso con el mismo <code>pid</code></strong>, solo cambia su contexto a nivel de usuario). Si falla, devuelve <strong><code>-1</code></strong> y fija <code>errno</code>.</p>
+<h3 id="471-familia-de-funciones-de-librería">4.7.1 Familia de funciones de librería<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#471-familia-de-funciones-de-librería" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Función</th><th style="text-align:left;">Sintaxis</th><th style="text-align:center;">Lista vs Vector</th><th style="text-align:center;">Entorno</th><th style="text-align:center;">Usa <code>PATH</code></th></tr></thead><tbody><tr><td style="text-align:left;"><code>execl</code></td><td style="text-align:left;"><code>execl(ruta, arg0, arg1, ..., argN, NULL)</code></td><td style="text-align:center;">Lista (<code>l</code>)</td><td style="text-align:center;"><code>environ</code></td><td style="text-align:center;">No</td></tr><tr><td style="text-align:left;"><code>execv</code></td><td style="text-align:left;"><code>execv(ruta, argv)</code></td><td style="text-align:center;">Vector (<code>v</code>)</td><td style="text-align:center;"><code>environ</code></td><td style="text-align:center;">No</td></tr><tr><td style="text-align:left;"><code>execle</code></td><td style="text-align:left;"><code>execle(ruta, arg0, ..., argN, NULL, envp)</code></td><td style="text-align:center;">Lista (<code>l</code>)</td><td style="text-align:center;"><code>envp</code> (<code>e</code>)</td><td style="text-align:center;">No</td></tr><tr><td style="text-align:left;"><code>execve</code></td><td style="text-align:left;"><code>execve(ruta, argv, envp)</code></td><td style="text-align:center;">Vector (<code>v</code>)</td><td style="text-align:center;"><code>envp</code> (<code>e</code>)</td><td style="text-align:center;">No</td></tr><tr><td style="text-align:left;"><code>execlp</code></td><td style="text-align:left;"><code>execlp(fichero, arg0, ..., argN, NULL)</code></td><td style="text-align:center;">Lista (<code>l</code>)</td><td style="text-align:center;"><code>environ</code></td><td style="text-align:center;">Sí (<code>p</code>)</td></tr><tr><td style="text-align:left;"><code>execvp</code></td><td style="text-align:left;"><code>execvp(fichero, argv)</code></td><td style="text-align:center;">Vector (<code>v</code>)</td><td style="text-align:center;"><code>environ</code></td><td style="text-align:center;">Sí (<code>p</code>)</td></tr></tbody></table></div>
+<ul>
+<li><strong><code>l</code></strong>: argumentos en lista terminada en <code>NULL</code>. <strong><code>v</code></strong>: argumentos en array de punteros terminado en <code>NULL</code>. <strong><code>e</code></strong>: paso explícito del array <code>envp</code> (<code>VARIABLE=VALOR</code>, terminado en <code>NULL</code>). <strong><code>p</code></strong>: busca <code>fichero</code> en los directorios de la variable de entorno <code>PATH</code>.</li>
+<li>Por convenio, <code>arg0</code> siempre está presente y apunta a <code>ruta</code> o su último componente.</li>
+<li>Para leer/modificar variables de entorno se usan <code>getenv</code> y <code>putenv</code> (<code>&lt;stdlib.h></code>) o la variable global <code>environ</code>; un programa compilado puede recibirlas en <code>main(int argc, char *argv[], char *envp[])</code>.</li>
+<li>Si el fichero <strong>no tiene un número mágico</strong> de ejecutable compilado, se interpreta como un <em>shell script</em> y se pasa a <strong><code>/bin/sh</code></strong>.</li>
+</ul>
+<h3 id="472-algoritmo-paso-a-paso-de-exec">4.7.2 Algoritmo paso a paso de <code>exec()</code><a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#472-algoritmo-paso-a-paso-de-exec" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Entradas: <code>ruta</code>, lista/vector de argumentos y variables de entorno.</p>
+<ol>
+<li>Localiza el <strong>nodo-i</strong> del archivo a partir de la <code>ruta</code>.</li>
+<li>Comprueba que el proceso tiene <strong>permiso de ejecución</strong> y lee la cabecera para verificar que es un ejecutable válido. Si tiene activados <strong><code>S_ISUID</code></strong> o <strong><code>S_ISGID</code></strong>, cambia <code>euid</code> o <code>egid</code> del proceso al <code>uid</code> o <code>gid</code> del propietario del fichero.</li>
+<li><strong>Salva en un área de memoria del núcleo</strong> los argumentos y entorno de <code>exec</code> (porque estaban en la región de datos del proceso que va a destruirse).</li>
+<li><strong>Desliga (<code>detachreg()</code>)</strong> del proceso sus regiones antiguas (código, datos y pila de usuario). <em>(A partir de aquí no tiene contexto de usuario; cualquier error provoca necesariamente la terminación del proceso).</em></li>
+<li><strong>Asigna (<code>allocreg()</code>)</strong> y <strong>liga (<code>attachreg()</code>)</strong> nuevas regiones de código y datos, y <strong>carga (<code>loadreg()</code>)</strong> el contenido del nuevo ejecutable; primero rellena los datos inicializados y luego usa <strong><code>growreg()</code></strong> para ampliar la región de datos con los datos no inicializados (<code>bss</code>).</li>
+<li>Asigna y liga la nueva <strong>región de pila</strong> y <strong>copia en ella</strong> los parámetros y entorno salvados en el paso 3.</li>
+<li>En el área U <strong>borra las direcciones de los manejadores de señales</strong> y restablece sus acciones por defecto (las funciones de los manejadores ya no existen en el nuevo programa). <strong>Las señales que estaban ignoradas o bloqueadas permanecen ignoradas o bloqueadas.</strong></li>
+<li>Modifica el contexto de registros salvado en la <strong>capa 0 de la PCC</strong> (fijando en el <code>PC</code> la <strong>dirección virtual de inicio</strong> obtenida de la cabecera primaria del ejecutable) para que comience el nuevo programa al volver a modo usuario.</li>
+</ol>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TB\n    X1[\&quot;Localizar nodo-i del fichero\&quot;]\n    X2[\&quot;Comprobar permiso de ejecución y cabecera&lt;br/>(Actualizar euid/egid si S_ISUID / S_ISGID)\&quot;]\n    X3[\&quot;Salvar argumentos y entorno en área del núcleo\&quot;]\n    X4[\&quot;detachreg(): desligar regiones antiguas de usuario\&quot;]\n    X5[\&quot;allocreg() + attachreg() + loadreg() código/datos&lt;br/>+ growreg() para datos no inicializados (bss)\&quot;]\n    X6[\&quot;Asignar/ligar pila de usuario y copiar argumentos/entorno\&quot;]\n    X7[\&quot;Restaurar manejadores de señales en área U a defecto&lt;br/>(se mantienen ignoradas y bloqueadas)\&quot;]\n    X8[\&quot;Actualizar Capa 0 de PCC (PC = dir. inicio cabecera primaria)&lt;br/>Retorno a modo usuario ejecutando el nuevo programa\&quot;]\n\n    X1 --> X2 --> X3 --> X4 --> X5 --> X6 --> X7 --> X8&quot;">flowchart TB
+    X1[&quot;Localizar nodo-i del fichero&quot;]
+    X2[&quot;Comprobar permiso de ejecución y cabecera&lt;br/>(Actualizar euid/egid si S_ISUID / S_ISGID)&quot;]
+    X3[&quot;Salvar argumentos y entorno en área del núcleo&quot;]
+    X4[&quot;detachreg(): desligar regiones antiguas de usuario&quot;]
+    X5[&quot;allocreg() + attachreg() + loadreg() código/datos&lt;br/>+ growreg() para datos no inicializados (bss)&quot;]
+    X6[&quot;Asignar/ligar pila de usuario y copiar argumentos/entorno&quot;]
+    X7[&quot;Restaurar manejadores de señales en área U a defecto&lt;br/>(se mantienen ignoradas y bloqueadas)&quot;]
+    X8[&quot;Actualizar Capa 0 de PCC (PC = dir. inicio cabecera primaria)&lt;br/>Retorno a modo usuario ejecutando el nuevo programa&quot;]
+
+    X1 --> X2 --> X3 --> X4 --> X5 --> X6 --> X7 --> X8
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<hr/>
+<h2 id="48-hebras-threads">4.8 Hebras (Threads)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#48-hebras-threads" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="481-motivación-y-concepto">4.8.1 Motivación y concepto<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#481-motivación-y-concepto" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>El modelo tradicional multiproceso (<code>fork()</code> para cada petición de un servidor o subproblema paralelo) presenta limitaciones importantes:</p>
+<ul>
+<li><strong>Sobrecarga (<em>overhead</em>)</strong>: <code>fork()</code> es costosa en recursos.</li>
+<li><strong>Espacios de direcciones aislados</strong>: obliga a usar IPC (paso de mensajes o memoria compartida) y trabajo extra de sincronización y recolección de resultados.</li>
+<li><strong>Multiprocesadores</strong>: un proceso tradicional solo puede usar un único procesador a la vez.</li>
+</ul>
+<p>En sistemas modernos (SVR4, Solaris), un <strong>proceso</strong> se divide en:</p>
+<ul>
+<li><strong>Colección de recursos compartidos</strong> por todas sus hebras: espacio de direcciones, ficheros abiertos, credenciales de usuario, cuotas, etc.</li>
+<li><strong>Conjunto de hebras</strong>: cada hebra es un objeto dinámico que representa un punto de control y ejecuta una secuencia de instrucciones con sus <strong>objetos privados</strong> (<strong>contador de programa</strong>, <strong>pila</strong> y <strong>conjunto de registros</strong>).</li>
+</ul>
+<h3 id="482-comparativa-de-los-tres-tipos-de-hebras">4.8.2 Comparativa de los tres tipos de hebras<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#482-comparativa-de-los-tres-tipos-de-hebras" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Tipo de hebra</th><th style="text-align:left;">Visibilidad para el núcleo</th><th style="text-align:left;">Recursos propios</th><th style="text-align:left;">Ventajas</th><th style="text-align:left;">Limitaciones</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Hebras del núcleo</strong></td><td style="text-align:left;">Objetos primitivos internos del núcleo (no visibles para aplicaciones).</td><td style="text-align:left;">Pila del núcleo, área para salvar registros y estructura de planificación/sincronización.</td><td style="text-align:left;">Muy económicas de crear/usar; cambio de contexto rápido; planificables independientemente; usan <code>sleep()</code> y <code>wakeup()</code> (p. ej. E/S, interrupciones o el ladrón de páginas).</td><td style="text-align:left;">Uso interno del núcleo (no directamente accesible desde usuario si no hay LWP).</td></tr><tr><td style="text-align:left;"><strong>Procesos ligeros (LWP)</strong></td><td style="text-align:left;">Hebras de usuario <strong>reconocidas y planificadas por el núcleo</strong> (apoyadas 1:1 en hebras del núcleo).</td><td style="text-align:left;">Contexto de usuario (salvado al ser expropiado), más la pila del núcleo y registros de su hebra del núcleo.</td><td style="text-align:left;">Verdadero <strong>paralelismo</strong> en multiprocesadores; si un LWP se bloquea en E/S no bloquea al resto del proceso; código de usuario expropiable; sincronización del núcleo (mutex, cerrojos, semáforos, variables de condición).</td><td style="text-align:left;">Las operaciones (crear, destruir, sincronizar) requieren <strong>llamadas al sistema</strong> (doble cambio de modo y copia/validación de parámetros); consumo de memoria física por pila del núcleo (número limitado); menor flexibilidad de planificación que hebras de usuario.</td></tr><tr><td style="text-align:left;"><strong>Hebras de usuario</strong></td><td style="text-align:left;"><strong>No visibles para el núcleo</strong> (gestionadas por librerías como <code>C-threats</code> de Mach o <code>pthreads</code> de POSIX).</td><td style="text-align:left;">Pila de usuario, área para contexto de registros a nivel de usuario y máscara de señales.</td><td style="text-align:left;"><strong>Extremadamente rápidas</strong> (sin cambios de modo ni llamadas al sistema); tamaño crítico muy pequeño (pocos cientos de instrucciones, o &lt;100 con buen compilador); librerías adaptables a cada aplicación; pueden multiplexarse sobre LWP (Fig. 4-10) o ejecutarse sobre procesos ordinarios (Fig. 4-9).</td><td style="text-align:left;">Sin protección del núcleo entre hebras; <strong>planificación dividida</strong> (sin intercambio de prioridades entre librería y núcleo); si corren sobre 1 proceso o 1 LWP, un bloqueo bloquea todas y no hay paralelismo real; problemas de condiciones de carrera, entrega de señales y necesidad de librerías <em>thread safe</em>.</td></tr></tbody></table></div>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TB\n    subgraph M1[\&quot;Modelo LWP (Procesos ligeros)\&quot;]\n        direction TB\n        P_1[\&quot;Proceso (espacio de direcciones compartido)\&quot;]\n        L1[\&quot;LWP 1\&quot;]\n        L2[\&quot;LWP 2\&quot;]\n        N1[\&quot;Hebra núcleo 1\&quot;]\n        N2[\&quot;Hebra núcleo 2\&quot;]\n        NS[\&quot;Hebra del planificador / sistema\&quot;]\n        C1[\&quot;CPU 1\&quot;]\n        C2[\&quot;CPU 2\&quot;]\n        P_1 --- L1 --- N1 --- C1\n        P_1 --- L2 --- N2 --- C2\n        NS --- C2\n    end\n\n    subgraph M2[\&quot;Modelo híbrido: Hebras de usuario multiplexadas sobre LWP\&quot;]\n        direction TB\n        U1[\&quot;Hebra usuario U1\&quot;]\n        U2[\&quot;Hebra usuario U2\&quot;]\n        U3[\&quot;Hebra usuario U3\&quot;]\n        U4[\&quot;Hebra usuario U4\&quot;]\n        LW1[\&quot;LWP 1\&quot;]\n        LW2[\&quot;LWP 2\&quot;]\n        U1 --> LW1\n        U2 --> LW1\n        U3 --> LW2\n        U4 --> LW2\n    end&quot;">flowchart TB
+    subgraph M1[&quot;Modelo LWP (Procesos ligeros)&quot;]
+        direction TB
+        P_1[&quot;Proceso (espacio de direcciones compartido)&quot;]
+        L1[&quot;LWP 1&quot;]
+        L2[&quot;LWP 2&quot;]
+        N1[&quot;Hebra núcleo 1&quot;]
+        N2[&quot;Hebra núcleo 2&quot;]
+        NS[&quot;Hebra del planificador / sistema&quot;]
+        C1[&quot;CPU 1&quot;]
+        C2[&quot;CPU 2&quot;]
+        P_1 --- L1 --- N1 --- C1
+        P_1 --- L2 --- N2 --- C2
+        NS --- C2
+    end
+
+    subgraph M2[&quot;Modelo híbrido: Hebras de usuario multiplexadas sobre LWP&quot;]
+        direction TB
+        U1[&quot;Hebra usuario U1&quot;]
+        U2[&quot;Hebra usuario U2&quot;]
+        U3[&quot;Hebra usuario U3&quot;]
+        U4[&quot;Hebra usuario U4&quot;]
+        LW1[&quot;LWP 1&quot;]
+        LW2[&quot;LWP 2&quot;]
+        U1 --> LW1
+        U2 --> LW1
+        U3 --> LW2
+        U4 --> LW2
+    end
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Ejemplo 4.10: <code>pthread_create</code> y <code>pthread_join</code> vs <code>fork()</code></p></div></div><div class="callout-content">
+<p>Compilado con <code>gcc hebras.c -lpthread -o programa</code>, al usar <code>pthread_create(&amp;hebra, NULL, hebraFN, NULL)</code> y <code>pthread_join(hebra, NULL)</code>, la hebra hija modifica la variable global compartida <code>x</code> (<code>x = x + 2</code>) y la hebra padre ve <code>x = 2</code> (a diferencia del Ejemplo 4.1 con <code>fork()</code>, donde padre e hijo tienen copias independientes de <code>x</code> e imprimían <code>0</code> y <code>2</code>). Si no se usara <code>pthread_join</code>, habría una condición de carrera dependiente de la planificación.</p>
+</div></blockquote>
+<hr/>
+<h2 id="49-resumen-del-tema-y-puntos-clave-de-examen">4.9 Resumen del tema y puntos clave de examen<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#49-resumen-del-tema-y-puntos-clave-de-examen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong><code>fork()</code></strong>: única llamada de usuario para crear procesos. Comprueba recursos y límite de procesos por usuario; copia tabla de procesos, incrementa contadores de nodos-i y tabla de archivos abiertos; crea parte estática (<code>dupreg()</code>, <code>attachreg()</code>) y parte dinámica (capa 0, pila del núcleo, capa 1 con <code>PC = InstrC</code>). Retorna <code>pid</code> del hijo al padre y <code>0</code> al hijo.</li>
+<li><strong>Señales</strong>: fases (generación y recepción/tratamiento), <code>issig()</code> (los 3 momentos de invocación), <code>p_sig</code> (mapa de bits), <code>psig()</code>, <code>sendsig()</code>, vuelta abortiva con <code>EINTR</code>. Problemas de SVR2 (manejadores no persistentes, despertar inútil de dormidos, falta de enmascarado) y su solución en BSD4.2/SVR3/SVR4 (<code>p_cursig</code>, <code>p_sig</code>, <code>p_hold</code>, <code>p_ignore</code>, <code>u_signal</code>). Llamadas: <code>kill</code>, <code>raise</code>, <code>signal</code>, <code>pause</code>, <code>sigsetmask</code>, <code>sigblock</code>, <code>sigprocmask</code>.</li>
+<li><strong><code>sleep()</code> y <code>wakeup()</code></strong>: <code>sleep()</code> eleva <code>npi</code>, guarda canal/prioridad y, si es interrumpible, llama a <code>issig()</code> antes y después del cambio de contexto. <code>wakeup()</code> eleva <code>npi</code>, pasa a preparado a los procesos de ese canal (no los planifica inmediatamente), despierta al intercambiador si están en MS o activa <code>runrun</code> si están en MP y son más elegibles.</li>
+<li><strong><code>exit()</code> y <code>wait()</code></strong>: <code>exit()</code> deshabilita señales, cierra ficheros, libera regiones, pasa a <strong>zombi</strong>, <code>init</code> (<code>pid=1</code>) adopta a hijos vivos, envía <code>SIGCHLD</code> a <code>init</code> si había hijos zombis y al padre, y hace cambio de contexto. <code>wait()</code> sincroniza al padre recogiendo al hijo zombi (o durmiendo interrumpiblemente hasta recibir <code>SIGCHLD</code>) y limpia su entrada de la tabla de procesos.</li>
+<li><strong><code>exec</code> (<code>execl</code>, <code>execv</code>, <code>execle</code>, <code>execve</code>, <code>execlp</code>, <code>execvp</code>)</strong>: sustituye el contexto de usuario manteniendo el mismo proceso (<code>pid</code>), actualiza <code>euid</code>/<code>egid</code> si <code>S_ISUID</code>/<code>S_ISGID</code>, restablece manejadores a defecto (conservando bloqueadas e ignoradas) y carga el <code>PC</code> de inicio en la capa 0.</li>
+<li><strong>Hebras</strong>: hebras del núcleo, procesos ligeros (LWP) y hebras de usuario (ventajas, limitaciones, <em>tamaño crítico</em>, planificación dividida, <em>thread safe</em>).</li>
+</ol>
+<hr/>
+<h2 id="410-autoevaluación-y-respuestas-oficiales-apéndice-a">4.10 Autoevaluación y respuestas oficiales (Apéndice A)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#410-autoevaluación-y-respuestas-oficiales-apéndice-a" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>4A) ¿Qué realiza la llamada al sistema <code>fork</code>?</strong></p>
+<blockquote>
+<p>Es la única forma que tiene un usuario de crear un nuevo proceso; cuando se invoca <code>fork</code> se crea una copia del proceso que lo invoca llamado proceso hijo.</p>
+</blockquote>
+<p><strong>4B) ¿Qué dos comprobaciones realiza el núcleo al ejecutar la rutina de la llamada al sistema <code>fork</code>?</strong></p>
+<blockquote>
+<ol>
+<li>Comprueba la <strong>existencia de recursos suficientes</strong> en el sistema para crear al nuevo proceso (en gestión por intercambio: suficiente espacio en memoria principal o secundaria; en demanda de páginas: capacidad de asignar memoria para nuevas tablas de páginas).</li>
+<li>Comprueba que <strong>no existen demasiados procesos ejecutándose</strong> (límite configurable por usuario, salvo superusuario).</li>
+</ol>
+</blockquote>
+<p><strong>4C) Describe el proceso de creación de la parte dinámica de un proceso hijo.</strong></p>
+<blockquote>
+<p>Una vez finalizada la creación de la parte estática del contexto del proceso hijo, el núcleo asigna memoria para la pila de capas de contexto del proceso hijo y añade en ella una copia de la capa 0 de la pila de capas de contexto del proceso padre. Después, si la pila del núcleo se implementa en un área de memoria independiente asigna espacio para ella (si se implementa dentro del área U, se crea automáticamente al crear el área U); en ambos casos, la pila del núcleo del padre y del hijo tienen contenido idéntico. A continuación, añade otra capa de contexto (capa 1) en la pila de capas de contexto del hijo y configura el contexto de registros salvado en ella para que el hijo pueda comenzar a ejecutarse cuando sea planificado.</p>
+</blockquote>
+<p><strong>4D) ¿Qué dos fases se distinguen principalmente en el mecanismo de señalización?</strong></p>
+<blockquote>
+<p><strong>Generación</strong> y <strong>tratamiento</strong>. Una señal es generada cuando ocurre un evento que debe ser notificado a un proceso. La señal es recibida o tratada cuando el proceso para el cual fue enviada reconoce su llegada y toma las acciones apropiadas.</p>
+</blockquote>
+<p><strong>4E) Describe las principales fuentes de generación de señales.</strong></p>
+<blockquote>
+<ul>
+<li><strong>Excepciones</strong>: cuando durante la ejecución de un proceso se produce una excepción (p. ej., intento de ejecutar una instrucción ilegal), el núcleo se lo notifica enviándole una señal.</li>
+<li><strong>Otros procesos</strong>: envío a otro proceso o conjunto de procesos mediante <code>kill</code> o <code>sigsend</code>, o a sí mismo mediante <code>raise</code>.</li>
+<li><strong>Interrupciones del terminal</strong>: pulsación simultánea de teclas como <code>[control+c]</code> o <code>[control+\]</code>, que envía señales a los procesos en primer plano del terminal.</li>
+<li><strong>Control de tareas</strong>: los intérpretes de comandos generan señales para manipular procesos en primer y segundo plano; cuando un proceso termina o es suspendido, el núcleo lo notifica a su padre enviando una señal.</li>
+<li><strong>Cuotas</strong>: cuando un proceso excede su tiempo de CPU o el tamaño máximo de un fichero, el núcleo le envía una señal.</li>
+<li><strong>Notificaciones</strong>: el núcleo informa al proceso de eventos requeridos, p. ej., dispositivo listo para E/S.</li>
+<li><strong>Alarmas</strong>: al expirar una alarma configurada por el proceso, el núcleo le envía una señal.</li>
+</ul>
+</blockquote>
+<p><strong>4F) ¿Cuándo se dice que una señal es capturada?</strong></p>
+<blockquote>
+<p>Cuando la acción que se realiza al tratar una señal es ejecutar un manejador definido por el usuario para dicha señal.</p>
+</blockquote>
+<p><strong>4G) ¿En qué casos el núcleo llama al algoritmo <code>issig()</code>?</strong></p>
+<blockquote>
+<p>Únicamente en los siguientes tres casos:</p>
+<ul>
+<li>Antes de volver al estado ejecución en modo usuario desde el estado ejecución en modo supervisor después de atender una llamada al sistema o una interrupción.</li>
+<li>Justo antes de entrar en el estado dormido interrumpible.</li>
+<li>Inmediatamente después de despertar del estado dormido interrumpible.</li>
+</ul>
+</blockquote>
+<p><strong>4H) Describe los dos parámetros de entrada de la llamada al sistema <code>signal()</code>.</strong></p>
+<blockquote>
+<p>Sintaxis: <code>resultado = signal(señal, acción);</code></p>
+<ul>
+<li><strong><code>señal</code></strong>: constante entera que identifica a la señal para la cual el proceso especifica la acción (también puede indicarse directamente su número).</li>
+<li><strong><code>acción</code></strong>: especifica la acción a realizar al tratar la señal:
+<ul>
+<li><code>SIG_DFL</code>: constante entera que indica realizar la acción por defecto asociada a dicha señal.</li>
+<li><code>SIG_IGN</code>: constante entera que indica ignorar la señal.</li>
+<li>Dirección del manejador de la señal definido por el usuario.</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p><strong>4I) ¿Qué acciones realiza el núcleo cuando ejecuta <code>sleep()</code>, y encuentra que existen señales pendientes para el proceso y que el proceso puede ser interrumpido?</strong></p>
+<blockquote>
+<p>Después de colocar al proceso <code>A</code> en la cola de procesos dormidos, compara la prioridad para dormir con el valor umbral; si la prioridad para dormir es menor que el umbral, puede ser interrumpido por señales e invoca a <code>issig()</code> para comprobar señales pendientes. Si encuentra alguna, el núcleo <strong>borra al proceso <code>A</code> de la lista de procesos dormidos</strong>, <strong>restaura el valor del <code>npi</code></strong> (al que tenía antes de comenzar <code>sleep()</code>) e <strong>invoca al algoritmo <code>psig()</code></strong> para tratar la señal.</p>
+</blockquote>
+<p><strong>4J) Describe el algoritmo que se emplea para sincronizar la ejecución de un proceso con la terminación de un proceso hijo.</strong></p>
+<blockquote>
+<p>Un proceso <code>A</code> sincroniza su ejecución con la terminación de un hijo mediante la llamada al sistema <code>wait</code>:</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">resultado </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function"> wait</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">(direc);</span></span></code></pre></figure>
+<p>Posee un único parámetro de entrada <code>direc</code> (dirección de una variable entera donde se almacenará el código de retorno para el padre generado por <code>exit()</code> al terminar un hijo) y un único parámetro de salida <code>resultado</code> con el <code>pid</code> del hijo terminado si tiene éxito, o <code>-1</code> en caso contrario.</p>
+</blockquote>
+<p><strong>4K) Describe qué es una hebra del núcleo.</strong></p>
+<blockquote>
+<p>Una hebra del núcleo no necesita estar asociada con un proceso de usuario. Es creada y destruida internamente por el núcleo cuando la necesita. Se utiliza para ejecutar una función específica como una operación de E/S o el tratamiento de una interrupción. Comparte el código del núcleo y sus estructuras de datos globales, posee su propia pila del núcleo, puede ser planificada independientemente y utiliza los mecanismos de sincronización estándar del núcleo, tales como <code>sleep()</code> y <code>wakeup()</code>.</p>
+</blockquote></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vista Gráfica</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-6" aria-expanded="true"><h3>Tabla de Contenidos</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#tema-4-algoritmos-de-control-de-procesos-en-unix" data-for="tema-4-algoritmos-de-control-de-procesos-en-unix">Tema 4. Algoritmos de control de procesos en UNIX</a></li><li class="depth-1"><a href="#41-objetivos-docentes" data-for="41-objetivos-docentes">4.1 Objetivos docentes</a></li><li class="depth-1"><a href="#42-creación-de-procesos-fork" data-for="42-creación-de-procesos-fork">4.2 Creación de procesos: fork()</a></li><li class="depth-2"><a href="#algoritmo-paso-a-paso-de-fork-gestión-de-memoria-por-intercambio" data-for="algoritmo-paso-a-paso-de-fork-gestión-de-memoria-por-intercambio">Algoritmo paso a paso de fork() (gestión de memoria por intercambio)</a></li><li class="depth-1"><a href="#43-señales" data-for="43-señales">4.3 Señales</a></li><li class="depth-2"><a href="#tabla-4-1-recopilación-de-las-34-señales" data-for="tabla-4-1-recopilación-de-las-34-señales">Tabla 4-1: Recopilación de las 34 señales</a></li><li class="depth-2"><a href="#431-generación-y-tratamiento-de-señales" data-for="431-generación-y-tratamiento-de-señales">4.3.1 Generación y tratamiento de señales</a></li><li class="depth-2"><a href="#432-problemas-de-consistencia-en-svr2-y-soluciones-bsd42--svr3--svr4" data-for="432-problemas-de-consistencia-en-svr2-y-soluciones-bsd42--svr3--svr4">4.3.2 Problemas de consistencia en SVR2 y soluciones (BSD4.2 / SVR3 / SVR4)</a></li><li class="depth-2"><a href="#433-llamadas-al-sistema-para-el-manejo-de-señales" data-for="433-llamadas-al-sistema-para-el-manejo-de-señales">4.3.3 Llamadas al sistema para el manejo de señales</a></li><li class="depth-1"><a href="#44-dormir-y-despertar-a-un-proceso-sleep-y-wakeup" data-for="44-dormir-y-despertar-a-un-proceso-sleep-y-wakeup">4.4 Dormir y despertar a un proceso: sleep() y wakeup()</a></li><li class="depth-2"><a href="#441-algoritmo-sleep" data-for="441-algoritmo-sleep">4.4.1 Algoritmo sleep()</a></li><li class="depth-2"><a href="#442-algoritmo-wakeup" data-for="442-algoritmo-wakeup">4.4.2 Algoritmo wakeup()</a></li><li class="depth-1"><a href="#45-terminación-de-procesos-exit" data-for="45-terminación-de-procesos-exit">4.5 Terminación de procesos: exit()</a></li><li class="depth-2"><a href="#algoritmo-paso-a-paso-de-exitcondición" data-for="algoritmo-paso-a-paso-de-exitcondición">Algoritmo paso a paso de exit(condición)</a></li><li class="depth-1"><a href="#46-esperar-la-terminación-de-un-proceso-wait" data-for="46-esperar-la-terminación-de-un-proceso-wait">4.6 Esperar la terminación de un proceso: wait()</a></li><li class="depth-2"><a href="#algoritmo-paso-a-paso-de-waitdirec-y-sincronización-con-exit" data-for="algoritmo-paso-a-paso-de-waitdirec-y-sincronización-con-exit">Algoritmo paso a paso de wait(direc) y sincronización con exit()</a></li><li class="depth-1"><a href="#47-invocación-de-otros-programas-exec" data-for="47-invocación-de-otros-programas-exec">4.7 Invocación de otros programas: exec</a></li><li class="depth-2"><a href="#471-familia-de-funciones-de-librería" data-for="471-familia-de-funciones-de-librería">4.7.1 Familia de funciones de librería</a></li><li class="depth-2"><a href="#472-algoritmo-paso-a-paso-de-exec" data-for="472-algoritmo-paso-a-paso-de-exec">4.7.2 Algoritmo paso a paso de exec()</a></li><li class="depth-1"><a href="#48-hebras-threads" data-for="48-hebras-threads">4.8 Hebras (Threads)</a></li><li class="depth-2"><a href="#481-motivación-y-concepto" data-for="481-motivación-y-concepto">4.8.1 Motivación y concepto</a></li><li class="depth-2"><a href="#482-comparativa-de-los-tres-tipos-de-hebras" data-for="482-comparativa-de-los-tres-tipos-de-hebras">4.8.2 Comparativa de los tres tipos de hebras</a></li><li class="depth-1"><a href="#49-resumen-del-tema-y-puntos-clave-de-examen" data-for="49-resumen-del-tema-y-puntos-clave-de-examen">4.9 Resumen del tema y puntos clave de examen</a></li><li class="depth-1"><a href="#410-autoevaluación-y-respuestas-oficiales-apéndice-a" data-for="410-autoevaluación-y-respuestas-oficiales-apéndice-a">4.10 Autoevaluación y respuestas oficiales (Apéndice A)</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Retroenlaces</h3><ul id="list-0" class="overflow"><li><a href="../../../01_semestre/das_diseño_administracion_sis/moc" class="internal">MOC</a></li><li class="overflow-end"></li></ul></div></div><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Creado con <a href="https://quartz.jzhao.xyz/">Quartz v5.1.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../../postscript-b6a2a2ea.js" type="module" data-persist="true"></script></html>

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr"><head><title>Tema 3. Estructuras de datos de control de procesos en UNIX | II_2</title><meta charset="utf-8"/><link rel="preload" href="../../../index-66b914d7.css" as="style"/><link rel="preload" href="../../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains Mono:wght@400;700&amp;family=Geist:ital,wght@0,400;0,600;1,400;1,600&amp;family=JetBrains Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Apuntes"/><meta property="og:title" content="Tema 3. Estructuras de datos de control de procesos en UNIX | II_2"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Tema 3. Estructuras de datos de control de procesos en UNIX | II_2"/><meta name="twitter:description" content="Tema 3."/><meta property="og:description" content="Tema 3."/><meta property="og:image:alt" content="Tema 3."/><meta property="twitter:domain" content="navistarp.github.io/II_2_Quartz"/><meta property="og:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-3.-estructuras-de-datos-de-control-de-procesos-en-unix"/><meta property="twitter:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-3.-estructuras-de-datos-de-control-de-procesos-en-unix"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="Tema 3."/><meta name="generator" content="Quartz"/><link href="../../../index-66b914d7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-02d2a92c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-9f9b2774.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-11d41004.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-26a99b87.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-0be4fa7f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-d2eefd3a.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a71023bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-7e4370c3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-37634403.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../../static/", location.href).href</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains%20Mono%3Awght%40400%3B600%3B700&amp;family=Geist%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-3.-estructuras-de-datos-de-control-de-procesos-en-unix-og-image.webp"/><meta property="og:image:url" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-3.-estructuras-de-datos-de-control-de-procesos-en-unix-og-image.webp"/><meta name="twitter:image" content="https://navistarp.github.io/II_2_Quartz/01_semestre/das_diseño_administracion_sis/temas/tema-3.-estructuras-de-datos-de-control-de-procesos-en-unix-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="01_semestre/das_diseño_administracion_sis/temas/tema-3.-estructuras-de-datos-de-control-de-procesos-en-unix" data-basepath="/II_2_Quartz"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../../..">Apuntes</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="Buscar" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Buscar</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Buscar algo..." placeholder="Buscar algo..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Modo oscuro" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Modo oscuro"><title>Modo oscuro</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Modo claro"><title>Modo claro</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Modo lector" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Modo lector"><title>Modo lector</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-5" aria-label="Explorador"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorador</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-5" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/">01_Semestre</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/das_diseño_administracion_sis/">DAS_Diseño_Administracion_Sis</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../01_semestre/das_diseño_administracion_sis/temas/">Temas</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Tema 3. Estructuras de datos de control de procesos en UNIX</a></div></nav><h1 class="article-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Tema 3. Estructuras de datos de control de procesos en UNIX</h1><details class="note-properties metadata-container" open data-collapsed="false" data-quartz-plugin="note-properties" data-quartz-component="NotePropertiesComponent"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">1</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../../tags/uned" class="internal internal-link tag-link">uned</a><span class="note-properties-separator">, </span><a href="../../../tags/informatica" class="internal internal-link tag-link">informatica</a><span class="note-properties-separator">, </span><a href="../../../tags/daso" class="internal internal-link tag-link">daso</a><span class="note-properties-separator">, </span><a href="../../../tags/unix" class="internal internal-link tag-link">unix</a></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-07T17:26:28.000Z">07 dic 2026</time><span>Se lee en 36 min</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><h1 id="tema-3-estructuras-de-datos-de-control-de-procesos-en-unix">Tema 3. Estructuras de datos de control de procesos en UNIX<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#tema-3-estructuras-de-datos-de-control-de-procesos-en-unix" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Modelo de referencia</p></div></div><div class="callout-content">
+<p>La explicación de este capítulo toma como referencia principal el núcleo de una distribución clásica como <strong>SVR3</strong>. Variantes modernas de UNIX como <strong>SVR4</strong>, <strong>OSF/1</strong>, <strong>BSD4.4</strong> y <strong>Solaris 2.x</strong> (y superiores) presentan ciertas diferencias respecto a este modelo clásico.</p>
+</div></blockquote>
+<h2 id="31-objetivos-docentes">3.1 Objetivos docentes<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#31-objetivos-docentes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Descripción del espacio de direcciones virtuales asociado a un proceso.</li>
+<li>Identificadores y estructuras de datos del núcleo asociadas a un proceso.</li>
+<li>Análisis de los diferentes elementos que constituyen el contexto de un proceso.</li>
+<li>Tratamiento de las interrupciones por parte del núcleo.</li>
+<li>Interfaz de las llamadas al sistema.</li>
+<li>Conocimiento y descripción de los posibles estados de un proceso.</li>
+</ul>
+<h2 id="32-introducción">3.2 Introducción<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#32-introducción" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Al compilar un programa, el compilador asume que dicho programa será el único en ejecutarse en el sistema y genera un conjunto de direcciones de <strong>memoria virtual</strong> asociadas al mismo. La máquina traduce ese espacio virtual en direcciones de <strong>memoria principal (física)</strong>. Gracias a ello, varias copias de un mismo programa pueden coexistir en memoria principal usando las mismas direcciones virtuales pero asignadas a diferentes direcciones físicas.</p>
+<ul>
+<li><strong>Región o segmento</strong>: subconjunto o área de direcciones contiguas de memoria virtual. En cualquier programa se distinguen al menos tres regiones: <strong>código (o texto)</strong>, <strong>datos</strong> y <strong>pila</strong>.</li>
+<li><strong>Proceso</strong>: es una <strong>instancia de un programa en ejecución</strong>. Consiste en un conjunto de bytes que la CPU interpreta como código (instrucciones máquina), datos o elementos de una pila.</li>
+<li>En una arquitectura monoprocesador, aunque los procesos parecen ejecutarse simultáneamente, en un instante dado solo uno se ejecuta en la CPU.</li>
+<li>Desde el punto de vista práctico, un proceso es una entidad creada mediante la llamada al sistema <code>fork</code>: el proceso invocador se llama <strong>proceso padre</strong> y el creado se llama <strong>proceso hijo</strong>.</li>
+<li>Los procesos son <strong>unidades funcionalmente independientes</strong>: un proceso no puede ejecutar instrucciones de otro proceso ni leer/escribir en las regiones de datos y pila de otros procesos (de ahí la necesidad de mecanismos de comunicación entre procesos).</li>
+</ul>
+<hr/>
+<h2 id="33-espacio-de-direcciones-de-memoria-virtual-asociado-a-un-proceso">3.3 Espacio de direcciones de memoria virtual asociado a un proceso<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#33-espacio-de-direcciones-de-memoria-virtual-asociado-a-un-proceso" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="331-formato-lógico-de-un-archivo-ejecutable">3.3.1 Formato lógico de un archivo ejecutable<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#331-formato-lógico-de-un-archivo-ejecutable" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Al compilar el código fuente de un programa se genera un archivo ejecutable formado básicamente por <strong>cuatro partes</strong>:</p>
+<ol>
+<li><strong>Cabecera primaria</strong>:
+<ul>
+<li><strong>Número mágico</strong>: entero pequeño que permite al núcleo identificar el tipo de archivo ejecutable.</li>
+<li><strong>Número de secciones</strong> que hay en el archivo.</li>
+<li><strong>Dirección virtual de inicio</strong>, imprescindible para comenzar la ejecución del proceso.</li>
+</ul>
+</li>
+<li><strong>Cabeceras de las secciones</strong>: describen cada sección del archivo (tipo, tamaño y dirección virtual que se debe asignar al comienzo de la región cuando el proceso se ejecute).</li>
+<li><strong>Secciones</strong>: contienen los datos cargados inicialmente en el espacio de direcciones del proceso:
+<ul>
+<li><strong>Código (texto)</strong>.</li>
+<li><strong>Datos inicializados</strong>: variables estáticas y externas del programa conocidas en tiempo de compilación.</li>
+<li><strong>Datos no inicializados (<code>bss</code>)</strong>: acrónimo de <em>block started by symbol</em> (bloque inicializado con símbolos).</li>
+</ul>
+</li>
+<li><strong>Otras informaciones</strong>: como la <strong>tabla de símbolos</strong> (variables, nombres de funciones, tipos, constantes definidos por el usuario en el fuente), implementada habitualmente mediante una <strong>tabla de dispersión (hash)</strong> para optimizar la búsqueda en compilación.</li>
+</ol>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TB\n    subgraph EJEC[\&quot;Estructura lógica de un archivo ejecutable\&quot;]\n        direction TB\n        CP[\&quot;Cabecera Primaria&lt;br/>• Número mágico&lt;br/>• Número de secciones&lt;br/>• Dirección virtual de inicio\&quot;]\n        CS1[\&quot;Cabecera Sección 1&lt;br/>Tipo | Tamaño | Dir. virtual\&quot;]\n        CS2[\&quot;Cabecera Sección 2&lt;br/>Tipo | Tamaño | Dir. virtual\&quot;]\n        CSN[\&quot;Cabecera Sección n&lt;br/>Tipo | Tamaño | Dir. virtual\&quot;]\n        S1[\&quot;Sección 1 (Datos / Texto)\&quot;]\n        S2[\&quot;Sección 2 (Datos)\&quot;]\n        SN[\&quot;Sección n (Datos / BSS)\&quot;]\n        OT[\&quot;Otras informaciones&lt;br/>(Tabla de símbolos, etc.)\&quot;]\n        CP --> CS1 --> CS2 --> CSN --> S1 --> S2 --> SN --> OT\n    end&quot;">flowchart TB
+    subgraph EJEC[&quot;Estructura lógica de un archivo ejecutable&quot;]
+        direction TB
+        CP[&quot;Cabecera Primaria&lt;br/>• Número mágico&lt;br/>• Número de secciones&lt;br/>• Dirección virtual de inicio&quot;]
+        CS1[&quot;Cabecera Sección 1&lt;br/>Tipo | Tamaño | Dir. virtual&quot;]
+        CS2[&quot;Cabecera Sección 2&lt;br/>Tipo | Tamaño | Dir. virtual&quot;]
+        CSN[&quot;Cabecera Sección n&lt;br/>Tipo | Tamaño | Dir. virtual&quot;]
+        S1[&quot;Sección 1 (Datos / Texto)&quot;]
+        S2[&quot;Sección 2 (Datos)&quot;]
+        SN[&quot;Sección n (Datos / BSS)&quot;]
+        OT[&quot;Otras informaciones&lt;br/>(Tabla de símbolos, etc.)&quot;]
+        CP --> CS1 --> CS2 --> CSN --> S1 --> S2 --> SN --> OT
+    end
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<h3 id="332-regiones-de-un-proceso">3.3.2 Regiones de un proceso<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#332-regiones-de-un-proceso" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Durante la realización de una llamada como <code>exec</code>, el núcleo carga un fichero ejecutable en memoria principal. El proceso dispone de un <strong>espacio de direcciones de usuario</strong> dividido en regiones contiguas de memoria virtual:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Región</th><th style="text-align:left;">Características principales</th><th style="text-align:left;">Variabilidad de tamaño</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Código (texto)</strong></td><td style="text-align:left;">Instrucciones del programa; corresponde a la sección de código del ejecutable.</td><td style="text-align:left;">Fijo (no puede crecer tras inicializarse).</td></tr><tr><td style="text-align:left;"><strong>Datos (zona estática)</strong></td><td style="text-align:left;">Datos inicializados correspondientes al ejecutable.</td><td style="text-align:left;">Fijo.</td></tr><tr><td style="text-align:left;"><strong>Datos (zona dinámica / <code>bss</code>)</strong></td><td style="text-align:left;">Datos no inicializados y crecimiento dinámico del área de datos.</td><td style="text-align:left;">Variable en tiempo de ejecución (<code>brk</code> / <code>sbrk</code>).</td></tr><tr><td style="text-align:left;"><strong>Pila (pila de usuario)</strong></td><td style="text-align:left;">Creada automáticamente por el núcleo. Formada por <strong>marcos de pila lógicos</strong> (un marco se añade al llamar a una función y se extrae al retornar).</td><td style="text-align:left;">Ajustado dinámicamente por el núcleo según necesidad.</td></tr><tr><td style="text-align:left;"><strong>Memoria compartida</strong> <em>(opcional)</em></td><td style="text-align:left;">Posibilita la comunicación con otros procesos.</td><td style="text-align:left;">Fijo tras inicializarse.</td></tr></tbody></table></div>
+<p>Cada <strong>marco de pila</strong> contiene habitualmente:</p>
+<ul>
+<li>Parámetros de la función.</li>
+<li>Variables locales.</li>
+<li>Copias de registros especiales en el instante de la llamada: <strong>contador del programa</strong> (dirección de retorno) y <strong>puntero de la pila</strong> (ubicación del marco anterior o del próximo libre, según la arquitectura y la dirección de crecimiento hacia direcciones altas o bajas).</li>
+</ul>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Ejemplo 3.1: Distribución de direcciones virtuales</p></div></div><div class="callout-content">
+<p>En el diagrama del Ejemplo 3.1 del libro, un proceso tiene la región de código iniciando en <code>DIR_V0 = 0 K</code>, la zona estática de datos en <code>DIR_V0 = 64 K</code>, la zona dinámica de datos en <code>DIR_V0 = 128 K</code> y la pila de usuario en <code>DIR_V0 = 256 K</code>, quedando dos zonas de memoria virtual libre (no asignada) comenzando en <code>DIR_V0 = 32 K</code> y <code>DIR_V0 = 224 K</code>.</p>
+</div></blockquote>
+<p>Además del espacio de usuario, existe el <strong>espacio del núcleo</strong> en el espacio de direcciones virtuales del proceso para ubicar dos estructuras locales propiedad del núcleo (accesibles <strong>solo en modo núcleo o supervisor</strong>):</p>
+<ul>
+<li><strong>Área de usuario (área U)</strong>.</li>
+<li><strong>Pila del núcleo</strong>.</li>
+</ul>
+<h3 id="333-operaciones-con-regiones-implementadas-por-el-núcleo">3.3.3 Operaciones con regiones implementadas por el núcleo<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#333-operaciones-con-regiones-implementadas-por-el-núcleo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>El núcleo mantiene una <strong>tabla de regiones por proceso</strong> (local) cuyas entradas apuntan a entradas de la <strong>tabla de regiones</strong> (global). Esta última organiza sus entradas en dos listas enlazadas mutuamente excluyentes: <strong>lista de regiones libres</strong> y <strong>lista de regiones activas</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Operación</th><th style="text-align:left;">Descripción</th><th style="text-align:left;">Algoritmo (SVR3)</th><th style="text-align:left;">Llamadas al sistema que la usan</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Bloquear y desbloquear</strong></td><td style="text-align:left;">Prevenir accesos de otros procesos mientras el núcleo trabaja con la región; independiente de asignar/liberar.</td><td style="text-align:left;"><em>(bloqueo/desbloqueo)</em></td><td style="text-align:left;">—</td></tr><tr><td style="text-align:left;"><strong>Asignar una región</strong></td><td style="text-align:left;">Extraer la primera entrada de la lista de libres y pasarla a la lista de activas.</td><td style="text-align:left;"><code>allocreg()</code></td><td style="text-align:left;"><code>fork</code>, <code>exec</code>, <code>shmget</code></td></tr><tr><td style="text-align:left;"><strong>Ligar una región</strong></td><td style="text-align:left;">Asociar una región ya asignada a una entrada de la tabla de regiones por proceso.</td><td style="text-align:left;"><code>attachreg()</code></td><td style="text-align:left;"><code>fork</code>, <code>exec</code>, <code>shmat</code></td></tr><tr><td style="text-align:left;"><strong>Cambiar el tamaño</strong></td><td style="text-align:left;">Modificar tamaño (solo <strong>datos</strong> y <strong>pila</strong>; nunca código ni memoria compartida tras inicializarse).</td><td style="text-align:left;"><code>growreg()</code></td><td style="text-align:left;"><code>brk</code>, <code>sbrk</code> (datos) y crecimiento automático de pila</td></tr><tr><td style="text-align:left;"><strong>Cargar una región</strong></td><td style="text-align:left;">Cargar en una región el contenido de un fichero.</td><td style="text-align:left;"><code>loadreg()</code></td><td style="text-align:left;"><code>exec</code></td></tr><tr><td style="text-align:left;"><strong>Desligar una región</strong></td><td style="text-align:left;">Desvincular una región del espacio de direcciones del proceso.</td><td style="text-align:left;"><code>detachreg()</code></td><td style="text-align:left;"><code>exec</code>, <code>exit</code>, <code>shmdt</code></td></tr><tr><td style="text-align:left;"><strong>Liberar una región</strong></td><td style="text-align:left;">Devolver una región sin referencias (no unida a ningún proceso) a la lista de libres.</td><td style="text-align:left;"><code>freereg()</code></td><td style="text-align:left;"><em>(tras <code>detachreg()</code> cuando no quedan procesos)</em></td></tr><tr><td style="text-align:left;"><strong>Duplicar una región</strong></td><td style="text-align:left;">Hacer una copia de una región.</td><td style="text-align:left;"><code>dupreg()</code></td><td style="text-align:left;"><code>fork</code></td></tr></tbody></table></div>
+<hr/>
+<h2 id="34-identificadores-numéricos-asociados-a-un-proceso">3.4 Identificadores numéricos asociados a un proceso<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#34-identificadores-numéricos-asociados-a-un-proceso" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="341-identificador-del-proceso-pid">3.4.1 Identificador del proceso (<code>pid</code>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#341-identificador-del-proceso-pid" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Cada proceso recibe un entero positivo distinto llamado <strong>identificador del proceso (<code>pid</code>)</strong>:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">pid</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">pid</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0573em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span></span></p>
+<ul>
+<li>Al arrancar, el sistema operativo crea el <strong>proceso 0</strong> (<code>pid = 0</code>), que poco después crea un hijo llamado <strong>proceso inicial</strong> (<code>pid = 1</code>, <code>init</code>) y se convierte en el <strong>proceso intercambiador (<em>swapper</em>)</strong>.</li>
+<li>El proceso inicial (<code>pid = 1</code>) arranca el resto de los procesos del sistema y es el ancestro de todos ellos.</li>
+<li>Cuando se alcanza <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mord"><span class="mord text"><span class="mord">pid</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0573em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span></span></span></span>, el núcleo busca números de <code>pid</code> libres empezando desde <code>0</code>.</li>
+<li><strong>Llamadas al sistema</strong>:
+<ul>
+<li><code>salida = getpid();</code> → devuelve el <code>pid</code> del proceso invocador (o <code>-1</code> en caso de error).</li>
+<li><code>salida = getppid();</code> → devuelve el <code>pid</code> del proceso padre del invocador (o <code>-1</code> en caso de error).</li>
+</ul>
+</li>
+</ul>
+<h3 id="342-identificadores-de-usuario-y-de-grupo">3.4.2 Identificadores de usuario y de grupo<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#342-identificadores-de-usuario-y-de-grupo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>El núcleo asocia a cada proceso dos identificadores enteros positivos de usuario y dos de grupo:</p>
+<ul>
+<li><strong>Identificador de usuario real (<code>uid</code>)</strong>: identifica al usuario responsable de la ejecución del proceso.</li>
+<li><strong>Identificador de grupo real (<code>gid</code>)</strong>: identifica al grupo al que pertenece dicho usuario.</li>
+<li><strong>Identificador de usuario efectivo (<code>euid</code>)</strong>: determina el propietario de los ficheros recién creados, los permisos de acceso a ficheros de otros usuarios y los permisos para enviar señales a otros procesos.</li>
+<li><strong>Identificador de grupo efectivo (<code>egid</code>)</strong>: análogo al <code>euid</code> desde el punto de vista del grupo.</li>
+<li><strong>Superusuario (<code>root</code>)</strong>: usuario privilegiado con <code>uid = 0</code> y <code>gid = 0</code>.</li>
+</ul>
+<h4 id="bits-s_isuid-y-s_isgid-ficheros-seuidados">Bits <code>S_ISUID</code> y <code>S_ISGID</code> (ficheros <em>seuidados</em>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#bits-s_isuid-y-s_isgid-ficheros-seuidados" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Normalmente <code>uid == euid</code> y <code>gid == egid</code>. Sin embargo, si un usuario <code>U1</code> ejecuta un programa <code>P</code> propiedad de otro usuario <code>U2</code> con el bit <strong><code>S_ISUID</code></strong> activado (y permiso de ejecución para <code>U1</code>), el proceso resultante cambia su <code>euid</code> al <code>uid</code> de <code>U2</code> (elevación de privilegios). Lo mismo ocurre con <strong><code>S_ISGID</code></strong> para <code>egid</code> y el <code>gid</code> propietario.</p>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Seguridad y ejemplos clásicos</p></div></div><div class="callout-content">
+<p>La ejecución de ficheros con <code>S_ISUID</code> activado (<em>seuidados</em>) es la <strong>única forma de elevar privilegios</strong>, por lo que debe restringirse al mínimo imprescindible.</p>
+<ul>
+<li><strong><code>login</code></strong>: se ejecuta con <code>euid</code> de <code>root</code>, consulta <code>/etc/passwd/</code>, llama a <code>setuid</code> y <code>setgid</code> con los valores del usuario que inicia sesión y luego ejecuta <code>exec</code> sobre el intérprete de órdenes.</li>
+<li><strong><code>sudo</code> y <code>passwd</code></strong>: propiedad de <code>root</code> con bit <code>S_ISUID</code> activado para acceder a <code>/etc/sudoers</code> o <code>/etc/passwd/</code>.</li>
+</ul>
+</div></blockquote>
+<h4 id="llamadas-de-consulta-y-modificación">Llamadas de consulta y modificación<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#llamadas-de-consulta-y-modificación" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Consulta: <code>getuid()</code>, <code>geteuid()</code>, <code>getgid()</code>, <code>getegid()</code> (sintaxis análoga a <code>getpid()</code>).</li>
+<li>Modificación: <code>salida = setuid(par);</code>, <code>setgid(par)</code>, <code>seteuid(par)</code>, <code>setegid(par)</code> (devuelven <code>0</code> si tienen éxito y <code>-1</code> si hay error).</li>
+</ul>
+<p>Reglas de <code>setuid(par)</code> (análogas para <code>setgid</code> con <code>gid</code>/<code>egid</code>; <code>seteuid</code> y <code>setegid</code> afectan <strong>únicamente</strong> a los identificadores efectivos):</p>
+<ol>
+<li><strong>Si <code>euid</code> del proceso es el del superusuario (<code>0</code>)</strong>: entonces <code>uid = par</code> y <code>euid = par</code>.</li>
+<li><strong>Si <code>euid</code> no es el del superusuario</strong>: entonces solo cambia <code>euid = par</code> si se cumple alguna de estas condiciones:
+<ul>
+<li><code>par</code> coincide con el <code>uid</code> real del proceso.</li>
+<li>Se invoca dentro de un programa con bit <code>S_ISUID</code> activado, <code>par != 0</code> y <code>par</code> coincide con el <code>uid</code> del propietario del programa.</li>
+</ul>
+</li>
+</ol>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Alternar entre privilegios y retorno a <code>uid</code> real</p></div></div><div class="callout-content">
+<p>Tener <code>uid</code> y <code>euid</code> por separado permite reducir temporalmente los privilegios efectivos haciendo <code>euid = uid</code> y luego restaurarlos (en programas <em>seuidados</em> con propietario no <code>root</code>, como en el Ejemplo 3.3 <code>ejemident</code>). En cambio, para reducir permisos del superusuario y poder regresar después a <code>root</code> (<code>par = 0</code>), es necesario usar <code>seteuid</code> (con <code>setuid</code>, si pasa a ser un usuario normal, no puede volver a ser <code>root</code>).</p>
+</div></blockquote>
+<p>En el <strong>Ejemplo 3.3 (<code>ejemident</code>)</strong> (<code>USUARIO1</code> <code>uid=501</code> propietario de <code>ejemident</code> y <code>fichero1.txt</code>; <code>USUARIO2</code> <code>uid=503</code> propietario de <code>fichero2.txt</code>; permisos <code>rw- --- ---</code>):</p>
+<ul>
+<li>Si <code>USUARIO2</code> ejecuta <code>ejemident</code> <strong>con <code>S_ISUID</code></strong> (Caso 2): inicialmente <code>uid=503, euid=501</code> (abre <code>fichero1.txt</code>, falla <code>fichero2.txt</code>). Tras <code>setuid(503)</code> → <code>uid=503, euid=503</code> (falla <code>fichero1.txt</code>, abre <code>fichero2.txt</code>). Tras <code>setuid(501)</code> → recupera <code>uid=503, euid=501</code>.</li>
+<li>Si <code>USUARIO2</code> ejecuta <code>ejemident</code> <strong>sin <code>S_ISUID</code></strong> (Caso 3): siempre <code>uid=503, euid=503</code>.</li>
+</ul>
+<hr/>
+<h2 id="35-estructuras-de-datos-del-núcleo-asociadas-a-los-procesos">3.5 Estructuras de datos del núcleo asociadas a los procesos<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#35-estructuras-de-datos-del-núcleo-asociadas-a-los-procesos" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Todas estas estructuras son propiedad del núcleo y <strong>solo pueden accederse en modo núcleo</strong>. Se distinguen por su ámbito (<strong>local</strong> a cada proceso o <strong>global</strong> para todo el sistema) y por el espacio de direcciones virtuales donde residen:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Estructura de datos</th><th style="text-align:left;">Ámbito</th><th style="text-align:left;">Espacio de direcciones donde se implementa</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Pila del núcleo</strong></td><td style="text-align:left;">Local a cada proceso</td><td style="text-align:left;">Espacio de direcciones virtuales de cada proceso (frecuentemente dentro del área U, o independiente).</td></tr><tr><td style="text-align:left;"><strong>Área U (área de usuario)</strong></td><td style="text-align:left;">Local a cada proceso</td><td style="text-align:left;">Espacio de direcciones virtuales de cada proceso.</td></tr><tr><td style="text-align:left;"><strong>Tabla de regiones por proceso</strong></td><td style="text-align:left;">Local a cada proceso</td><td style="text-align:left;">Espacio de direcciones virtuales del núcleo (puede implementarse dentro de la entrada de la tabla de procesos, dentro del área U, o en memoria independiente).</td></tr><tr><td style="text-align:left;"><strong>Tabla de procesos</strong></td><td style="text-align:left;">Global</td><td style="text-align:left;">Espacio de direcciones virtuales del núcleo.</td></tr><tr><td style="text-align:left;"><strong>Tabla de regiones</strong></td><td style="text-align:left;">Global</td><td style="text-align:left;">Espacio de direcciones virtuales del núcleo.</td></tr></tbody></table></div>
+<p>Otras estructuras asociadas a los procesos son las <strong>tablas de páginas</strong> (traducción de direcciones virtuales a físicas) y la <strong>tabla de descriptores de ficheros</strong> (ficheros abiertos por el proceso).</p>
+<h3 id="351-pila-del-núcleo">3.5.1 Pila del núcleo<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#351-pila-del-núcleo" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>La existencia de dos modos de ejecución (<strong>usuario</strong> y <strong>núcleo</strong>) exige dos pilas independientes para cada proceso que crecen de forma autónoma:</p>
+<ul>
+<li><strong>Pila de usuario</strong>: contiene los marcos de pila de las funciones ejecutadas en modo usuario (y un marco mudo inicial <em>Marco 0</em> creado por el núcleo).</li>
+<li><strong>Pila del núcleo</strong>: contiene los marcos de pila de las rutinas del núcleo invocadas cuando el proceso se ejecuta en modo núcleo. <strong>Está vacía cuando el proceso se ejecuta en modo usuario</strong>. Es local a cada proceso porque varios procesos pueden ejecutar en paralelo instancias distintas de una misma rutina del núcleo.</li>
+</ul>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Llamadas al sistema en la pila de usuario (Ejemplo 3.4)</p></div></div><div class="callout-content">
+<p>Un proceso invoca una llamada al sistema como si fuera una función más (creando su marco en la pila de usuario). Nunca puede haber dos marcos de llamadas al sistema simultáneos en la pila de usuario ni puede esta crecer mientras está dentro de la llamada al sistema, salvo si se captura una señal. Al ejecutarse la instrucción <code>trap</code> de la función de librería, el procesador conmuta a modo núcleo y pasa a usarse la <strong>pila del núcleo</strong> (cuyo <em>Marco 0</em> corresponde a la interfaz de llamadas al sistema).</p>
+</div></blockquote>
+<h3 id="352-tabla-de-procesos">3.5.2 Tabla de procesos<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#352-tabla-de-procesos" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Estructura <strong>global</strong> del núcleo con información de control que debe estar <strong>siempre accesible</strong> para el núcleo (incluso si el proceso no está en ejecución). Campos de cada entrada:</p>
+<ul>
+<li>Identificador del proceso (<code>pid</code>).</li>
+<li>Identificadores de usuario (<code>uid</code>, <code>euid</code>) y grupo (<code>gid</code>, <code>egid</code>).</li>
+<li>Punteros para localizar la <strong>tabla de regiones por proceso</strong> y el <strong>área U</strong>.</li>
+<li><strong>Estado del proceso</strong>.</li>
+<li>Punteros para enlazar al proceso en diferentes listas (procesos planificados para ejecución, procesos dormidos, etc.).</li>
+<li><strong>Canal o dirección de dormir</strong> asociada al evento por el que duerme.</li>
+<li>Información de <strong>prioridad de planificación</strong>.</li>
+<li>Información para el tratamiento de <strong>señales</strong> (máscaras de señales ignoradas, bloqueadas, notificadas y tratadas).</li>
+<li><strong>Información genealógica</strong>: <code>pid</code> del padre, puntero al primer hijo creado, puntero al último hijo creado, etc.</li>
+<li>Tiempo de ejecución del proceso y de utilización de recursos de la máquina (usado, entre otros, para calcular la prioridad).</li>
+</ul>
+<h3 id="353-área-u">3.5.3 Área U<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#353-área-u" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Estructura <strong>local</strong> a cada proceso con información de control que el núcleo solo necesita consultar <strong>cuando se ejecuta dicho proceso</strong> (puede considerarse en ciertos aspectos una extensión de su entrada en la tabla de procesos):</p>
+<ul>
+<li>Puntero a la entrada correspondiente en la <strong>tabla de procesos</strong>.</li>
+<li>Identificadores <code>uid</code>, <code>euid</code>, <code>gid</code>, <code>egid</code> (en determinadas circunstancias pueden diferir de los almacenados en la tabla de procesos).</li>
+<li>Argumentos de entrada, valores de retorno e identificador de error de la llamada al sistema en ejecución.</li>
+<li>Direcciones de los manipuladores de señales e información relacionada.</li>
+<li>Información de las regiones de código, datos y pila obtenida de la cabecera del programa (tamaño, texto, datos, pila, etc.).</li>
+<li><strong>Tabla de descriptores de ficheros</strong> abiertos por el proceso.</li>
+<li><strong>Directorio de trabajo actual</strong> y <strong>directorio raíz actual</strong>.</li>
+<li>Terminal de acceso asociada al proceso (si existe).</li>
+<li>Estadísticas de uso de CPU.</li>
+<li><em>(Además contiene el bloque de control de proceso PCB, la pila del núcleo cuando se integra en ella, y la pila de capas de contexto).</em></li>
+</ul>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Acceso mediante la variable <code>u</code></p></div></div><div class="callout-content">
+<p>El núcleo solo puede acceder directamente al área U del proceso actualmente en ejecución mediante la variable interna <strong><code>u</code></strong> (no al área U de otros procesos). Al cambiar de proceso (<code>A → B</code>), el núcleo reorganiza su espacio de direcciones virtuales para que <code>u</code> apunte al área U de <code>B</code>.</p>
+</div></blockquote>
+<h3 id="354-tabla-de-regiones-por-proceso">3.5.4 Tabla de regiones por proceso<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#354-tabla-de-regiones-por-proceso" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Estructura <strong>local</strong> a cada proceso con una entrada por cada región asociada (código, datos, pila de usuario y, si hay, memoria compartida). Cada entrada contiene:</p>
+<ul>
+<li><strong>Puntero</strong> a una entrada de la tabla global de regiones (este nivel de indirección permite que varios procesos compartan una misma región).</li>
+<li><strong>Dirección virtual de comienzo</strong> de la región.</li>
+<li><strong>Tipo de acceso permitido</strong>: solo lectura, lectura y escritura, o lectura y ejecución.</li>
+</ul>
+<h3 id="355-tabla-de-regiones">3.5.5 Tabla de regiones<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#355-tabla-de-regiones" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Estructura <strong>global</strong> del núcleo con una entrada por cada región asignada, organizada en dos listas enlazadas (<strong>regiones libres</strong> y <strong>regiones activas</strong>). Campos de cada entrada:</p>
+<ul>
+<li>Puntero al <strong>nodo-i</strong> del fichero cuyo contenido se cargó en la región.</li>
+<li><strong>Tipo de región</strong> (código, datos, pila de usuario o memoria compartida).</li>
+<li><strong>Tamaño</strong> de la región.</li>
+<li><strong>Localización en memoria principal</strong> (típicamente puntero a una tabla de páginas).</li>
+<li><strong>Estado de la región</strong>: combinación de <em>bloqueada</em>, <em>bajo demanda</em>, <em>en proceso de ser cargada en memoria</em> y <em>válida (cargada en memoria)</em>.</li>
+<li><strong>Contador de referencias</strong>: número de procesos que referencian a la región.</li>
+</ul>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    subgraph PROC_A[\&quot;Estructuras locales Proceso A\&quot;]\n        PNA[\&quot;Pila del núcleo A\&quot;]\n        UA[\&quot;Área U (A)\&quot;]\n        TRPA[\&quot;Tabla de regiones por proceso A&lt;br/>(Código | Datos | Pila)\&quot;]\n    end\n\n    subgraph PROC_B[\&quot;Estructuras locales Proceso B\&quot;]\n        PNB[\&quot;Pila del núcleo B\&quot;]\n        UB[\&quot;Área U (B)\&quot;]\n        TRPB[\&quot;Tabla de regiones por proceso B&lt;br/>(Código | Datos | Pila)\&quot;]\n    end\n\n    subgraph KERNEL[\&quot;Estructuras globales en espacio del núcleo\&quot;]\n        subgraph TP[\&quot;Tabla de Procesos\&quot;]\n            TPA[\&quot;Entrada Proceso A\&quot;]\n            TPB[\&quot;Entrada Proceso B\&quot;]\n        end\n        subgraph TR[\&quot;Tabla de Regiones\&quot;]\n            RC[\&quot;Región Código compartida&lt;br/>(contador ref = 2)\&quot;]\n            RDA[\&quot;Región Datos A (ref = 1)\&quot;]\n            RPA[\&quot;Región Pila A (ref = 1)\&quot;]\n            RDB[\&quot;Región Datos B (ref = 1)\&quot;]\n            RPB[\&quot;Región Pila B (ref = 1)\&quot;]\n        end\n    end\n\n    UA &lt;--> TPA\n    TPA --> TRPA\n    UB &lt;--> TPB\n    TPB --> TRPB\n\n    TRPA --> RC\n    TRPA --> RDA\n    TRPA --> RPA\n\n    TRPB --> RC\n    TRPB --> RDB\n    TRPB --> RPB&quot;">flowchart LR
+    subgraph PROC_A[&quot;Estructuras locales Proceso A&quot;]
+        PNA[&quot;Pila del núcleo A&quot;]
+        UA[&quot;Área U (A)&quot;]
+        TRPA[&quot;Tabla de regiones por proceso A&lt;br/>(Código | Datos | Pila)&quot;]
+    end
+
+    subgraph PROC_B[&quot;Estructuras locales Proceso B&quot;]
+        PNB[&quot;Pila del núcleo B&quot;]
+        UB[&quot;Área U (B)&quot;]
+        TRPB[&quot;Tabla de regiones por proceso B&lt;br/>(Código | Datos | Pila)&quot;]
+    end
+
+    subgraph KERNEL[&quot;Estructuras globales en espacio del núcleo&quot;]
+        subgraph TP[&quot;Tabla de Procesos&quot;]
+            TPA[&quot;Entrada Proceso A&quot;]
+            TPB[&quot;Entrada Proceso B&quot;]
+        end
+        subgraph TR[&quot;Tabla de Regiones&quot;]
+            RC[&quot;Región Código compartida&lt;br/>(contador ref = 2)&quot;]
+            RDA[&quot;Región Datos A (ref = 1)&quot;]
+            RPA[&quot;Región Pila A (ref = 1)&quot;]
+            RDB[&quot;Región Datos B (ref = 1)&quot;]
+            RPB[&quot;Región Pila B (ref = 1)&quot;]
+        end
+    end
+
+    UA &lt;--> TPA
+    TPA --> TRPA
+    UB &lt;--> TPB
+    TPB --> TRPB
+
+    TRPA --> RC
+    TRPA --> RDA
+    TRPA --> RPA
+
+    TRPB --> RC
+    TRPB --> RDB
+    TRPB --> RPB
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<hr/>
+<h2 id="36-contexto-de-un-proceso">3.6 Contexto de un proceso<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#36-contexto-de-un-proceso" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="361-definición-y-niveles">3.6.1 Definición y niveles<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#361-definición-y-niveles" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>El <strong>contexto de un proceso</strong> es la información relativa al proceso que el núcleo debe conocer para poder iniciar o continuar su ejecución. Cuando un proceso se ejecuta, el sistema se ejecuta en el contexto de dicho proceso. Se compone de tres partes:</p>
+<ol>
+<li><strong>Contexto a nivel de usuario</strong>: código, datos, pila de usuario y memoria compartida en el espacio de direcciones virtuales del proceso.</li>
+<li><strong>Contexto de registros</strong>:
+<ul>
+<li><strong>Contador del programa (<code>PC</code>)</strong>: dirección virtual (del usuario o del núcleo) de la siguiente instrucción a ejecutar.</li>
+<li><strong>Registro de estado del procesador</strong>: modo de ejecución, nivel de prioridad de interrupción (<code>npi</code>), indicador de rebose, indicador de arrastre (acarreo), etc.</li>
+<li><strong>Puntero de la pila (<code>SP</code>)</strong>: dirección virtual de la próxima entrada libre o última utilizada en la pila de usuario (modo usuario) o en la pila del núcleo (modo núcleo).</li>
+<li><strong>Registros de propósito general</strong>: datos generados por el proceso (simplificadamente: <strong>registro 0</strong> y <strong>registro 1</strong>).</li>
+</ul>
+</li>
+<li><strong>Contexto a nivel del sistema</strong>:
+<ul>
+<li>Entrada asociada en la tabla de procesos.</li>
+<li>Área U.</li>
+<li>Pila del núcleo.</li>
+<li>Tabla de regiones por proceso.</li>
+<li>Entradas de la tabla de regiones apuntadas por la tabla de regiones por proceso.</li>
+<li>Tablas de páginas apuntadas por dichas entradas de la tabla de regiones.</li>
+<li>Pila de capas de contexto (almacenada en el área U).</li>
+</ul>
+</li>
+</ol>
+<h3 id="362-parte-estática-y-parte-dinámica">3.6.2 Parte estática y parte dinámica<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#362-parte-estática-y-parte-dinámica" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Parte dinámica</strong> <em>(necesario salvar ante interrupciones, llamadas al sistema o cambios de contexto)</em>:
+<ul>
+<li><strong>Contexto de registros</strong>.</li>
+<li><strong>Pila del núcleo</strong>.</li>
+<li><strong>Pila de capas de contexto (PCC)</strong> <em>(dentro del contexto a nivel del sistema)</em>.</li>
+</ul>
+</li>
+<li><strong>Parte estática</strong> <em>(no es necesario salvar su contenido)</em>: todos los restantes elementos del contexto (contexto a nivel de usuario y el resto del contexto a nivel del sistema).</li>
+</ul>
+<p>A una instancia salvada de la parte dinámica se le denomina <strong>capa de contexto</strong>, gestionada en una <strong>pila de capas de contexto (PCC)</strong> ubicada en el área U (cuya capa superior localiza el núcleo mediante información en la entrada de la tabla de procesos).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Operación sobre la PCC</th><th style="text-align:left;">Situaciones en las que ocurre</th></tr></thead><tbody><tr><td style="text-align:left;"><strong>Añadir una capa (salvar)</strong></td><td style="text-align:left;">1. Se produce una <strong>interrupción</strong>.<br/>2. El proceso realiza una <strong>llamada al sistema</strong>.<br/>3. Se produce un <strong>cambio de contexto</strong> (proceso saliente <code>A</code>).</td></tr><tr><td style="text-align:left;"><strong>Extraer una capa (restaurar)</strong></td><td style="text-align:left;">1. El núcleo vuelve de manipular una <strong>interrupción</strong>.<br/>2. El proceso vuelve a modo usuario tras completar una <strong>llamada al sistema</strong>.<br/>3. Se produce un <strong>cambio de contexto</strong> (proceso entrante <code>B</code>).</td></tr></tbody></table></div>
+<blockquote class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Límite de capas de contexto</p></div></div><div class="callout-content">
+<p>El número máximo de capas está acotado por los niveles de interrupción de la máquina. Por ejemplo, con <strong>6 niveles de interrupción</strong>, la PCC puede tener como máximo <strong>8 capas</strong>: 1 para mantener el nivel de usuario, 1 para las llamadas al sistema y 1 por cada nivel de interrupción (ya que una interrupción queda bloqueada mientras se atiende una de ese nivel o superior).</p>
+</div></blockquote>
+<h4 id="ejemplo-36-evolución-de-la-pcc-t0-a-t5">Ejemplo 3.6: Evolución de la PCC (<code>t0</code> a <code>t5</code>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#ejemplo-36-evolución-de-la-pcc-t0-a-t5" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ol>
+<li><strong><code>t0</code></strong>: Proceso <code>A</code> en modo usuario invoca llamada al sistema → añade <strong>Capa 0</strong> = <code>{RE_t0}</code> (la pila del núcleo <code>PN</code> está vacía en modo usuario).</li>
+<li><strong><code>t1</code></strong>: Durante la llamada al sistema llega interrupción del disco duro (<code>npii > npi</code>) → añade <strong>Capa 1</strong> = <code>{RE_t1, PN_t1}</code>.</li>
+<li><strong><code>t2</code></strong>: Durante la rutina del disco llega interrupción del reloj (<code>npii > npi</code>) → añade <strong>Capa 2</strong> = <code>{RE_t2, PN_t2}</code>.</li>
+<li><strong><code>t3</code></strong>: Termina rutina del reloj → extrae <strong>Capa 2</strong> y restaura <code>{RE_t2, PN_t2}</code> para seguir con la rutina del disco.</li>
+<li><strong><code>t4</code></strong>: Termina rutina del disco → extrae <strong>Capa 1</strong> y restaura <code>{RE_t1, PN_t1}</code> para seguir con la llamada al sistema.</li>
+<li><strong><code>t5</code></strong>: Termina llamada al sistema → extrae <strong>Capa 0</strong> y restaura <code>{RE_t0}</code> volviendo a modo usuario (con <code>PN</code> vacía).</li>
+</ol>
+<h3 id="363-salvar-y-restaurar-el-contexto">3.6.3 Salvar y restaurar el contexto<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#363-salvar-y-restaurar-el-contexto" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>Salvar el contexto</strong>: añadir una capa de contexto (parte dinámica: registros + pila del núcleo) a la PCC del proceso.</li>
+<li><strong>Restaurar el contexto</strong>: extraer la capa superior de la PCC e inicializar los registros y la pila del núcleo con dichos valores.</li>
+<li>Se implementan habitualmente por <strong>hardware o microcódigo</strong> por velocidad y son muy dependientes de la máquina.</li>
+<li><strong>Vuelta abortiva</strong>: en ciertas circunstancias el núcleo aborta su secuencia actual, restaura una capa salvada previamente en el área U y reinicia desde allí usando los algoritmos del núcleo <strong><code>setjmp()</code></strong> (salvar capa en el área U) y <strong><code>longjmp()</code></strong> (extraer dicha capa y restaurar registros y pila del núcleo). <em>(No confundir con las funciones homónimas de la librería C, aunque su utilidad sea similar).</em></li>
+</ul>
+<h3 id="364-cambio-de-contexto">3.6.4 Cambio de contexto<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#364-cambio-de-contexto" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Conjunto de tareas del núcleo para aplazar o finalizar la ejecución del proceso actual <code>A</code> y comenzar o continuar la de otro proceso <code>B</code>.</p>
+<p><strong>Cinco circunstancias que motivan un cambio de contexto:</strong></p>
+<ol>
+<li>La entrada de un proceso en el <strong>estado dormido</strong> (p. ej., esperando E/S de disco).</li>
+<li>La finalización de la ejecución de una llamada al sistema <strong><code>exit</code></strong>.</li>
+<li>La vuelta al modo usuario tras ejecutarse una <strong>llamada al sistema</strong> cuando existe otro proceso esperando con <strong>mayor prioridad de planificación</strong>.</li>
+<li>La vuelta al modo usuario tras atenderse una <strong>interrupción</strong> cuando existe otro proceso esperando con <strong>mayor prioridad de planificación</strong>.</li>
+<li>La <strong>finalización del tiempo de uso del procesador (cuanto)</strong> de un proceso ejecutándose en modo usuario.</li>
+</ol>
+<p><strong>Cuatro tareas principales del algoritmo de cambio de contexto:</strong></p>
+<ol>
+<li>Decidir si debe hacerse un cambio de contexto y si puede realizarse en el instante actual.</li>
+<li><strong>Salvar el contexto</strong> del proceso actual (<code>A</code>).</li>
+<li>Usar el <strong>algoritmo de planificación</strong> para elegir el próximo proceso (<code>B</code>).</li>
+<li><strong>Restaurar el contexto</strong> del proceso elegido (<code>B</code>).</li>
+</ol>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Requisito de consistencia</p></div></div><div class="callout-content">
+<p>Antes de realizar un cambio de contexto, el núcleo debe asegurar que todas sus estructuras de datos son <strong>consistentes</strong>: colas bien enlazadas, actualizaciones completadas, bloqueos adecuados puestos y ninguna estructura bloqueada innecesariamente.</p>
+</div></blockquote>
+<hr/>
+<h2 id="37-tratamiento-de-las-interrupciones">3.7 Tratamiento de las interrupciones<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#37-tratamiento-de-las-interrupciones" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Las interrupciones (hardware o software) se atienden en <strong>modo núcleo dentro del contexto del proceso actualmente en ejecución</strong>, aunque no tengan relación con él.</p>
+<ul>
+<li><code>npi</code>: nivel de prioridad de interrupción actual (en el registro de estado del procesador).</li>
+<li><code>npii</code>: nivel de prioridad de interrupción asociado a la interrupción entrante.</li>
+</ul>
+<p>Si <strong><code>npii > npi</code></strong>, el núcleo invoca al algoritmo <strong><code>inthand()</code></strong>, que realiza las siguientes acciones:</p>
+<ol>
+<li><strong>Salvar el contexto</strong> del proceso actual.</li>
+<li><strong>Elevar el nivel de prioridad de interrupción</strong>: <code>npi = npii</code>, bloqueando/enmascarando temporalmente interrupciones de nivel igual o inferior para preservar la integridad de las estructuras del núcleo. <em>(Las peticiones bloqueadas quedan almacenadas en un registro especial de peticiones de interrupción y se atenderán cuando <code>npi</code> disminuya suficientemente).</em></li>
+<li><strong>Obtener el vector de interrupción</strong>: en sistemas con interrupciones vectorizadas, el dispositivo aporta un número usado como índice en la <strong>tabla de vectores de interrupción</strong> para localizar el puntero al manejador o rutina de servicio.</li>
+<li><strong>Invocar al manipulador</strong> o rutina de servicio de la interrupción.</li>
+<li><strong>Restaurar el contexto</strong> del proceso (restaurando también el valor previo de <code>npi</code>).</li>
+</ol>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Pila e impacto en el proceso</p></div></div><div class="callout-content">
+<ul>
+<li>Algunas máquinas tienen una <strong>pila de interrupciones</strong> específica; si no, los manejadores usan la <strong>pila del núcleo</strong> del proceso actual.</li>
+<li>El tiempo empleado en atender la interrupción se <strong>carga al cuanto del proceso</strong> en cuyo contexto se atiende.</li>
+<li>El contexto del proceso <strong>no está protegido explícitamente</strong> frente a manipuladores de interrupciones mal escritos, que podrían corromper su espacio de direcciones.</li>
+</ul>
+</div></blockquote>
+<hr/>
+<h2 id="38-interfaz-de-las-llamadas-al-sistema">3.8 Interfaz de las llamadas al sistema<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#38-interfaz-de-las-llamadas-al-sistema" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Las llamadas al sistema son el mecanismo mediante el cual los procesos de usuario solicitan servicios del núcleo. El proceso invoca una función de la <strong>librería C</strong> (enlazada por defecto), la cual ejecuta una instrucción <strong><code>trap</code></strong> (p. ej., <code>int 80h</code> o <code>syscall</code> en x86) que conmuta el procesador a <strong>modo núcleo</strong> y transfiere el control al algoritmo <strong><code>syscall()</code></strong>.</p>
+<h3 id="pasos-de-la-interfaz-algoritmo-syscall-y-librería-c">Pasos de la interfaz (algoritmo <code>syscall()</code> y librería C)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#pasos-de-la-interfaz-algoritmo-syscall-y-librería-c" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>Llamada en modo usuario</strong>: el código del programa apila los parámetros en la pila de usuario y llama a la función de librería C correspondiente.</li>
+<li><strong>Identificador numérico y <code>trap</code></strong>: la función de librería coloca en un registro (p. ej. registro 0) el <strong>identificador numérico único</strong> de la llamada al sistema (distintas funciones como <code>execl</code> y <code>execle</code> pueden compartir el mismo identificador de <code>exec</code>) y ejecuta <code>trap</code>.</li>
+<li><strong>En modo núcleo — <code>syscall()</code></strong>:
+<ul>
+<li>Busca el identificador en la <strong>tabla de llamadas al sistema</strong> para obtener la dirección de la rutina del núcleo y el número de parámetros.</li>
+<li>Copia los parámetros desde la pila de usuario a la <strong>pila del núcleo</strong> (capa superior de la PCC, ubicada en el área U).</li>
+<li>Salva el contexto en el área U mediante <strong><code>setjmp()</code></strong> (en previsión de vuelta abortiva).</li>
+<li>Invoca a la <strong>rutina del núcleo</strong> de la llamada al sistema.</li>
+<li>Al terminar la rutina, comprueba el <strong>indicador de errores</strong> del área U:
+<ul>
+<li><strong>Si hubo error</strong>: guarda el código numérico del error en el <strong>registro 0</strong> salvado en la capa superior de la PCC y <strong>activa el bit de acarreo</strong> del registro de estado salvado en dicha capa.</li>
+<li><strong>Si no hubo error</strong>: guarda el resultado en los <strong>registros 0 y 1</strong> salvados en la capa superior de la PCC y <strong>desactiva el bit de acarreo</strong>.</li>
+</ul>
+</li>
+<li>Concluye el tratamiento del <code>trap</code>, restaura el contexto y vuelve a <strong>modo usuario</strong>.</li>
+</ul>
+</li>
+<li><strong>Retorno a la función de librería C</strong>:
+<ul>
+<li>Comprueba el <strong>bit de acarreo</strong> del registro de estado del procesador:
+<ul>
+<li><strong>Bit de acarreo = 0 (éxito)</strong>: retorna directamente al código del proceso con el valor de los registros 0 y 1.</li>
+<li><strong>Bit de acarreo = 1 (error)</strong>: salta a la <strong>función de notificación de errores</strong>, que copia el contenido del registro 0 a la variable global <strong><code>errno</code></strong>, coloca <strong><code>-1</code></strong> en el registro 0 y retorna ese <code>-1</code> al código del proceso.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TB\n    U1[\&quot;Modo usuario: código del proceso&lt;br/>apila parámetros y llama a función librería C\&quot;]\n    U2[\&quot;Función de librería C&lt;br/>Carga ID de llamada en R0 y ejecuta TRAP\&quot;]\n    K1[\&quot;Modo núcleo: tratamiento del TRAP -> syscall()\&quot;]\n    K2[\&quot;Consulta tabla de llamadas al sistema&lt;br/>Copia parámetros a pila del núcleo\&quot;]\n    K3[\&quot;Salva contexto con setjmp() en área U&lt;br/>Ejecuta rutina de la llamada al sistema\&quot;]\n    K4{\&quot;¿Indicador de error&lt;br/>en área U activado?\&quot;}\n    K5[\&quot;Guarda código de error en R0 salvado&lt;br/>Activa bit de acarreo\&quot;]\n    K6[\&quot;Guarda resultado en R0 y R1 salvados&lt;br/>Desactiva bit de acarreo\&quot;]\n    K7[\&quot;Restaura contexto y vuelve a modo usuario\&quot;]\n    U3{\&quot;Función de librería C:&lt;br/>¿Bit de acarreo = 1?\&quot;}\n    U4[\&quot;Función notificación errores:&lt;br/>errno = R0; R0 = -1\&quot;]\n    U5[\&quot;Retorna al proceso valor -1\&quot;]\n    U6[\&quot;Retorna al proceso registros R0 y R1\&quot;]\n\n    U1 --> U2 --> K1 --> K2 --> K3 --> K4\n    K4 -- \&quot;Sí\&quot; --> K5 --> K7\n    K4 -- \&quot;No\&quot; --> K6 --> K7\n    K7 --> U3\n    U3 -- \&quot;Sí\&quot; --> U4 --> U5\n    U3 -- \&quot;No\&quot; --> U6&quot;">flowchart TB
+    U1[&quot;Modo usuario: código del proceso&lt;br/>apila parámetros y llama a función librería C&quot;]
+    U2[&quot;Función de librería C&lt;br/>Carga ID de llamada en R0 y ejecuta TRAP&quot;]
+    K1[&quot;Modo núcleo: tratamiento del TRAP -> syscall()&quot;]
+    K2[&quot;Consulta tabla de llamadas al sistema&lt;br/>Copia parámetros a pila del núcleo&quot;]
+    K3[&quot;Salva contexto con setjmp() en área U&lt;br/>Ejecuta rutina de la llamada al sistema&quot;]
+    K4{&quot;¿Indicador de error&lt;br/>en área U activado?&quot;}
+    K5[&quot;Guarda código de error en R0 salvado&lt;br/>Activa bit de acarreo&quot;]
+    K6[&quot;Guarda resultado en R0 y R1 salvados&lt;br/>Desactiva bit de acarreo&quot;]
+    K7[&quot;Restaura contexto y vuelve a modo usuario&quot;]
+    U3{&quot;Función de librería C:&lt;br/>¿Bit de acarreo = 1?&quot;}
+    U4[&quot;Función notificación errores:&lt;br/>errno = R0; R0 = -1&quot;]
+    U5[&quot;Retorna al proceso valor -1&quot;]
+    U6[&quot;Retorna al proceso registros R0 y R1&quot;]
+
+    U1 --> U2 --> K1 --> K2 --> K3 --> K4
+    K4 -- &quot;Sí&quot; --> K5 --> K7
+    K4 -- &quot;No&quot; --> K6 --> K7
+    K7 --> U3
+    U3 -- &quot;Sí&quot; --> U4 --> U5
+    U3 -- &quot;No&quot; --> U6
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<h3 id="tratamiento-de-errores-desde-c-errno">Tratamiento de errores desde C (<code>errno</code>)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#tratamiento-de-errores-desde-c-errno" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Los posibles valores de <code>errno</code> y sus constantes simbólicas (como <code>EINTR</code>, llamada interrumpida por señal) se definen en <code>&lt;errno.h></code>. En <code>&lt;stdio.h></code> existen <code>sys_errlist</code> (tabla de cadenas descriptoras) y <code>sys_nerr</code> (número de cadenas). Formas de mostrar el mensaje de error:</p>
+<ol>
+<li><code>sys_errlist[errno]</code> <em>(en desuso)</em>.</li>
+<li><code>char *strerror(errno)</code> (en <code>&lt;string.h></code>), imprimiéndolo después con <code>printf</code>.</li>
+<li><code>perror(cadena);</code> muestra <code>cadena: &lt;mensaje asociado a errno></code>.</li>
+</ol>
+<hr/>
+<h2 id="39-estados-de-un-proceso">3.9 Estados de un proceso<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#39-estados-de-un-proceso" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="391-estados-y-transiciones-en-svr2--svr3">3.9.1 Estados y transiciones en SVR2 / SVR3<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#391-estados-y-transiciones-en-svr2--svr3" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>En el apartado 3.9.1 y el resumen 3.10 se enumeran <strong>ocho estados</strong> <em>(aunque el enunciado introductorio de 3.9.1 habla de nueve por errata del texto, la lista oficial contiene exactamente los ocho estados siguientes)</em>:</p>
+<ol>
+<li><strong>Ejecutándose en modo usuario</strong>.</li>
+<li><strong>Ejecutándose en modo núcleo (o supervisor)</strong>.</li>
+<li><strong>Preparado en memoria principal</strong> para ser ejecutado.</li>
+<li><strong>Dormido (o bloqueado) en memoria principal</strong>.</li>
+<li><strong>Preparado en memoria secundaria</strong> para ser ejecutado.</li>
+<li><strong>Dormido (o bloqueado) en memoria secundaria</strong>.</li>
+<li><strong>Creado</strong>: estado inicial de transición tras <code>fork()</code> (para todos los procesos excepto <code>pid = 0</code>). No está ni preparado ni dormido.</li>
+<li><strong>Zombi</strong>: estado final al que se llega mediante la llamada al sistema <code>exit</code> (explícita o implícita).</li>
+</ol>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;stateDiagram-v2\n    [*] --> Creado : fork()\n\n    Creado --> PreparadoMP : \&quot;Suficiente memoria principal\&quot;\n    Creado --> PreparadoMS : \&quot;Insuficiente memoria principal\&quot;\n\n    PreparadoMP --> EjecNucleo : \&quot;Planificador selecciona proceso\&quot;\n    EjecNucleo --> PreparadoMP : \&quot;Expropiación / fin de cuanto tras interrupción o llamada\&quot;\n\n    EjecNucleo --> EjecUsuario : \&quot;Retorno a modo usuario (fork, syscall, interrupción)\&quot;\n    EjecUsuario --> EjecNucleo : \&quot;Llamada al sistema o interrupción\&quot;\n\n    EjecNucleo --> DormidoMP : \&quot;sleep() (espera recurso, E/S o fallo de página)\&quot;\n    DormidoMP --> PreparadoMP : \&quot;wakeup() (evento o señal)\&quot;\n\n    PreparadoMP --> PreparadoMS : \&quot;Intercambiador saca a MS\&quot;\n    PreparadoMS --> PreparadoMP : \&quot;Intercambiador carga a MP\&quot;\n\n    DormidoMP --> DormidoMS : \&quot;Intercambiador saca a MS\&quot;\n    DormidoMS --> PreparadoMS : \&quot;wakeup() (evento o señal)\&quot;\n\n    EjecNucleo --> Zombi : \&quot;exit()\&quot;\n    Zombi --> [*]&quot;">stateDiagram-v2
+    [*] --> Creado : fork()
+
+    Creado --> PreparadoMP : &quot;Suficiente memoria principal&quot;
+    Creado --> PreparadoMS : &quot;Insuficiente memoria principal&quot;
+
+    PreparadoMP --> EjecNucleo : &quot;Planificador selecciona proceso&quot;
+    EjecNucleo --> PreparadoMP : &quot;Expropiación / fin de cuanto tras interrupción o llamada&quot;
+
+    EjecNucleo --> EjecUsuario : &quot;Retorno a modo usuario (fork, syscall, interrupción)&quot;
+    EjecUsuario --> EjecNucleo : &quot;Llamada al sistema o interrupción&quot;
+
+    EjecNucleo --> DormidoMP : &quot;sleep() (espera recurso, E/S o fallo de página)&quot;
+    DormidoMP --> PreparadoMP : &quot;wakeup() (evento o señal)&quot;
+
+    PreparadoMP --> PreparadoMS : &quot;Intercambiador saca a MS&quot;
+    PreparadoMS --> PreparadoMP : &quot;Intercambiador carga a MP&quot;
+
+    DormidoMP --> DormidoMS : &quot;Intercambiador saca a MS&quot;
+    DormidoMS --> PreparadoMS : &quot;wakeup() (evento o señal)&quot;
+
+    EjecNucleo --> Zombi : &quot;exit()&quot;
+    Zombi --> [*]
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<blockquote class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Control del proceso sobre las transiciones</p></div></div><div class="callout-content">
+<p>Un proceso tiene control limitado: puede crear otro proceso (<code>fork</code>), invocar una llamada al sistema para pasar a modo núcleo (sin controlar cuándo volverá) y llamar explícitamente a <code>exit</code> (aunque eventos externos también pueden terminarlo). El resto de transiciones siguen reglas rígidas codificadas en el núcleo.</p>
+</div></blockquote>
+<h3 id="392-estados-adicionales-bsd4-y-svr4">3.9.2 Estados adicionales (BSD4 y SVR4)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#392-estados-adicionales-bsd4-y-svr4" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>No soportados en SVR2 ni SVR3, pero sí en <strong>BSD4</strong> y <strong>SVR4</strong>:</p>
+<ul>
+<li><strong>Parado o suspendido</strong> (en memoria principal o secundaria): detenido por una señal de parada (<code>SIGSTOP</code>, <code>SIGTSTP</code>, <code>SIGTTIN</code>, <code>SIGTTOU</code>) y reanudable con <code>SIGCONT</code>.</li>
+<li><strong>Dormido y parado</strong> (en memoria principal o secundaria).</li>
+</ul>
+<h3 id="393-el-estado-dormido">3.9.3 El estado dormido<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#393-el-estado-dormido" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Un proceso <strong>siempre entra en el estado dormido en memoria principal desde el estado ejecución en modo supervisor (núcleo)</strong>, principalmente por dos causas:</p>
+<ol>
+<li>Durante una llamada al sistema el núcleo necesita un <strong>recurso ocupado</strong> o debe esperar a que termine una <strong>transferencia de E/S</strong>.</li>
+<li>Se produce un <strong>fallo de página</strong> al acceder a una dirección virtual no cargada en memoria principal.</li>
+</ol>
+<h4 id="canales-o-direcciones-de-dormir-y-anomalías">Canales o direcciones de dormir y anomalías<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#canales-o-direcciones-de-dormir-y-anomalías" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>El núcleo agrupa los eventos por <strong>canales o direcciones de dormir</strong> (una dirección virtual del núcleo asociada a un recurso). El proceso se inserta en la <strong>lista de procesos dormidos</strong> y se guarda la dirección de dormir en su entrada de la tabla de procesos. Cuando ocurre el evento, el núcleo despierta a <strong>todos</strong> los procesos esperando en ese canal.</p>
+<blockquote class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner"><p>Las dos anomalías del estado dormido</p></div></div><div class="callout-content">
+<ol>
+<li><strong>Despertar a todos los procesos de un canal</strong>: cuando se libera un recurso, pasan a preparado todos los procesos que esperaban en ese canal, pero solo uno será planificado y usará el recurso; los demás volverán a dormir tras una visita inútil al modo supervisor (cambios de contexto innecesarios). Sería más eficiente despertar solo al de mayor prioridad.</li>
+<li><strong>Varios eventos compartiendo un mismo canal</strong>: p. ej., <em>finalización de E/S</em> y <em>desbloqueo de buffer</em> usan la misma dirección del buffer (Ejemplo 3.11). Al terminar la E/S se despierta tanto al proceso que hizo la E/S como a los que esperaban el desbloqueo del buffer, que tendrán que volver a dormir si el buffer sigue bloqueado.</li>
+</ol>
+</div></blockquote>
+<h4 id="dormido-interrumpible-vs-no-interrumpible-por-señales">Dormido interrumpible vs no interrumpible por señales<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#dormido-interrumpible-vs-no-interrumpible-por-señales" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>Dormido no interrumpible por señales</strong>: el proceso no puede ser despertado por una señal (salvo matices de señales no ignorables). Se usa cuando se espera un evento que <strong>no tardará mucho</strong> (fin de E/S en disco, liberación de un nodo-i o un buffer).</li>
+<li><strong>Dormido interrumpible por señales</strong>: el proceso sí puede ser despertado al llegar una señal. Se usa para eventos que <strong>pueden tardar</strong> (p. ej., entrada por teclado en un terminal).</li>
+</ul>
+<p>El núcleo decide el tipo según la <strong>prioridad para dormir</strong> comparada con una <strong>prioridad umbral</strong> (<code>PZERO = 25</code> en BSD4.3). En BSD4.3 las prioridades más altas corresponden a <strong>valores numéricos más bajos</strong>:</p>
+<ul>
+<li>Prioridad para dormir <strong>mayor que el umbral</strong> (valor numérico <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">25</span></span></span></span>) → <strong>no interrumpible</strong>.</li>
+<li>Prioridad para dormir <strong>menor que el umbral</strong> (valor numérico <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">25</span></span></span></span>) → <strong>interrumpible</strong>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">Prioridad (BSD4.3)</th><th style="text-align:center;">Valor</th><th style="text-align:left;">Descripción / Evento</th><th style="text-align:left;">Tipo respecto a <code>PZERO</code></th></tr></thead><tbody><tr><td style="text-align:left;"><code>PSWP</code></td><td style="text-align:center;">0</td><td style="text-align:left;">Prioridad en la que duerme el proceso intercambiador</td><td style="text-align:left;">No interrumpible</td></tr><tr><td style="text-align:left;"><code>PSWP + 1</code></td><td style="text-align:center;">1</td><td style="text-align:left;">Prioridad en la que duerme el ladrón de páginas</td><td style="text-align:left;">No interrumpible</td></tr><tr><td style="text-align:left;"><code>PSWP + 1/2/4</code></td><td style="text-align:center;">1/2/4</td><td style="text-align:left;">Otras actividades de administración de memoria</td><td style="text-align:left;">No interrumpible</td></tr><tr><td style="text-align:left;"><code>PINOD</code></td><td style="text-align:center;">10</td><td style="text-align:left;">Desbloqueo de un nodo-i</td><td style="text-align:left;">No interrumpible</td></tr><tr><td style="text-align:left;"><code>PRIBIO</code></td><td style="text-align:center;">20</td><td style="text-align:left;">Finalización de una operación de E/S en disco</td><td style="text-align:left;">No interrumpible</td></tr><tr><td style="text-align:left;"><code>PRIBIO + 1</code></td><td style="text-align:center;">21</td><td style="text-align:left;">Desbloqueo del buffer</td><td style="text-align:left;">No interrumpible</td></tr><tr><td style="text-align:left;"><strong><code>PZERO</code></strong></td><td style="text-align:center;"><strong>25</strong></td><td style="text-align:left;"><strong>Prioridad umbral</strong></td><td style="text-align:left;"><strong>Umbral</strong></td></tr><tr><td style="text-align:left;"><code>TTIPRI</code></td><td style="text-align:center;">28</td><td style="text-align:left;">Entrada en un terminal</td><td style="text-align:left;">Interrumpible</td></tr><tr><td style="text-align:left;"><code>TTOPRI</code></td><td style="text-align:center;">29</td><td style="text-align:left;">Salida en un terminal</td><td style="text-align:left;">Interrumpible</td></tr><tr><td style="text-align:left;"><code>PWAIT</code></td><td style="text-align:center;">30</td><td style="text-align:left;">Terminación de un proceso hijo</td><td style="text-align:left;">Interrumpible</td></tr><tr><td style="text-align:left;"><code>PLOCK</code></td><td style="text-align:center;">35</td><td style="text-align:left;">Bloqueo de un recurso</td><td style="text-align:left;">Interrumpible</td></tr><tr><td style="text-align:left;"><code>PSLEP</code></td><td style="text-align:center;">40</td><td style="text-align:left;">Recepción de una señal</td><td style="text-align:left;">Interrumpible</td></tr></tbody></table></div>
+<hr/>
+<h2 id="310-resumen-del-tema-y-puntos-clave-de-examen">3.10 Resumen del tema y puntos clave de examen<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#310-resumen-del-tema-y-puntos-clave-de-examen" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li>Un <strong>archivo ejecutable</strong> contiene cabecera primaria (número mágico, nº secciones, dirección virtual de inicio), cabeceras de secciones, secciones (texto, datos inicializados, <code>bss</code>) y otras informaciones (tabla de símbolos). El espacio virtual de usuario tiene al menos <strong>código, datos y pila</strong> (más memoria compartida opcional), manipuladas por <code>allocreg()</code>, <code>attachreg()</code>, <code>growreg()</code>, <code>loadreg()</code>, <code>detachreg()</code>, <code>freereg()</code> y <code>dupreg()</code>.</li>
+<li>Identificadores: <code>pid</code> (<code>0</code> = swapper, <code>1</code> = inicial), <code>uid</code>/<code>euid</code>, <code>gid</code>/<code>egid</code>, bits <code>S_ISUID</code>/<code>S_ISGID</code> y reglas de <code>setuid</code>/<code>seteuid</code>.</li>
+<li>Estructuras: <strong>locales en espacio del proceso</strong> (pila del núcleo, área U), <strong>locales en espacio del núcleo</strong> (tabla de regiones por proceso) y <strong>globales en espacio del núcleo</strong> (tabla de procesos, tabla de regiones).</li>
+<li><strong>Contexto</strong>: nivel usuario + registros + nivel sistema. <strong>Parte dinámica</strong> = registros + pila del núcleo + pila de capas de contexto (PCC); <strong>parte estática</strong> = el resto. Salvar/restaurar contexto y las 5 causas de <strong>cambio de contexto</strong>.</li>
+<li><strong>Interrupciones</strong> (<code>inthand()</code>, <code>npii > npi</code>) y <strong>llamadas al sistema</strong> (<code>trap</code> → <code>syscall()</code> → bit de acarreo → <code>errno</code> / <code>-1</code>).</li>
+<li><strong>8 estados en SVR2/SVR3</strong> (más estados parados en BSD4/SVR4) y particularidades del <strong>estado dormido</strong> (canales, dos anomalías, interrumpible vs no interrumpible respecto a <code>PZERO</code>).</li>
+</ol>
+<hr/>
+<h2 id="311-autoevaluación-y-respuestas-oficiales-apéndice-a">3.11 Autoevaluación y respuestas oficiales (Apéndice A)<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#311-autoevaluación-y-respuestas-oficiales-apéndice-a" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>3A) ¿Qué es un proceso?</strong></p>
+<blockquote>
+<p>Un proceso es una instancia de un programa en ejecución.</p>
+</blockquote>
+<p><strong>3B) ¿Cuál es la información que contiene la cabecera primaria?</strong></p>
+<blockquote>
+<ul>
+<li>El <strong>número mágico</strong>. Es un entero pequeño que permite al núcleo identificar el tipo de archivo ejecutable.</li>
+<li>El <strong>número de secciones</strong> que hay en el archivo.</li>
+<li>La <strong>dirección virtual de inicio</strong>, imprescindible para comenzar con la ejecución del proceso.</li>
+</ul>
+</blockquote>
+<p><strong>3C) ¿Cuál es la información que contiene las cabeceras de las secciones?</strong></p>
+<blockquote>
+<p>Las cabeceras de las secciones describen cada una de las secciones del archivo. Entre otras informaciones contienen el tipo y el tamaño de la sección, además de la dirección virtual que se le debe asignar a la región cuando el proceso se ejecute en el sistema.</p>
+</blockquote>
+<p><strong>3D) ¿Qué contienen las secciones?</strong></p>
+<blockquote>
+<p>Contienen los “datos”, que son cargados inicialmente en el espacio de direcciones del proceso, típicamente, el código (también denominado texto), los datos inicializados (variables estáticas y externas del programa conocidas en el momento de la compilación) y los datos no inicializados (también denominado <code>bss</code>).</p>
+</blockquote>
+<p><strong>3E) ¿Qué regiones principales se pueden distinguir en un proceso?</strong></p>
+<blockquote>
+<p>El espacio de direcciones de memoria virtual de un proceso consiste al menos en tres regiones: la región de código (o texto), la región de datos y la región de pila.</p>
+</blockquote>
+<p><strong>3F) Enumera las principales operaciones con regiones implementadas por el núcleo.</strong></p>
+<blockquote>
+<p>Bloquear y desbloquear una región, asignar una región, ligar una región al espacio de direcciones virtuales de un proceso, cambiar el tamaño de una región, cargar una región con el contenido de un fichero, desligar una región del espacio de direcciones de un proceso, liberar una región y duplicar una región.</p>
+</blockquote>
+<p><strong>3G) Describe en qué consiste Ligar una región al espacio de direcciones virtuales de un proceso.</strong></p>
+<blockquote>
+<p>Consiste en asociar a una región (que previamente ha tenido que ser asignada) una entrada de la tabla de regiones por proceso. El núcleo implementa esta operación con el algoritmo <code>attachreg()</code>. Las llamadas al sistema que usan esta operación son: <code>fork</code>, <code>exec</code> y <code>shmat</code>.</p>
+</blockquote>
+<p><strong>3H) Describe cómo se cambia el tamaño de una región.</strong></p>
+<blockquote>
+<p>Las únicas regiones cuyo tamaño pueden ser modificados son las regiones de datos y de pila. Las regiones de código y las regiones de memoria compartida no pueden crecer después de ser inicializadas. El núcleo implementa esta operación con el algoritmo <code>growreg()</code>. Existen dos llamadas al sistema <code>brk</code> y <code>sbrk</code> que usan esta operación, ambas trabajan con la región de datos. Además el núcleo también utiliza esta operación para implementar el crecimiento de la pila de usuario.</p>
+</blockquote>
+<p><strong>3I) ¿Qué llamada al sistema devuelve el identificador del proceso que realiza esta llamada?</strong></p>
+<blockquote>
+<p>La llamada al sistema <code>getpid</code> devuelve el <code>pid</code> del proceso que realiza esta llamada.</p>
+</blockquote>
+<p><strong>3J) Describe los identificadores de usuario y de grupo.</strong></p>
+<blockquote>
+<p>El <code>uid</code> identifica al usuario que es responsable de la ejecución del proceso y el <code>gid</code> identifica al grupo al cual pertenece dicho usuario. El <code>euid</code> se utiliza, principalmente, para determinar el propietario de los ficheros recién creados, para permitir el acceso a los ficheros de otros usuarios y para comprobar los permisos para enviar señales a otros procesos. El uso del <code>egid</code> es similar al del <code>euid</code> pero desde el punto de vista del grupo.</p>
+</blockquote>
+<p><strong>3K) Señala las principales estructuras de datos del núcleo, y describe sus diferencias.</strong></p>
+<blockquote>
+<p>Algunas estructuras como la <strong>pila del núcleo</strong>, el <strong>área U</strong> y la <strong>tabla de regiones por proceso</strong> son <strong>locales</strong> a cada proceso (cada proceso tiene su propia estructura privada). Otras, como la <strong>tabla de procesos</strong> y la <strong>tabla de regiones</strong>, son <strong>globales</strong> para todos los procesos (solo existe una estructura en el núcleo).<br/>
+Por otra parte, la pila del núcleo y el área U se implementan en el <strong>espacio de direcciones virtuales de cada proceso</strong>, mientras que la tabla de procesos, la tabla de regiones por proceso y la tabla de regiones se implementan en el <strong>espacio de direcciones virtuales del núcleo</strong>. Todas tienen en común que son propiedad del núcleo y solo pueden accederse en modo núcleo.</p>
+</blockquote>
+<p><strong>3L) Describe pila de usuario y pila de núcleo.</strong></p>
+<blockquote>
+<p>La existencia en UNIX de dos modos distintos de ejecución, modo usuario y modo núcleo, hace necesaria una pila independiente para cada modo y para cada proceso: la pila de usuario y la pila del núcleo. La pila de usuario contiene los marcos de pila de las funciones que se ejecutan en modo usuario. De forma análoga, la pila del núcleo contiene los marcos de pila de las funciones que se ejecutan en modo núcleo. Ambas pilas crecen de forma autónoma; de hecho, la pila del núcleo está vacía cuando el proceso se ejecuta en modo usuario.</p>
+</blockquote>
+<p><strong>3M) Describe qué es la tabla de procesos.</strong></p>
+<blockquote>
+<p>La tabla de procesos es una estructura global del núcleo donde se almacena información de control relevante sobre cada proceso existente en el sistema. Cada entrada de la tabla de procesos contiene distintos campos con información sobre un determinado proceso.</p>
+</blockquote>
+<p><strong>3N) Describe qué es el área U.</strong></p>
+<blockquote>
+<p>El área de usuario o área U es una estructura local asociada a cada proceso que contiene información de control relevante sobre él mismo que el núcleo necesita consultar únicamente cuando ejecuta dicho proceso.</p>
+</blockquote>
+<p><strong>3O) Describe la tabla de regiones por proceso.</strong></p>
+<blockquote>
+<p>Es una estructura local a cada proceso que contiene una entrada por cada región (código, datos y pila de usuario; y cada región de memoria compartida si existen). Cada entrada apunta a una entrada en la tabla de regiones y contiene la dirección virtual de comienzo de la región. Este nivel extra de direccionamiento permite que procesos independientes puedan compartir regiones. Además cada entrada contiene el tipo de acceso permitido al proceso sobre dicha región: solo lectura, lectura y escritura, o lectura y ejecución.</p>
+</blockquote>
+<p><strong>3P) Describe la tabla de regiones, y la información que contiene.</strong></p>
+<blockquote>
+<p>Es una estructura global del núcleo que contiene una entrada por cada región asignada por el núcleo. Cada entrada contiene la información necesaria para describir una región:</p>
+<ul>
+<li>Un puntero al nodo-i del fichero cuyo contenido fue cargado dentro de la región.</li>
+<li>El tipo de región (código, datos, pila de usuario o memoria compartida).</li>
+<li>El tamaño de la región.</li>
+<li>La localización de la región en memoria principal, típicamente un puntero a una tabla de páginas.</li>
+<li>El estado de la región: combinación de bloqueada, bajo demanda, en proceso de ser cargada en memoria y válida (cargada en memoria).</li>
+<li>El contador de referencias, que indica el número de procesos que están referenciando a una región.<br/>
+Sus entradas se organizan en dos listas: una lista enlazada de regiones libres y una lista enlazada de regiones activas (simultáneamente una entrada solo puede pertenecer a una de las dos listas).</li>
+</ul>
+</blockquote>
+<p><strong>3Q) ¿Qué forma el contexto a nivel de usuario?</strong></p>
+<blockquote>
+<p>Está formado por su código, datos, pila de usuario y memoria compartida que ocupan el espacio de direcciones virtuales del proceso.</p>
+</blockquote>
+<p><strong>3R) ¿Qué contenido tiene el contexto a nivel de registros?</strong></p>
+<blockquote>
+<p>Está formado por el contenido de los siguientes registros de la máquina:</p>
+<ul>
+<li>El <strong>contador del programa</strong>: dirección virtual (del espacio del núcleo o del usuario) de la siguiente instrucción a ejecutar.</li>
+<li>El <strong>registro de estado del procesador</strong>: estado del hardware respecto al proceso en ejecución (modo de ejecución, nivel de prioridad de interrupción <code>npi</code>, indicador de rebose, indicador de arrastre, etc.).</li>
+<li>El <strong>puntero de la pila</strong>: dirección virtual de la próxima entrada libre o última utilizada en la pila de usuario (modo usuario) o en la pila del núcleo (modo núcleo), y la máquina indica la dirección de crecimiento de la pila.</li>
+<li>Los <strong>registros de propósito general</strong>: contienen datos generados por el proceso durante su ejecución.</li>
+</ul>
+</blockquote>
+<p><strong>3S) ¿Qué contenido tiene el contexto a nivel de sistema?</strong></p>
+<blockquote>
+<p>Está formado por: la entrada de la tabla de procesos asociada al proceso, su área U, su pila del núcleo, su tabla de regiones por proceso, las entradas de la tabla de regiones apuntadas por las entradas de su tabla de regiones por proceso y las tablas de páginas asociadas a dichas entradas de la tabla de regiones <em>(además de la pila de capas de contexto como parte dinámica)</em>.</p>
+</blockquote>
+<p><strong>3T) ¿En qué casos el núcleo añade una capa de contexto en la pila de capas de contexto de un proceso?</strong></p>
+<blockquote>
+<ul>
+<li>Cuando se produce una interrupción.</li>
+<li>Cuando el proceso realiza una llamada al sistema.</li>
+<li>Cuando se produce un cambio de contexto.</li>
+</ul>
+</blockquote>
+<p><strong>3U) ¿En qué casos el núcleo extrae una capa de contexto en la pila de capas de contexto de un proceso?</strong></p>
+<blockquote>
+<ul>
+<li>El núcleo vuelve de manipular una interrupción.</li>
+<li>El proceso vuelve al modo usuario después de que el núcleo completa la ejecución de una llamada al sistema.</li>
+<li>Se produce un cambio de contexto.</li>
+</ul>
+</blockquote>
+<p><strong>3V) ¿Cuáles son las principales circunstancias que provocan la realización de un cambio de contexto?</strong></p>
+<blockquote>
+<ul>
+<li>La entrada de un proceso en el estado dormido.</li>
+<li>La finalización de la ejecución de una llamada al sistema <code>exit</code>.</li>
+<li>La vuelta al modo usuario tras ejecutarse una llamada al sistema y la existencia de un proceso esperando para ser ejecutado con mayor prioridad de planificación que el actual.</li>
+<li>La vuelta al modo usuario tras atenderse una interrupción y la existencia de un proceso esperando para ser ejecutado con mayor prioridad de planificación que el actual.</li>
+<li>La finalización del tiempo de uso del procesador de un proceso ejecutándose en modo usuario.</li>
+</ul>
+</blockquote>
+<p><strong>3W) ¿Qué acciones realiza el algoritmo <code>inthand()</code>?</strong></p>
+<blockquote>
+<p>Salvar el contexto del proceso actual, elevar el nivel de prioridad de interrupción, obtener el vector de interrupción, invocar al manipulador y restaurar el contexto del proceso.</p>
+</blockquote>
+<p><strong>3X) ¿Cuáles son las principales causas que provocan que un proceso pase al estado dormido?</strong></p>
+<blockquote>
+<p>Un proceso siempre pasa al estado dormido en memoria principal desde el estado ejecución en modo supervisor, principalmente cuando:</p>
+<ul>
+<li>Durante la ejecución de una llamada al sistema el núcleo requiere usar un recurso que se encuentra ocupado, o debe esperar a que termine una transferencia de E/S.</li>
+<li>Se produce un fallo de página como resultado de acceder a una dirección virtual que no está cargada en memoria principal.</li>
+</ul>
+</blockquote></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>Vista Gráfica</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-5" aria-expanded="true"><h3>Tabla de Contenidos</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#tema-3-estructuras-de-datos-de-control-de-procesos-en-unix" data-for="tema-3-estructuras-de-datos-de-control-de-procesos-en-unix">Tema 3. Estructuras de datos de control de procesos en UNIX</a></li><li class="depth-1"><a href="#31-objetivos-docentes" data-for="31-objetivos-docentes">3.1 Objetivos docentes</a></li><li class="depth-1"><a href="#32-introducción" data-for="32-introducción">3.2 Introducción</a></li><li class="depth-1"><a href="#33-espacio-de-direcciones-de-memoria-virtual-asociado-a-un-proceso" data-for="33-espacio-de-direcciones-de-memoria-virtual-asociado-a-un-proceso">3.3 Espacio de direcciones de memoria virtual asociado a un proceso</a></li><li class="depth-2"><a href="#331-formato-lógico-de-un-archivo-ejecutable" data-for="331-formato-lógico-de-un-archivo-ejecutable">3.3.1 Formato lógico de un archivo ejecutable</a></li><li class="depth-2"><a href="#332-regiones-de-un-proceso" data-for="332-regiones-de-un-proceso">3.3.2 Regiones de un proceso</a></li><li class="depth-2"><a href="#333-operaciones-con-regiones-implementadas-por-el-núcleo" data-for="333-operaciones-con-regiones-implementadas-por-el-núcleo">3.3.3 Operaciones con regiones implementadas por el núcleo</a></li><li class="depth-1"><a href="#34-identificadores-numéricos-asociados-a-un-proceso" data-for="34-identificadores-numéricos-asociados-a-un-proceso">3.4 Identificadores numéricos asociados a un proceso</a></li><li class="depth-2"><a href="#341-identificador-del-proceso-pid" data-for="341-identificador-del-proceso-pid">3.4.1 Identificador del proceso (pid)</a></li><li class="depth-2"><a href="#342-identificadores-de-usuario-y-de-grupo" data-for="342-identificadores-de-usuario-y-de-grupo">3.4.2 Identificadores de usuario y de grupo</a></li><li class="depth-1"><a href="#35-estructuras-de-datos-del-núcleo-asociadas-a-los-procesos" data-for="35-estructuras-de-datos-del-núcleo-asociadas-a-los-procesos">3.5 Estructuras de datos del núcleo asociadas a los procesos</a></li><li class="depth-2"><a href="#351-pila-del-núcleo" data-for="351-pila-del-núcleo">3.5.1 Pila del núcleo</a></li><li class="depth-2"><a href="#352-tabla-de-procesos" data-for="352-tabla-de-procesos">3.5.2 Tabla de procesos</a></li><li class="depth-2"><a href="#353-área-u" data-for="353-área-u">3.5.3 Área U</a></li><li class="depth-2"><a href="#354-tabla-de-regiones-por-proceso" data-for="354-tabla-de-regiones-por-proceso">3.5.4 Tabla de regiones por proceso</a></li><li class="depth-2"><a href="#355-tabla-de-regiones" data-for="355-tabla-de-regiones">3.5.5 Tabla de regiones</a></li><li class="depth-1"><a href="#36-contexto-de-un-proceso" data-for="36-contexto-de-un-proceso">3.6 Contexto de un proceso</a></li><li class="depth-2"><a href="#361-definición-y-niveles" data-for="361-definición-y-niveles">3.6.1 Definición y niveles</a></li><li class="depth-2"><a href="#362-parte-estática-y-parte-dinámica" data-for="362-parte-estática-y-parte-dinámica">3.6.2 Parte estática y parte dinámica</a></li><li class="depth-2"><a href="#363-salvar-y-restaurar-el-contexto" data-for="363-salvar-y-restaurar-el-contexto">3.6.3 Salvar y restaurar el contexto</a></li><li class="depth-2"><a href="#364-cambio-de-contexto" data-for="364-cambio-de-contexto">3.6.4 Cambio de contexto</a></li><li class="depth-1"><a href="#37-tratamiento-de-las-interrupciones" data-for="37-tratamiento-de-las-interrupciones">3.7 Tratamiento de las interrupciones</a></li><li class="depth-1"><a href="#38-interfaz-de-las-llamadas-al-sistema" data-for="38-interfaz-de-las-llamadas-al-sistema">3.8 Interfaz de las llamadas al sistema</a></li><li class="depth-2"><a href="#pasos-de-la-interfaz-algoritmo-syscall-y-librería-c" data-for="pasos-de-la-interfaz-algoritmo-syscall-y-librería-c">Pasos de la interfaz (algoritmo syscall() y librería C)</a></li><li class="depth-2"><a href="#tratamiento-de-errores-desde-c-errno" data-for="tratamiento-de-errores-desde-c-errno">Tratamiento de errores desde C (errno)</a></li><li class="depth-1"><a href="#39-estados-de-un-proceso" data-for="39-estados-de-un-proceso">3.9 Estados de un proceso</a></li><li class="depth-2"><a href="#391-estados-y-transiciones-en-svr2--svr3" data-for="391-estados-y-transiciones-en-svr2--svr3">3.9.1 Estados y transiciones en SVR2 / SVR3</a></li><li class="depth-2"><a href="#392-estados-adicionales-bsd4-y-svr4" data-for="392-estados-adicionales-bsd4-y-svr4">3.9.2 Estados adicionales (BSD4 y SVR4)</a></li><li class="depth-2"><a href="#393-el-estado-dormido" data-for="393-el-estado-dormido">3.9.3 El estado dormido</a></li><li class="depth-1"><a href="#310-resumen-del-tema-y-puntos-clave-de-examen" data-for="310-resumen-del-tema-y-puntos-clave-de-examen">3.10 Resumen del tema y puntos clave de examen</a></li><li class="depth-1"><a href="#311-autoevaluación-y-respuestas-oficiales-apéndice-a" data-for="311-autoevaluación-y-respuestas-oficiales-apéndice-a">3.11 Autoevaluación y respuestas oficiales (Apéndice A)</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>Retroenlaces</h3><ul id="list-0" class="overflow"><li><a href="../../../01_semestre/das_diseño_administracion_sis/moc" class="internal">MOC</a></li><li class="overflow-end"></li></ul></div></div><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Creado con <a href="https://quartz.jzhao.xyz/">Quartz v5.1.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../../postscript-b6a2a2ea.js" type="module" data-persist="true"></script></html>
