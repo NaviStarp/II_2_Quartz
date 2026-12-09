@@ -1,328 +1,781 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/00_dashboard</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/moc</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/notas/guia_rapida_examen</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-1.-dise%C3%B1o-del-sistema-operativo-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-2.-administraci%C3%B3n-b%C3%A1sica-del-sistema-operativo-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-3.-estructuras-de-datos-de-control-de-procesos-en-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-4.-algoritmos-de-control-de-procesos-en-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-5.-planificaci%C3%B3n-de-procesos-en-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-6.-comunicaci%C3%B3n-y-sincronizaci%C3%B3n-de-procesos-en-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-7.-gesti%C3%B3n-de-memoria-en-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-8.-sistemas-de-archivos-en-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/tema-9.-gesti%C3%B3n-de-entrada-y-salida-en-unix</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/clase/clase-19.10.2026</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/moc</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/hola</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/notas/guia_rapida_examen</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/notas/problemas_tipo_examen</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-1.-campos-electrost%C3%A1ticos</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-2.-potencial-el%C3%A9ctrico</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-3.-campos-magn%C3%A9ticos</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-4.-circuitos-de-corriente-continua</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-5.-fen%C3%B3menos-transitorios</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-6.-circuitos-de-corriente-alterna</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-7.-dispositivos-electr%C3%B3nicos</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-8.-familias-l%C3%B3gicas</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/ffi---cap-9.-dispositivos-fot%C3%B3nicos</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/examenes/tabla-valores</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/moc</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/notas/guia_rapida_examen</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/temas/ud-1.-operaciones-algebraicas,-matrices-y-determinantes</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/temas/ud-2.-espacio-de-coordenadas-rn</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/temas/ud-3.-espacios-vectoriales-y-aplicaciones-lineales</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/temas/ud-4.-funciones-de-una-variable-real</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/temas/ud-5.-funciones-de-varias-variables-reales</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/temas/ud-6.-introducci%C3%B3n-a-la-integraci%C3%B3n</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/clases/clase-14.10.2026</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/clases/clase-21.10.2026</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/moc</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/notas/guia_rapida_examen</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-1.-empresa-y-empresario</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-10.-la-capacidad-de-producci%C3%B3n</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-11.-la-log%C3%ADstica</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-12.-elementos-de-marketing,-el-mercado,-la-demanda-y-el-presupuesto-mercadot%C3%A9cnico</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-13.-investigaci%C3%B3n-de-mercados,-segmentaci%C3%B3n-y-experimentaci%C3%B3n-comercial</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-14.-las-variables-del-marketing</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-2.-el-proceso-de-direcci%C3%B3n-de-la-empresa</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-3.-la-direcci%C3%B3n-de-recursos-humanos</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-4.-an%C3%A1lisis-de-problemas-y-toma-de-decisiones</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-5.-t%C3%A9cnicas-instrumentales-de-planificaci%C3%B3n,-programaci%C3%B3n-y-control</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-6.-elementos-financieros</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-7.-las-inversiones-y-su-selecci%C3%B3n.-la-rentabilidad-de-las-inversiones</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-8.-las-fuentes-de-financiaci%C3%B3n-y-su-selecci%C3%B3n.-el-coste-del-capital</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/tema-9.-elementos-productivos.-el-proceso-de-producci%C3%B3n-y-el-factor-humano</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/clase/clase-19.10.2026-(risc-vs-cisc)</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/clase/clase-26.10.2026</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/moc</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/notas/guia_rapida_examen</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/temas/ic2---tema-1.-procesadores-segmentados</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/temas/ic2---tema-2.-procesadores-superescalares</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/temas/ic2---tema-3.-procesadores-vliw-y-procesadores-vectoriales</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/temas/ic2---tema-4.-procesamiento-paralelo</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/moc</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/notas/dudas</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/notas/guia_rapida_examen</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/notas/matriz-y-lista-de-adyaciencia</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/notas/matriz-y-lista-de-adyacencia</loc>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/temas/tema-1.-introducci%C3%B3n-y-esquemas-algor%C3%ADtmicos</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/temas/tema-2.-estructuras-de-datos-avanzadas</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/temas/tema-3.-algoritmos-voraces-(greedy)</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/temas/tema-4.-divide-y-vencer%C3%A1s</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/temas/tema-5.-programaci%C3%B3n-din%C3%A1mica</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/temas/tema-6.-vuelta-atr%C3%A1s-(backtracking)</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/temas/tema-7.-ramificaci%C3%B3n-y-poda-(branch-and-bound)</loc>
-    <lastmod>2026-12-07T17:26:28.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/rc_redes_de_copmputadoras/moc</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/rc_redes_de_copmputadoras/temas/tema-1</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/bloc_notas_rapidas</loc>
-    <lastmod>2026-11-11T15:11:20.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/</loc>
-    <lastmod>2026-11-11T15:29:06.000Z</lastmod>
+    <lastmod>2026-12-09T20:59:28.000Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/notas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/das_dise%C3%B1o_administracion_sis/temas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/clase/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/notas/</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ff_fundamentos_fisicos/temas/</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/examenes/</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/notas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/fm_fundamentos_matematicos/temas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/clases/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/notas/</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/gei_gesti%C3%B3n_empresas_informaticas/temas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/clase/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/notas/</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ic2_ingenieria_computadores_2/temas/</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/notas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/ped_programacion_estructuras_av/temas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/rc_redes_de_copmputadoras/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/01_semestre/rc_redes_de_copmputadoras/temas/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/uned</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/informatica</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/daso</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/unix</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/moc</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/examen</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/ffi</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/tags/electrost%C3%A1tica</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/tags/fmi</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/tags/formulario</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/tags/algebra</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/tags/ud1</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/tags/ud2</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
-  </url><url>
-    <loc>https://navistarp.github.io/II_2_Quartz/tags/ud3</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/calculo</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/repaso</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/formulario</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/examenes</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/problemas-resueltos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap1</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/electrostatica</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/gauss</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap2</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/potencial</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/condensadores</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/dielectricos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap3</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/magnetismo</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/biot-savart</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/ampere</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/faraday</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap4</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/circuitos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/kirchhoff</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/thevenin</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/millman</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap5</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/transitorios</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/rc</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/rl</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap6</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/alterna</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/fasores</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/impedancia</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/potencia</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/resonancia</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap7</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/semiconductores</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/diodos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/bjt</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/mosfet</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap8</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/familias-logicas</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/dtl</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/ttl</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/ecl</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cmos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/nmos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/cap9</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/fotonica</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/optoelectronica</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/fibra-optica</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/fmi</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/algebra</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/ud1</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/ud2</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/ud3</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/ud4</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/ud5</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/ud6</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/gei</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/clase</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/empresa</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/empresario</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/capacidad</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/localizacion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/huff</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/programacion_produccion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/logistica</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/inventarios</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/wilson</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/abc</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/distribucion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/marketing</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/mercados</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/demanda</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/elasticidad</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/presupuesto</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/markov</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/investigacion_mercados</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/muestreo</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/segmentacion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/anova</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/marketing_mix</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/producto</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/precio</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/promocion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/direccion</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/planificacion</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/organizacion</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/control</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/rrhh</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/personal</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/seleccion</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/decisiones</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/incertidumbre</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/probabilidad</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/bayes</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/informacion</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/arboles</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/programacion_lineal</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/pert</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/gantt</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/finanzas</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/balance</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/pmm</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/fondo_maniobra</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/punto_muerto</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/ratios</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/dupont</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/inversiones</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/van</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tir</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/payback</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/fisher</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/financiacion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/wacc</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/prestamos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/credito_comercial</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/dividendos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/produccion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/productividad</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/calidad</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/amortizacion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/incentivos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/ic2</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tema1</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tomasulo</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tema2</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/superescalar</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/prediccion-saltos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/smith</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/rob</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/memoria-virtual</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tema3</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/vliw</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/epic</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/vectoriales</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/simd</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tema4</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/redes-interconexion</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/omega</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/baseline</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/butterfly</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/hipercubo</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/coherencia-cache</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/preda</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/grafos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/monticulos</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/hash</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/greedy</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/divide-y-venceras</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tema5</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/programacion-dinamica</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tema6</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/backtracking</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/tema7</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
+  </url><url>
+    <loc>https://navistarp.github.io/II_2_Quartz/tags/ramificacion-y-poda</loc>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/redes</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url><url>
     <loc>https://navistarp.github.io/II_2_Quartz/tags/</loc>
-    <lastmod>2026-12-09T20:48:33.782Z</lastmod>
+    <lastmod>2026-12-09T21:01:17.723Z</lastmod>
   </url></urlset>
